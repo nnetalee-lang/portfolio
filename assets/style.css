@@ -573,11 +573,11 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 
 /* Dot cursor (added by global.js on devices with a mouse) */
 .has-dot, .has-dot * { cursor: none !important; }
-.cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); pointer-events: none; opacity: 0; transition: width .18s ease, height .18s ease, margin .18s ease, opacity .2s ease; }
+.cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .9); pointer-events: none; opacity: 0; transition: width .18s ease, height .18s ease, margin .18s ease, opacity .2s ease; }
 .cursor-dot.on { opacity: 1; }
-.cursor-dot.big { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
-.cursor-dot.press { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
-.cursor-dot.big.press { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
+.cursor-dot.big { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+.cursor-dot.press { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+.cursor-dot.big.press { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
 @media (prefers-reduced-motion: reduce) { .cursor-dot { transition: none; } }
 
 /* Privacy page */
