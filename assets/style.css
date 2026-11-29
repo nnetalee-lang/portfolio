@@ -573,7 +573,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 
 /* Dot cursor (added by global.js on devices with a mouse) */
 .has-dot, .has-dot * { cursor: none !important; }
-.cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .9); pointer-events: none; opacity: 0; transition: width .18s ease, height .18s ease, margin .18s ease, opacity .2s ease; }
+.cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 6px 1px rgba(255, 255, 255, .55); pointer-events: none; opacity: 0; transition: width .18s ease, height .18s ease, margin .18s ease, opacity .2s ease; }
 .cursor-dot.on { opacity: 1; }
 .cursor-dot.big { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
 .cursor-dot.press { width: 6px; height: 6px; margin: -3px 0 0 -3px; }
