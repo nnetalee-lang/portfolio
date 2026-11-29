@@ -514,8 +514,10 @@ p, li, dd, h2, h3 { text-wrap: pretty; }
 /* home project text: title leads, description supports */
 .ptitle h3 { font-size: clamp(20px, 1.7vw, 24px); }
 .project .one { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; max-width: 40ch; letter-spacing: 0; }
-.chips li { border-radius: 0; }
-.overview { border-radius: 0; }
+/* Corner radius scale: 6px small (logo, tags), 8px buttons, 12px cards and containers */
+.chips li { border-radius: 6px; }
+.overview { border-radius: 12px; }
+.btn, .skip { border-radius: 8px; }
 
 /* Home project titles: company beside its logo, product name as a one-line title */
 .pco { display: inline-flex; align-items: center; gap: 10px; }
@@ -555,3 +557,27 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .before-row .before-cap { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 44ch; }
 .before-row .pair-label, figure.solo .pair-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
 @media (max-width: 880px) { .before-row { grid-template-columns: 1fr; } }
+
+/* Footer links */
+.flinks { display: flex; gap: 20px; }
+.flinks a, .flinks button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.flinks a:hover, .flinks button:hover { color: var(--ink); }
+
+/* Cookie banner */
+.cookie-banner { position: fixed; z-index: 50; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(400px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(15, 23, 43, .25); padding: 18px 20px; display: grid; gap: 14px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.cookie-banner a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cb-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.cb-actions button { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.cb-actions .cb-yes { background: var(--ink); color: #fff; }
+.cb-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Privacy page */
+.legal { padding-block: clamp(56px, 8vw, 96px); display: grid; gap: 14px; }
+.legal > * { max-width: 720px; }
+.legal h1 { font-size: clamp(32px, 4vw, 44px); font-weight: 600; letter-spacing: -.02em; }
+.legal h2 { margin-top: 24px; font-size: 20px; font-weight: 600; }
+.legal p, .legal li { color: var(--ink-2); line-height: 1.7; }
+.legal ul { padding-left: 20px; display: grid; gap: 6px; }
+.legal .updated { color: var(--faint); font-size: 14px; }
+.legal a { color: var(--ink); }
+.linklike { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
