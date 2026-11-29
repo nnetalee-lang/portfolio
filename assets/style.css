@@ -602,3 +602,5 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .challenge-live .listlabel { margin-top: clamp(36px, 4vw, 56px); }
 .painrow { margin-top: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 40px); }
 @media (max-width: 880px) { .painrow { grid-template-columns: 1fr; } .logstream { font-size: 11px; } }
+/* No divider lines around the live-log challenge section */
+.challenge-live, .challenge-live + .section { border-top: 0 !important; }
