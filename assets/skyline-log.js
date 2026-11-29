@@ -47,14 +47,30 @@
     if (n === cols.length) return;
     el.textContent = ""; cols.length = 0;
     for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "logcol"; el.appendChild(c); cols.push(c); }
-    cols.forEach(c => { for (let i = 0; i < 46; i++) add(c, line(), false); });
+    cols.forEach(c => { for (let i = 0; i < 20; i++) add(c, line(), false); });
   };
-  const MAX = 60;
+  // Each column shows a fixed number of whole lines. A new line slides the column up by exactly one line,
+  // and older lines fade out toward the top, so nothing looks cut off.
+  const rowsShown = () => Math.round(el.clientHeight / (parseFloat(getComputedStyle(el).lineHeight) || 22));
+  const fade = col => {
+    const n = col.children.length, shown = rowsShown();
+    [...col.children].forEach((r, i) => {
+      const fromBottom = n - 1 - i; // 0 = newest
+      r.style.opacity = fromBottom >= shown ? 0 : Math.max(0.12, 1 - fromBottom / shown * 0.95).toFixed(2);
+    });
+  };
   const add = (col, l, typing) => {
     const row = document.createElement("div");
     row.className = "ll ll-" + l.lvl.toLowerCase();
     col.appendChild(row);
-    while (col.children.length > MAX) col.firstChild.remove();
+    while (col.children.length > rowsShown() + 1) col.firstChild.remove();
+    fade(col);
+    if (typing && !reduce) {
+      const lh = row.offsetHeight;
+      col.style.transition = "none"; col.style.transform = `translateY(${lh}px)`;
+      col.offsetHeight; // apply before animating
+      col.style.transition = "transform .32s cubic-bezier(.2,.7,.2,1)"; col.style.transform = "translateY(0)";
+    }
     if (!typing) { row.textContent = l.text; return Promise.resolve(); }
     row.classList.add("typing");
     return new Promise(done => {
@@ -78,8 +94,8 @@
   const loop = async col => {
     if (!onScreen || document.hidden || !cols.includes(col)) { running.delete(col); return; }
     running.add(col);
-    const burst = Math.random() < 0.25 ? int(2, 5) : 1;
-    for (let i = 0; i < burst; i++) await add(col, line(), i === burst - 1);
+    const burst = Math.random() < 0.2 ? int(2, 3) : 1;
+    for (let i = 0; i < burst; i++) { await add(col, line(), true); }
     setTimeout(() => loop(col), Math.random() < 0.2 ? int(900, 2200) : int(250, 900));
   };
   const kick = () => { if (onScreen && !document.hidden) cols.forEach((c, i) => { if (!running.has(c)) setTimeout(() => loop(c), i * 180); }); };
