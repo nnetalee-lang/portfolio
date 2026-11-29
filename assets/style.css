@@ -557,3 +557,36 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .before-row .before-cap { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 44ch; }
 .before-row .pair-label, figure.solo .pair-label { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
 @media (max-width: 880px) { .before-row { grid-template-columns: 1fr; } }
+
+/* Footer links */
+.flinks { display: flex; gap: 20px; }
+.flinks a, .flinks button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+.flinks a:hover, .flinks button:hover { color: var(--ink); }
+
+/* Cookie banner */
+.cookie-banner { position: fixed; z-index: 50; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: min(400px, calc(100vw - 32px)); background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(15, 23, 43, .25); padding: 18px 20px; display: grid; gap: 14px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.cookie-banner a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cb-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.cb-actions button { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.cb-actions .cb-yes { background: var(--ink); color: #fff; }
+.cb-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Dot cursor (added by global.js on devices with a mouse) */
+.has-dot, .has-dot * { cursor: none !important; }
+.cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); pointer-events: none; opacity: 0; transition: width .18s ease, height .18s ease, margin .18s ease, opacity .2s ease; }
+.cursor-dot.on { opacity: 1; }
+.cursor-dot.big { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.cursor-dot.press { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+.cursor-dot.big.press { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
+@media (prefers-reduced-motion: reduce) { .cursor-dot { transition: none; } }
+
+/* Privacy page */
+.legal { padding-block: clamp(56px, 8vw, 96px); display: grid; gap: 14px; }
+.legal > * { max-width: 720px; }
+.legal h1 { font-size: clamp(32px, 4vw, 44px); font-weight: 600; letter-spacing: -.02em; }
+.legal h2 { margin-top: 24px; font-size: 20px; font-weight: 600; }
+.legal p, .legal li { color: var(--ink-2); line-height: 1.7; }
+.legal ul { padding-left: 20px; display: grid; gap: 6px; }
+.legal .updated { color: var(--faint); font-size: 14px; }
+.legal a { color: var(--ink); }
+.linklike { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
