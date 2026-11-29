@@ -581,3 +581,29 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .legal .updated { color: var(--faint); font-size: 14px; }
 .legal a { color: var(--ink); }
 .linklike { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+/* Skyline challenge: full-width live engineering log */
+.challenge-live { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(24px, 3vw, 40px); }
+.logband { position: relative; overflow: hidden; background: #111214; color: #fff; min-height: clamp(460px, 74vh, 680px); display: flex; align-items: flex-end; }
+.logstream { position: absolute; inset: 0; padding: 24px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); display: flex; gap: 32px; font: 12.5px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: rgba(214, 214, 214, .5); white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); }
+.logcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+.ll { flex: none; overflow: hidden; }
+.ll-warn { color: rgba(251, 191, 36, .8); }
+.ll-error { color: rgba(248, 113, 113, .9); }
+.ll.typing { color: rgba(250, 250, 250, .95); }
+.ll.typing::after { content: ""; display: inline-block; width: .6em; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: currentColor; }
+.logband::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(17, 18, 20, .9) 0, rgba(17, 18, 20, .55) 30%, rgba(17, 18, 20, 0) 60%), linear-gradient(90deg, rgba(17, 18, 20, .92) 0, rgba(17, 18, 20, .82) 45%, rgba(17, 18, 20, 0) 78%); }
+.logband-head { position: relative; z-index: 1; padding-block: clamp(48px, 7vw, 88px); }
+.challenge-live .logband-head h2 { color: #fff; font-size: clamp(34px, 5vw, 60px); line-height: 1.08; max-width: 20ch; }
+.challenge-live .logband-head .eyebrow { color: #ff8a5b; }
+.logband-cap { margin-top: 16px; font-size: 15px; color: rgba(230, 230, 230, .7); }
+.challenge-cols { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.challenge-lead { margin-top: clamp(48px, 6vw, 80px); font-size: 19px; line-height: 1.55; color: var(--ink); max-width: 62ch; }
+.challenge-live .listlabel { margin-top: clamp(40px, 5vw, 64px); }
+.painrow { margin-top: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 40px); }
+@media (max-width: 880px) { .painrow { grid-template-columns: 1fr; } .logstream { font-size: 11px; } }
+/* No divider lines around the live-log challenge section */
+.challenge-live, .challenge-live + .section { border-top: 0 !important; }
+.logband-lead { margin-top: 22px; max-width: 58ch; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
+.logband-cap { margin-top: 18px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: rgba(230, 230, 230, .5); }
+.logband { min-height: clamp(560px, 86vh, 780px); }
