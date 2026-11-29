@@ -514,8 +514,10 @@ p, li, dd, h2, h3 { text-wrap: pretty; }
 /* home project text: title leads, description supports */
 .ptitle h3 { font-size: clamp(20px, 1.7vw, 24px); }
 .project .one { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; max-width: 40ch; letter-spacing: 0; }
-.chips li { border-radius: 0; }
-.overview { border-radius: 0; }
+/* Corner radius scale: 6px small (logo, tags), 8px buttons, 12px cards and containers */
+.chips li { border-radius: 6px; }
+.overview { border-radius: 12px; }
+.btn, .skip { border-radius: 8px; }
 
 /* Home project titles: company beside its logo, product name as a one-line title */
 .pco { display: inline-flex; align-items: center; gap: 10px; }
