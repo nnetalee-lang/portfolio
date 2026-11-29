@@ -41,28 +41,20 @@
   };
 
   // Several log columns side by side, so the stream fills the whole width (one column on phones).
-  // Like a terminal that was just opened: each column starts empty, fills from the top, then scrolls one line at a time.
   const cols = [];
-  const rowsShown = () => Math.max(1, Math.round(el.clientHeight / (parseFloat(getComputedStyle(el).lineHeight) || 22)));
   const build = () => {
     const n = Math.max(1, Math.min(4, Math.floor(el.clientWidth / 430)));
     if (n === cols.length) return;
     el.textContent = ""; cols.length = 0;
     for (let i = 0; i < n; i++) { const c = document.createElement("div"); c.className = "logcol"; el.appendChild(c); cols.push(c); }
-    if (reduce) cols.forEach(c => { for (let i = 0; i < rowsShown(); i++) add(c, line(), false); });
+    cols.forEach(c => { for (let i = 0; i < 46; i++) add(c, line(), false); });
   };
+  const MAX = 60;
   const add = (col, l, typing) => {
     const row = document.createElement("div");
     row.className = "ll ll-" + l.lvl.toLowerCase();
     col.appendChild(row);
-    if (col.children.length > rowsShown()) {
-      // Full: slide the column up by one line while the oldest line fades out, then drop it.
-      const first = col.firstElementChild, lh = first.offsetHeight;
-      first.classList.add("gone");
-      col.style.transition = "transform .32s cubic-bezier(.2,.7,.2,1)";
-      col.style.transform = `translateY(-${lh}px)`;
-      setTimeout(() => { col.style.transition = "none"; first.remove(); col.style.transform = "translateY(0)"; }, 330);
-    }
+    while (col.children.length > MAX) col.firstChild.remove();
     if (!typing) { row.textContent = l.text; return Promise.resolve(); }
     row.classList.add("typing");
     return new Promise(done => {
@@ -82,14 +74,15 @@
 
   let onScreen = false;
   const running = new Set();
+  // Each column streams on its own rhythm: bursts of lines, then short pauses.
   const loop = async col => {
     if (!onScreen || document.hidden || !cols.includes(col)) { running.delete(col); return; }
     running.add(col);
-    await add(col, line(), true);
-    const filling = col.children.length < rowsShown();
-    setTimeout(() => loop(col), filling ? int(60, 220) : Math.random() < 0.2 ? int(900, 2000) : int(280, 900));
+    const burst = Math.random() < 0.25 ? int(2, 5) : 1;
+    for (let i = 0; i < burst; i++) await add(col, line(), i === burst - 1);
+    setTimeout(() => loop(col), Math.random() < 0.2 ? int(900, 2200) : int(250, 900));
   };
-  const kick = () => { if (onScreen && !document.hidden) cols.forEach((c, i) => { if (!running.has(c)) setTimeout(() => loop(c), i * 260); }); };
-  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }, { threshold: 0.3 }).observe(el);
+  const kick = () => { if (onScreen && !document.hidden) cols.forEach((c, i) => { if (!running.has(c)) setTimeout(() => loop(c), i * 180); }); };
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }).observe(el);
   document.addEventListener("visibilitychange", kick);
 })();
