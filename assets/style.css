@@ -625,3 +625,8 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .car-slide { flex: 0 0 100%; scroll-snap-align: start; }
 .car-slide img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
 @media (max-width: 520px) { .car-arrows { display: none; } }
+/* Scroll-driven carousel: the decision pins while the page scroll moves through the screens (wide screens only) */
+.scrolly.is-pinned { height: 300vh; }
+.scrolly.is-pinned > .decision { position: sticky; top: 72px; min-height: calc(100vh - 72px); align-content: center; }
+.scrolly.is-pinned .car-track { overflow: hidden; scroll-snap-type: none; }
+.scrolly + .decision { margin-top: clamp(64px, 7vw, 96px); padding-top: clamp(64px, 7vw, 96px); border-top: 1px solid var(--line); }
