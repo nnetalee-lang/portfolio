@@ -604,3 +604,14 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 @media (max-width: 880px) { .painrow { grid-template-columns: 1fr; } .logstream { font-size: 11px; } }
 /* No divider lines around the live-log challenge section */
 .challenge-live, .challenge-live + .section { border-top: 0 !important; }
+
+/* Light version of the live log band */
+.logband { background: #f3f4f5; color: var(--ink); }
+.logstream { color: rgba(40, 44, 52, .42); }
+.ll-warn { color: rgba(181, 110, 0, .85); }
+.ll-error { color: rgba(201, 58, 46, .9); }
+.ll.typing { color: #111214; }
+.logband::after { background: linear-gradient(to top, rgba(243, 244, 245, .96) 0, rgba(243, 244, 245, .6) 30%, rgba(243, 244, 245, 0) 60%), linear-gradient(90deg, rgba(243, 244, 245, .95) 0, rgba(243, 244, 245, .7) 38%, rgba(243, 244, 245, 0) 70%); }
+.challenge-live .logband-head h2 { color: var(--ink); }
+.challenge-live .logband-head .eyebrow { color: var(--accent-text); }
+.logband-cap { color: var(--muted); }
