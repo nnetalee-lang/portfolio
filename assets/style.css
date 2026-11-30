@@ -610,7 +610,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .logband { min-height: clamp(560px, 86vh, 780px); }
 
 /* Skyline hero: 0 -> 1 as the headline */
-.case-hero h1.h1-zero { display: grid; gap: 8px; }
+.case-hero h1.h1-zero { display: grid; gap: 2px; }
 .h1-zero .zero { font-size: clamp(52px, 4.8vw, 68px); font-weight: 600; letter-spacing: -.045em; line-height: .95; color: var(--ink); }
 .h1-zero .h1-name { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -.025em; }
 .h1-zero .zero { display: flex; align-items: baseline; }
