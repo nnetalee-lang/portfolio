@@ -635,5 +635,6 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .fw-up svg { width: 2.4cqw; height: 2.4cqw; color: #22a35b; }
 .fw-up b { color: #22a35b; font-weight: 600; }
 /* Skyline solution: plain paragraph on white beside the dashboard */
-.solution-split { align-items: center; }
+.solution-split { align-items: start; }
 .solution-lead p { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+@media (min-width: 881px) { .solution-lead { padding-top: min(46px, 3.6vw); } }
