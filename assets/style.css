@@ -647,12 +647,33 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 }
 
 /* Skyline decision 01: stacked levels with one example followed through (New York -> Bank of America Tower) */
-.hstack { min-width: 0; padding-top: 30px; }
+.hstack { min-width: 0; }
 .hs-box { position: relative; aspect-ratio: 100 / 65; }
 .hs-screen { position: absolute; width: 60%; }
-.hs-fleet { left: 0; top: 0; z-index: 1; }
-.hs-region { left: 20%; top: 21.5%; z-index: 2; }
-.hs-building { left: 40%; top: 43%; z-index: 3; }
+.hs-screen { transition: left .55s cubic-bezier(.2,.7,.2,1), top .55s cubic-bezier(.2,.7,.2,1), width .55s cubic-bezier(.2,.7,.2,1), opacity .4s ease; }
+.hs-screen[data-level="fleet"] { left: 0; top: 0; z-index: 1; }
+.hs-screen[data-level="region"] { left: 20%; top: 21.5%; z-index: 2; }
+.hs-screen[data-level="building"] { left: 40%; top: 43%; z-index: 3; }
+/* Live mode: the active level comes forward, the next ones wait behind it, passed ones fade back */
+.is-live .hs-screen[data-slot="front"] { left: 6%; top: 11%; width: 94%; z-index: 4; opacity: 1; }
+.is-live .hs-screen[data-slot="next"] { left: 3%; top: 5.5%; width: 94%; z-index: 3; opacity: .55; }
+.is-live .hs-screen[data-slot="after"] { left: 0; top: 0; width: 94%; z-index: 2; opacity: .3; }
+.is-live .hs-screen[data-slot="past"] { left: 0; top: 0; width: 94%; z-index: 1; opacity: 0; }
+.is-live .hs-screen:not([data-slot="front"]) .hs-tag { opacity: 0; }
+.is-live .hs-screen:not([data-slot="front"]) .hs-hl { pointer-events: none; }
+.hs-tag { transition: opacity .3s ease; }
+.hs-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 44px; }
+.hs-start, .hs-reset { font: inherit; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.hs-start[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.hs-reset { flex: none; padding: 6px 12px; font-size: 13px; border-color: var(--line); color: var(--muted); }
+.hs-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.hs-start:focus-visible, .hs-reset:focus-visible, .hs-hl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hs-hint { margin: 0; padding-top: 4px; font-size: 14px; color: var(--muted); min-height: 1.5em; }
+button.hs-hl { padding: 0; cursor: pointer; font: inherit; }
+button.hs-hl:hover { background: rgba(232, 82, 26, .14); }
+.is-live .hs-screen[data-slot="front"] .hs-hl { animation: hs-pulse 1.6s ease-in-out infinite; }
+@keyframes hs-pulse { 50% { box-shadow: 0 0 0 6px rgba(232, 82, 26, .2); } }
+@media (prefers-reduced-motion: reduce) { .hs-screen, .hs-tag { transition: none; } .is-live .hs-screen[data-slot="front"] .hs-hl { animation: none; } }
 .hs-frame { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 18px 40px -22px rgba(15, 23, 43, .35); }
 .hs-frame img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
 .hs-hl { position: absolute; border: 2px solid var(--accent); border-radius: 6px; background: rgba(232, 82, 26, .07); box-shadow: 0 0 0 3px rgba(232, 82, 26, .14); }
