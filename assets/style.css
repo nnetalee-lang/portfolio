@@ -648,24 +648,8 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 
 /* Skyline decision 01: hierarchy path with two entry points */
 .hpath { min-width: 0; }
-.hp { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 22px; }
-.hp-row { display: grid; grid-template-columns: 150px 22px minmax(0, 1fr); align-items: center; }
-.hp-row { position: relative; }
-.hp-row:not(:last-child)::before { content: ""; position: absolute; left: 160.25px; top: 50%; height: calc(100% + 22px); width: 1.5px; background: var(--line-strong); }
-.hp-node { z-index: 1; }
-.hp-node { position: relative; justify-self: center; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line-strong); }
-.hp-row.is-entry .hp-node { background: var(--accent); border-color: var(--accent); }
-.hp-entry { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-right: 4px; font-size: 13px; font-weight: 500; line-height: 1.25; text-align: right; color: var(--accent-text); }
-.hp-entry svg { flex: none; color: var(--accent); }
-.hp-card { margin-left: 10px; min-width: 0; }
-.hp-name { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
-.hp-card img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-@media (max-width: 520px) {
-  .hp-row { grid-template-columns: 22px minmax(0, 1fr); }
-  .hp-row:not(:last-child)::before { left: 10.25px; }
-  .hp-entry { grid-column: 2; grid-row: 1; justify-content: flex-start; margin: 0 0 6px 10px; padding: 0; }
-  .hp-entry:empty { display: none; }
-  .hp-entry svg { display: none; }
-  .hp-node { grid-column: 1; grid-row: 1 / span 2; }
-  .hp-card { grid-column: 2; }
-}
+.hp { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hp-name { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.hp-tag { font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: #fdf0ea; color: var(--accent-text); }
+.hp-row img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.hp-arrow { display: flex; justify-content: center; color: var(--faint); }
