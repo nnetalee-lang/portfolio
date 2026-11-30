@@ -616,3 +616,21 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .h1-zero .zero { display: flex; align-items: baseline; }
 .h1-zero .zero-to { font-size: .34em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin: 0 .55em; }
 @media (min-width: 881px) { .h1-zero .zero-to { font-size: 26px; } }
+
+/* Skyline solution: the dashboard with floating widgets, no laptop frame */
+.float-stage { position: relative; container-type: inline-size; padding: 9% 3% 13% 6%; }
+.fs-screen { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: 0 30px 60px -30px rgba(15, 23, 43, .35); }
+.fs-screen img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+.fw { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 48px -18px rgba(15, 23, 43, .28); color: var(--ink); }
+.fw p { margin: 0; }
+.fw-alert { top: 2cqw; right: 0; width: 58cqw; display: flex; gap: 2cqw; align-items: flex-start; padding: 2.2cqw 2.6cqw; }
+.fw-ico { flex: none; display: grid; place-items: center; width: 5.2cqw; height: 5.2cqw; border-radius: 1.2cqw; background: #eef0fb; color: #5b63a8; }
+.fw-ico svg { width: 2.6cqw; height: 2.6cqw; }
+.fw-t { font-size: 2.15cqw; font-weight: 600; line-height: 1.3; }
+.fw-s { margin-top: .3cqw !important; font-size: 2cqw; line-height: 1.35; color: var(--ink-2); }
+.fw-savings { left: 0; bottom: 2cqw; width: 37cqw; padding: 2.8cqw 3.2cqw; overflow: hidden; background: linear-gradient(135deg, #fff 55%, #eef1fb 100%); }
+.fw-big { font-size: 4.6cqw; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.fw-l { margin-top: .8cqw !important; font-size: 2.3cqw; color: var(--muted); }
+.fw-up { margin-top: .9cqw !important; display: flex; align-items: center; gap: .8cqw; font-size: 2.1cqw; color: var(--muted); }
+.fw-up svg { width: 2.4cqw; height: 2.4cqw; color: #22a35b; }
+.fw-up b { color: #22a35b; font-weight: 600; }
