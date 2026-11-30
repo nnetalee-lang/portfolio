@@ -634,3 +634,6 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .fw-up { margin-top: .9cqw !important; display: flex; align-items: center; gap: .8cqw; font-size: 2.1cqw; color: var(--muted); }
 .fw-up svg { width: 2.4cqw; height: 2.4cqw; color: #22a35b; }
 .fw-up b { color: #22a35b; font-weight: 600; }
+/* Skyline solution: plain paragraph on white beside the dashboard */
+.solution-split { align-items: center; }
+.solution-lead p { font-size: 19px; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
