@@ -643,4 +643,5 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
   .solution-split .eyebrow { order: -3; }
   .solution-split h2 { order: -2; margin-top: -16px; }
   .solution-lead .sl-text { margin-top: 0; }
+  .solution-split .media { margin-top: -22px; }
 }
