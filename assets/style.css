@@ -600,7 +600,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .challenge-cols { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .challenge-lead { margin-top: clamp(48px, 6vw, 80px); font-size: 19px; line-height: 1.55; color: var(--ink); max-width: 62ch; }
 .challenge-live .listlabel { margin-top: clamp(40px, 5vw, 64px); }
-.painrow { margin-top: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 40px); }
+.painrow { margin-top: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px clamp(24px, 3vw, 40px); }
 @media (max-width: 880px) { .painrow { grid-template-columns: 1fr; } .logstream { font-size: 11px; } }
 /* No divider lines around the live-log challenge section */
 .challenge-live, .challenge-live + .section { border-top: 0 !important; }
