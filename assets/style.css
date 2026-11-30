@@ -621,7 +621,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .car-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); transition: background .2s ease, width .2s ease; }
 .car-dots span.on { width: 18px; border-radius: 3px; background: var(--ink); }
 /* Scroll-driven carousel: the decision pins while the page scroll moves through the screens (wide screens only) */
-.scrolly.is-pinned { height: 300vh; }
+.scrolly.is-pinned { height: 200vh; }
 .scrolly.is-pinned > .decision { position: sticky; top: 72px; min-height: calc(100vh - 72px); align-content: center; }
 .scrolly.is-pinned .car-track { overflow: hidden; scroll-snap-type: none; }
 .scrolly.is-pinned > .decision.side { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
