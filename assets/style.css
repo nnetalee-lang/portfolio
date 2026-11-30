@@ -490,7 +490,9 @@ p, li, dd, h2, h3 { text-wrap: pretty; }
   .float.f2 { right: 0; }
   .hero-grid.art-left, .hero-grid.art-right, .hero-grid.side-box { grid-template-columns: 1fr; }
   .hero-art.robot { margin-left: -20px; }
-  .hero-art.robot img { max-width: 170px; }
+  .hero-art.robot img { max-width: 150px; }
+  .hero-art.robot { height: 196px; overflow: hidden; margin-bottom: -12px; }
+  .art-left .hero-art.robot + div .company { margin-top: 0; }
   .hero-art.radar { order: -1; }
   .hero-art.radar img { max-width: 150px; margin-inline: 0; }
   .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
