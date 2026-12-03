@@ -645,3 +645,80 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
   .solution-lead .sl-text { margin-top: 0; }
   .solution-split .media { margin-top: -22px; }
 }
+
+/* ---------- Blot: the ink-drop creature at the bottom of the home hero (assets/blot.js) ---------- */
+.blot-zone { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 2; pointer-events: none; }
+.ik-stage { position: relative; height: 132px; max-width: 1240px; margin-inline: auto; margin-inline: max(20px, calc((100% - 1240px) / 2 + 20px)); }
+.ik-creature { position: absolute; left: 0; bottom: 0; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.ik-creature:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 50%; }
+.ik-creature.is-split { opacity: 0; transition: opacity .12s ease; }
+.ik-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ik-fill { fill: #16171b; }
+.ik-shadow { fill: #0f172b; opacity: .16; }
+.ik-shine { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 2.4; stroke-linecap: round; }
+.ik-white { fill: #fff; }
+.ik-pupil { fill: #16171b; }
+.ik-eye { transform-box: fill-box; transform-origin: center; transform: scaleY(calc(1 - var(--blink, 0) * .92)); transition: transform .06s linear; }
+.ik-lid { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; opacity: 0; }
+[data-mode="sleep"] .ik-creature .ik-lid { opacity: 1; }
+[data-mode="sleep"] .ik-creature .ik-eye { opacity: 0; }
+.ik-smile { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; opacity: calc(1 - var(--mouth, 0) * 3); }
+.ik-mouth { fill: #3a1310; stroke: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center top; transform: scale(calc(.2 + var(--mouth, 0) * .8)); opacity: min(1, calc(var(--mouth, 0) * 4)); }
+.ik-glasses { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; opacity: var(--glasses, 0); transform: translateY(calc((1 - var(--glasses, 0)) * -10px)); transition: opacity .3s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.ik-z { position: absolute; right: -8px; top: -6px; font: italic 500 12px/1 var(--font-cap); color: var(--muted); opacity: 0; pointer-events: none; }
+[data-mode="sleep"] .ik-z { animation: ik-z 2.6s ease-in-out infinite; }
+@keyframes ik-z { 0% { opacity: 0; transform: translate(0, 4px) scale(.8); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(8px, -14px) scale(1.1); } }
+
+/* Cap: small, quiet, at the end of the strip */
+.ik-cap { position: absolute; right: 0; bottom: 2px; margin: 0; font: italic 400 13px/1.3 var(--font-cap); color: var(--muted); pointer-events: none; }
+
+/* Floating UI objects, in the site's own language */
+.ik-float { position: absolute; left: 0; bottom: 0; opacity: 0; transition: opacity .45s ease; will-change: transform; pointer-events: none; }
+.ik-float.in { opacity: 1; }
+.ik-obj { background: #fff; border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 8px 18px -10px rgba(15, 23, 43, .3); }
+.ik-chart { width: 44px; height: 30px; padding: 5px 6px; display: flex; align-items: flex-end; gap: 3px; }
+.ik-chart i { flex: 1; background: #cbd3df; border-radius: 1.5px; }
+.ik-chart i.hi { background: var(--accent); }
+.ik-button { padding: 5px 11px; font-size: 11px; font-weight: 500; color: #fff; background: var(--ink); border-color: var(--ink); border-radius: 6px; }
+.ik-variant { display: flex; gap: 5px; padding: 6px; border: 1px dashed #9747ff; border-radius: 6px; background: rgba(151, 71, 255, .04); box-shadow: none; }
+.ik-variant .t { width: 18px; height: 10px; border-radius: 6px; background: #d5dbe5; position: relative; }
+.ik-variant .t::after { content: ""; position: absolute; top: 1.5px; left: 1.5px; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.ik-variant .t.on { background: var(--ink); }
+.ik-variant .t.on::after { left: 9.5px; }
+.ik-cursor { display: flex; align-items: flex-start; gap: 1px; background: none; border: 0; box-shadow: none; }
+.ik-cursor svg path { fill: var(--accent); stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+.ik-cursor span { margin-top: 10px; padding: 2px 6px; font-size: 10px; font-weight: 500; color: #fff; background: var(--accent); border-radius: 4px; }
+.ik-sticky { width: 30px; height: 30px; padding: 6px 5px; display: grid; align-content: start; gap: 3px; background: #fbefc9; border-color: #f0dfa6; border-radius: 3px; transform: rotate(-4deg); }
+.ik-sticky b { display: block; height: 2px; border-radius: 1px; background: rgba(22, 23, 27, .35); }
+.ik-sticky b.s { width: 60%; }
+.ik-input { width: 52px; height: 18px; padding: 4px 6px; border-radius: 5px; }
+.ik-input span { display: block; width: 1px; height: 100%; background: var(--ink); animation: ik-caret 1s steps(1) infinite; }
+@keyframes ik-caret { 50% { opacity: 0; } }
+
+/* Variants: a quick component-set frame with three versions of Blot */
+.ik-ghosts { position: absolute; inset: 0; pointer-events: none; }
+.ik-variant-frame { position: absolute; left: 0; bottom: 0; border: 1px dashed #9747ff; border-radius: 8px; opacity: 0; transform-origin: center bottom; transition: opacity .25s ease; }
+.ik-variant-frame.in { opacity: 1; }
+.ik-variant-tag { position: absolute; left: -1px; top: -18px; font-size: 10px; font-weight: 500; color: #9747ff; white-space: nowrap; }
+.ik-ghost { position: absolute; bottom: 8px; opacity: 0; transform: translateX(0) scale(.7); transition: opacity .3s ease var(--d, 0ms), transform .45s cubic-bezier(.3,1.5,.5,1) var(--d, 0ms); }
+.ik-variant-frame.in .ik-ghost { opacity: 1; transform: none; }
+.ik-ghost .ik-glasses, .ik-ghost .ik-mouth, .ik-ghost .ik-lid { display: none; }
+
+/* Burst pieces */
+.ik-part { position: absolute; left: 0; bottom: 0; pointer-events: none; will-change: transform; }
+.ik-mini { display: block; }
+.ik-mini.bar { width: 16px; height: 12px; display: flex; align-items: flex-end; gap: 2px; padding: 2px; background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+.ik-mini.bar b { flex: 1; background: #cbd3df; }
+.ik-mini.bar b:nth-child(2) { background: var(--accent); }
+.ik-mini.pill { width: 18px; height: 7px; border-radius: 4px; background: var(--ink); }
+.ik-mini.dot { width: 6px; height: 6px; border-radius: 50%; background: #cbd3df; }
+.ik-mini.dot.hi { background: var(--accent); }
+.ik-mini.sq { width: 9px; height: 9px; border-radius: 2px; background: #fbefc9; border: 1px solid #f0dfa6; }
+.ik-mini.line { width: 14px; height: 2px; border-radius: 1px; background: #16171b; opacity: .5; }
+.ik-mini.tog { width: 13px; height: 7px; border-radius: 4px; background: var(--ink); box-shadow: inset -7px 0 0 -1px #fff; }
+
+/* The hero keeps its own space: the strip sits inside the existing bottom padding */
+@media (max-width: 520px) {
+  .ik-stage { height: 112px; }
+  .ik-cap { font-size: 12px; }
+}
