@@ -213,7 +213,7 @@
   let side = 0;
   function spawn() {
     const kind = ORDER[nextKind++ % ORDER.length];
-    const el = objEl(kind, Math.round(S.W * 1.3), "mc-float");
+    const el = objEl(kind, Math.round(S.W * .85), "mc-float");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
     const s = ["right", "top", "left", "top"][side++ % 4];
