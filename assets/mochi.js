@@ -8,6 +8,7 @@
      component      -> a component diamond that splits into three variants
      warning        -> a warning triangle (edge case)
      auto layout    -> three boxes with even spacing
+   Mochi stands on the right; objects always arrive from the left, each on its own arc.
    You can pick Mochi up and shake it: what it ate falls out and lines up on the floor.
    Self-contained: builds its own DOM inside [data-mochi]. No libraries. Absolutely positioned,
    so it never shifts layout. Runs only while visible. Reduced motion: Mochi sits still and blinks. */
@@ -173,7 +174,9 @@
     S.w = r.width; S.h = r.height;
     S.W = S.wide ? 110 : 84; S.k = S.W / 140;
     creature.style.width = creature.style.height = S.W + "px";
-    S.x = clamp(S.x || S.w * .55, 0, S.w - S.W);
+    S.homeX = S.w - S.W - 6;
+    S.homeY = yMin() + Math.min(12, (yMax() - yMin()) * .3);
+    S.x = clamp(S.x || S.homeX, 0, S.w - S.W);
     S.y = clamp(S.y, yMin(), yMax());
   }
 
@@ -210,19 +213,18 @@
   }
 
   /* ---------- Objects drift in from a different side each time ---------- */
-  let side = 0;
+  let lane = 0;
   function spawn() {
     const kind = ORDER[nextKind++ % ORDER.length];
     const el = objEl(kind, Math.round(S.W * .85), "mc-float");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
-    const s = ["right", "top", "left", "top"][side++ % 4];
-    const cx = S.x + S.W / 2;
-    const dir = cx > S.w / 2 ? -1 : 1;
-    const restX = clamp(cx + dir * (S.W / 2 + r.width / 2 + rand(30, 70)) - r.width / 2, 0, S.w - r.width);
-    const restY = clamp(S.y + rand(-10, 20), Math.min(yMin(), S.h - r.height), S.h - r.height);
-    const from = s === "right" ? [S.w + 30, restY + rand(-20, 30)] : s === "left" ? [-r.width - 30, restY + rand(-20, 30)] : [restX + rand(-60, 60), S.h + 40];
-    S.obj = { el, kind, w: r.width, h: r.height, fx: from[0], fy: from[1], x: from[0], y: from[1], rx: restX, ry: restY, t: 0, p: 0, rot: rand(-8, 8), seen: false };
+    const l = lane++ % 3;                                        // high, middle, low arc
+    const restX = clamp(S.x - r.width - rand(36, 70), 0, S.w - r.width);
+    const restY = clamp(S.y + [S.W * .55, S.W * .2, -S.W * .05][l] + rand(-6, 6), 0, S.h - r.height);
+    const fromY = clamp(restY + [-30, 20, 50][l] + rand(-10, 10), 0, S.h - r.height);
+    S.obj = { el, kind, w: r.width, h: r.height, fx: -24, fy: fromY, x: -24, y: fromY, rx: restX, ry: restY,
+      arc: [26, -18, 34][l] * (Math.random() < .5 ? -1 : 1) * .6 + [26, -18, 34][l] * .4, t: 0, p: 0, rot: rand(-8, 8), seen: false };
   }
 
   /* ---------- Powers: Mochi becomes what it ate ---------- */
@@ -282,7 +284,7 @@
   const spilled = [];
   function slotX(i, w) {
     const gap = S.wide ? 72 : 58, n = spilled.length;
-    const start = clamp(S.w / 2 - ((n - 1) * gap) / 2 - w / 2, 4, Math.max(4, S.w - (n - 1) * gap - w - 4));
+    const start = clamp(S.homeX + S.W / 2 - ((n - 1) * gap) / 2 - w / 2, 4, Math.max(4, S.w - (n - 1) * gap - w - 4));
     return start + i * gap;
   }
   function spill() {
@@ -359,9 +361,9 @@
 
   /* ---------- Behaviour ---------- */
   function newTarget() {
-    S.tx = rand(0, S.w - S.W);
-    S.ty = rand(yMin(), yMax());
-    if (Math.hypot(S.tx - S.x, S.ty - S.y) < 60) S.tx = clamp(S.x + (S.x > S.w / 2 ? -1 : 1) * rand(80, 150), 0, S.w - S.W);
+    // Stays at his spot on the right: a step or two around it, never a walk across
+    S.tx = clamp(S.homeX - rand(0, 36), 0, S.w - S.W);
+    S.ty = clamp(S.homeY + rand(-4, 14), yMin(), yMax());
   }
 
   function step(dt) {
@@ -393,9 +395,9 @@
         wind.style.transform = `translate3d(${m.x.toFixed(1)}px, ${(-m.y).toFixed(1)}px, 0) rotate(${(-Math.atan2(cy - m.y, cx - m.x) * 180 / Math.PI).toFixed(1)}deg)`;
         if (o.p >= 1) { o.el.remove(); S.eaten.push(o.kind); S.obj = null; stage.classList.remove("sucking"); setMode("full"); setFace("full"); }
       } else {
-        // Drift in from its side, then float gently in place
-        const a = Math.min(1, o.t / 1.6), e = 1 - Math.pow(1 - a, 3);
-        o.x = o.fx + (o.rx - o.fx) * e; o.y = o.fy + (o.ry - o.fy) * e;
+        // Drift in from the left on its own arc, then float gently in place
+        const a = Math.min(1, o.t / 1.8), e = 1 - Math.pow(1 - a, 3);
+        o.x = o.fx + (o.rx - o.fx) * e; o.y = o.fy + (o.ry - o.fy) * e + Math.sin(Math.PI * e) * o.arc;
         const bob = Math.sin(o.t * 2.4) * 3 * a;
         o.el.style.opacity = Math.min(1, o.t * 2).toFixed(2);
         o.el.style.transform = `translate3d(${o.x.toFixed(1)}px, ${(-(o.y + o.h) + bob).toFixed(1)}px, 0) rotate(${(o.rot * (1 - e * .5) + Math.sin(o.t * 1.7) * 2).toFixed(2)}deg)`;
