@@ -31,8 +31,8 @@
     outline: { a: [70, 72], svg: `<rect x="28" y="52" width="84" height="40" rx="12" ${INK}/><rect x="44" y="98" width="68" height="13" rx="6.5" ${INK}/><rect x="60" y="116" width="52" height="12" rx="6" ${INK}/>
       <circle cx="36" cy="104.5" r="3.4" fill="#16171b"/><circle cx="52" cy="122" r="3.4" fill="#16171b"/>` },
     chart: { a: [70, 76], svg: `<rect x="22" y="94" width="26" height="34" rx="6" ${INK}/><rect x="52" y="52" width="36" height="76" rx="8" ${INK}/><rect x="92" y="74" width="26" height="54" rx="6" ${INK}/><rect x="16" y="127" width="108" height="3" rx="1.5" fill="#16171b"/>` },
-    tree: { a: [70, 57], svg: `<path d="M70 74 V88 M32 88 H108 M32 88 V100 M70 88 V100 M108 88 V100" fill="none" stroke="#16171b" stroke-width="3.6" stroke-linecap="round"/>
-      <rect x="44" y="38" width="52" height="38" rx="13" ${INK}/><rect x="20" y="100" width="24" height="24" rx="7" ${INK}/><rect x="58" y="100" width="24" height="24" rx="7" ${INK}/><rect x="96" y="100" width="24" height="24" rx="7" ${INK}/>` },
+    tree: { a: [70, 59], svg: `<path d="M70 76 V88 M42 88 H98 M42 88 V100 M98 88 V100" fill="none" stroke="#16171b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="40" y="40" width="60" height="38" rx="12" ${INK}/><rect x="20" y="100" width="44" height="28" rx="9" ${INK}/><rect x="76" y="100" width="44" height="28" rx="9" ${INK}/>` },
     diamond: { a: [70, 88], svg: `<path d="M70 52 L106 90 L70 126 L34 90Z" ${RIM} stroke-width="10"/>` },
     warning: { a: [70, 110], svg: `<path d="M70 46 L116 124 L24 124Z" ${RIM} stroke-width="11"/><rect x="66" y="66" width="8" height="24" rx="4" fill="#fff"/><circle cx="70" cy="98" r="4.4" fill="#fff"/>` },
     autolayout: { a: [70, 94], svg: `<rect x="12" y="72" width="30" height="54" rx="10" ${INK}/><rect x="50" y="64" width="40" height="62" rx="12" ${INK}/><rect x="98" y="72" width="30" height="54" rx="10" ${INK}/>
@@ -62,7 +62,7 @@
     puzzle: { form: "puzzle", face: "happy", svg: `<svg viewBox="0 0 40 40" width="38" height="38"><path d="M9 10 H16 C15 6 17 3 20 3 C23 3 25 6 24 10 H31 V17 C35 16 37 18 37 21 C37 24 35 26 31 25 V33 H9 V25 C12 26 14 24 14 21 C14 18 12 16 9 17Z" fill="#fde3d6" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>` },
     info: { form: "outline", face: "proud", svg: `<svg viewBox="0 0 46 40" width="44" height="38"><g fill="#cbd3df" stroke="#9aa3b2" stroke-width="1"><rect x="4" y="22" width="20" height="7" rx="2" transform="rotate(-14 14 25)"/><rect x="18" y="8" width="18" height="7" rx="2" transform="rotate(18 27 11)"/><rect x="20" y="25" width="22" height="7" rx="2" transform="rotate(8 31 28)"/><rect x="6" y="9" width="14" height="6" rx="2" transform="rotate(-28 13 12)"/></g><rect x="15" y="15" width="16" height="6" rx="2" fill="var(--accent)" transform="rotate(-6 23 18)"/></svg>` },
     chart: { form: "chart", face: "think", svg: `<svg viewBox="0 0 44 36" width="44" height="36"><rect x="4" y="20" width="9" height="14" rx="2" fill="#cbd3df"/><rect x="17" y="6" width="9" height="28" rx="2" fill="var(--accent)"/><rect x="30" y="13" width="9" height="21" rx="2" fill="#cbd3df"/><rect x="1" y="34" width="42" height="2" rx="1" fill="#16171b"/></svg>` },
-    tree: { form: "tree", face: "proud", svg: `<svg viewBox="0 0 44 38" width="44" height="38"><path d="M22 13 V19 M8 19 H36 M8 19 V25 M22 19 V25 M36 19 V25" stroke="#16171b" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="14" y="2" width="16" height="11" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="2" y="25" width="12" height="10" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="16" y="25" width="12" height="10" rx="3" fill="var(--accent)"/><rect x="30" y="25" width="12" height="10" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/></svg>` },
+    tree: { form: "tree", face: "proud", svg: `<svg viewBox="0 0 44 38" width="44" height="38"><path d="M22 13 V19 M11 19 H33 M11 19 V24 M33 19 V24" stroke="#16171b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="2" width="20" height="11" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="2" y="24" width="18" height="11" rx="3" fill="var(--accent)"/><rect x="24" y="24" width="18" height="11" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/></svg>` },
     component: { form: "diamond", face: "happy", variants: true, svg: `<svg viewBox="0 0 36 36" width="34" height="34"><path d="M18 2 L24 8 L18 14 L12 8Z M8 12 L14 18 L8 24 L2 18Z M28 12 L34 18 L28 24 L22 18Z M18 22 L24 28 L18 34 L12 28Z" fill="#9747ff"/></svg>` },
     warning: { form: "warning", face: "worried", shiver: true, svg: `<svg viewBox="0 0 40 36" width="40" height="36"><path d="M20 3 L37 33 H3Z" fill="#fbd24c" stroke="#16171b" stroke-width="2" stroke-linejoin="round"/><rect x="18.4" y="12" width="3.2" height="11" rx="1.6" fill="#16171b"/><circle cx="20" cy="27.6" r="1.9" fill="#16171b"/></svg>` },
     autolayout: { form: "autolayout", face: "proud", svg: `<svg viewBox="0 0 46 34" width="46" height="34"><rect x="2" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="18" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="34" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><path d="M13 17 H17 M29 17 H33" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M2 3 H44" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 2"/></svg>` },
@@ -177,12 +177,16 @@
     const el = document.createElement("div");
     el.className = "mc-float";
     el.innerHTML = OBJECTS[kind].svg;
+    const sv = el.querySelector("svg"), vb = sv.viewBox.baseVal, big = S.W * 1.3;
+    sv.setAttribute("width", (big * vb.width / Math.max(vb.width, vb.height)).toFixed(1));
+    sv.setAttribute("height", (big * vb.height / Math.max(vb.width, vb.height)).toFixed(1));
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
     const s = ["right", "top", "left", "top"][side++ % 4];
     const cx = S.x + S.W / 2;
-    const restX = clamp(cx + (cx > S.w / 2 ? -1 : 1) * rand(110, 170) - r.width / 2, 0, S.w - r.width);
-    const restY = clamp(S.y + rand(10, S.W * .9), yMin(), S.h - r.height - 6);
+    const dir = cx > S.w / 2 ? -1 : 1;
+    const restX = clamp(cx + dir * (S.W / 2 + r.width / 2 + rand(30, 70)) - r.width / 2, 0, S.w - r.width);
+    const restY = clamp(S.y + rand(-10, 20), Math.min(yMin(), S.h - r.height), S.h - r.height);
     const from = s === "right" ? [S.w + 30, restY + rand(-20, 30)] : s === "left" ? [-r.width - 30, restY + rand(-20, 30)] : [restX + rand(-60, 60), S.h + 40];
     S.obj = { el, kind, w: r.width, h: r.height, fx: from[0], fy: from[1], x: from[0], y: from[1], rx: restX, ry: restY, t: 0, p: 0, rot: rand(-8, 8), seen: false };
   }
@@ -190,7 +194,7 @@
   /* ---------- Powers: Mochi becomes what it ate ---------- */
   function startPower(kind) {
     const o = OBJECTS[kind];
-    S.power = kind; S.powerT = 4.2;
+    S.power = kind; S.powerT = 3.4;
     S.lastFace = o.face; setForm(o.form);
     puff();
     if (o.variants) setTimeout(variants, 450);
@@ -339,7 +343,7 @@
     const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep";
     if (!S.obj && !S.power && !busy) {
       S.nextSpawn -= dt;
-      if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(4.5, 7); }
+      if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(2.2, 3.4); }
     }
 
     const o = S.obj;
@@ -422,7 +426,7 @@
       case "full": {
         const k = Math.min(1, S.modeT / .7);
         sx = 1.18 - k * .1 + Math.sin(S.modeT * 22) * .03 * (1 - k); sy = .9 + k * .06;
-        if (S.modeT > .75) { setMode("idle"); S.idleFor = 4.2; startPower(S.eaten[S.eaten.length - 1]); }
+        if (S.modeT > .75) { setMode("idle"); S.idleFor = 3.4; startPower(S.eaten[S.eaten.length - 1]); }
         break;
       }
       case "held": {
