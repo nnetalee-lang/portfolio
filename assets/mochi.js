@@ -58,15 +58,54 @@
   };
 
   /* ---------- Objects (literal, no cards) and what they turn Mochi into ---------- */
+  /* Soft, tinted palette: peach (the site accent, softened), sky, mint, lavender, butter.
+     § is replaced with a unique id per instance so gradients never clash. */
+  const LG = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
   const OBJECTS = {
-    puzzle: { form: "puzzle", face: "happy", svg: `<svg viewBox="0 0 40 40" width="38" height="38"><path d="M9 10 H16 C15 6 17 3 20 3 C23 3 25 6 24 10 H31 V17 C35 16 37 18 37 21 C37 24 35 26 31 25 V33 H9 V25 C12 26 14 24 14 21 C14 18 12 16 9 17Z" fill="#fde3d6" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>` },
-    info: { form: "outline", face: "proud", svg: `<svg viewBox="0 0 46 40" width="44" height="38"><g fill="#cbd3df" stroke="#9aa3b2" stroke-width="1"><rect x="4" y="22" width="20" height="7" rx="2" transform="rotate(-14 14 25)"/><rect x="18" y="8" width="18" height="7" rx="2" transform="rotate(18 27 11)"/><rect x="20" y="25" width="22" height="7" rx="2" transform="rotate(8 31 28)"/><rect x="6" y="9" width="14" height="6" rx="2" transform="rotate(-28 13 12)"/></g><rect x="15" y="15" width="16" height="6" rx="2" fill="var(--accent)" transform="rotate(-6 23 18)"/></svg>` },
-    chart: { form: "chart", face: "think", svg: `<svg viewBox="0 0 44 36" width="44" height="36"><rect x="4" y="20" width="9" height="14" rx="2" fill="#cbd3df"/><rect x="17" y="6" width="9" height="28" rx="2" fill="var(--accent)"/><rect x="30" y="13" width="9" height="21" rx="2" fill="#cbd3df"/><rect x="1" y="34" width="42" height="2" rx="1" fill="#16171b"/></svg>` },
-    tree: { form: "tree", face: "proud", svg: `<svg viewBox="0 0 44 38" width="44" height="38"><path d="M22 13 V19 M11 19 H33 M11 19 V24 M33 19 V24" stroke="#16171b" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="2" width="20" height="11" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="2" y="24" width="18" height="11" rx="3" fill="var(--accent)"/><rect x="24" y="24" width="18" height="11" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/></svg>` },
-    component: { form: "diamond", face: "happy", variants: true, svg: `<svg viewBox="0 0 36 36" width="34" height="34"><path d="M18 2 L24 8 L18 14 L12 8Z M8 12 L14 18 L8 24 L2 18Z M28 12 L34 18 L28 24 L22 18Z M18 22 L24 28 L18 34 L12 28Z" fill="#9747ff"/></svg>` },
-    warning: { form: "warning", face: "worried", shiver: true, svg: `<svg viewBox="0 0 40 36" width="40" height="36"><path d="M20 3 L37 33 H3Z" fill="#fbd24c" stroke="#16171b" stroke-width="2" stroke-linejoin="round"/><rect x="18.4" y="12" width="3.2" height="11" rx="1.6" fill="#16171b"/><circle cx="20" cy="27.6" r="1.9" fill="#16171b"/></svg>` },
-    autolayout: { form: "autolayout", face: "proud", svg: `<svg viewBox="0 0 46 34" width="46" height="34"><rect x="2" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="18" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><rect x="34" y="7" width="10" height="20" rx="3" fill="#fff" stroke="#16171b" stroke-width="1.6"/><path d="M13 17 H17 M29 17 H33" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><path d="M2 3 H44" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="2 2"/></svg>` },
+    puzzle: { form: "puzzle", face: "happy", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§p", "#ffe6d8", "#f7b493")}</defs>
+      <g transform="rotate(-8 60 60)"><path d="M27 30 H47 C44 18 51 10 60 10 C69 10 76 18 73 30 H93 V50 C105 47 111 54 111 63 C111 72 105 79 93 76 V99 H27 V76 C37 79 43 72 43 63 C43 54 37 47 27 50Z" fill="url(#§p)" stroke="#ef9c76" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M34 40 V36 Q34 34 36 34 H44" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></g></svg>` },
+    info: { form: "outline", face: "proud", svg: `<svg viewBox="0 0 120 120"><g stroke="#c4d3e6" stroke-width="2.2">
+      <g transform="rotate(-24 32 38)"><rect x="12" y="30" width="40" height="16" rx="5" fill="#fff"/><rect x="18" y="36" width="20" height="4" rx="2" fill="#dce6f2" stroke="none"/></g>
+      <g transform="rotate(16 77 42)"><rect x="52" y="34" width="50" height="17" rx="5" fill="#fff"/><rect x="59" y="40.5" width="28" height="4" rx="2" fill="#dce6f2" stroke="none"/></g>
+      <g transform="rotate(-14 34 80)"><rect x="10" y="72" width="48" height="17" rx="5" fill="#eef4fb"/><rect x="17" y="78.5" width="24" height="4" rx="2" fill="#cddbec" stroke="none"/></g>
+      <g transform="rotate(8 84 88)"><rect x="58" y="80" width="52" height="17" rx="5" fill="#fff"/><rect x="65" y="86.5" width="30" height="4" rx="2" fill="#dce6f2" stroke="none"/></g></g>
+      <g transform="rotate(-5 60 63)"><rect x="34" y="54" width="52" height="18" rx="5.5" fill="#ffe2d3" stroke="#f1a581" stroke-width="2.2"/><rect x="41" y="61" width="30" height="4" rx="2" fill="#f4b393"/></g></svg>` },
+    chart: { form: "chart", face: "think", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§s", "#e3eefa", "#b7d1ee")}${LG("§t", "#ffe0cf", "#f4a682")}</defs>
+      <path d="M12 40 H108 M12 70 H108" stroke="#dfe7f1" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+      <rect x="18" y="62" width="22" height="38" rx="6" fill="url(#§s)" stroke="#a9c6e8" stroke-width="2"/>
+      <rect x="49" y="24" width="22" height="76" rx="6" fill="url(#§t)" stroke="#ef9c76" stroke-width="2"/>
+      <rect x="80" y="46" width="22" height="54" rx="6" fill="url(#§s)" stroke="#a9c6e8" stroke-width="2"/>
+      <rect x="10" y="100" width="100" height="3.4" rx="1.7" fill="#c4d3e6"/></svg>` },
+    tree: { form: "tree", face: "proud", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§m", "#e4f6ee", "#bfe6d3")}</defs>
+      <path d="M60 46 V60 M32 60 H88 M32 60 V74 M88 60 V74" fill="none" stroke="#92d0b4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="34" y="16" width="52" height="30" rx="9" fill="#fff" stroke="#92d0b4" stroke-width="2.5"/><rect x="44" y="28" width="32" height="5" rx="2.5" fill="#cdeadc"/>
+      <rect x="10" y="74" width="44" height="28" rx="8" fill="url(#§m)" stroke="#8acbae" stroke-width="2.5"/><rect x="18" y="85.5" width="22" height="5" rx="2.5" fill="#fff" fill-opacity=".85"/>
+      <rect x="66" y="74" width="44" height="28" rx="8" fill="#fff" stroke="#92d0b4" stroke-width="2.5"/><rect x="74" y="85.5" width="22" height="5" rx="2.5" fill="#cdeadc"/></svg>` },
+    component: { form: "diamond", face: "happy", variants: true, svg: `<svg viewBox="0 0 120 120"><defs>${LG("§l", "#efe9fe", "#c4b1f5")}</defs>
+      <g fill="url(#§l)" stroke="#b9a3f0" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M60 11 L76 27 L60 43 L44 27Z"/><path d="M27 44 L43 60 L27 76 L11 60Z"/><path d="M93 44 L109 60 L93 76 L77 60Z"/><path d="M60 77 L76 93 L60 109 L44 93Z"/></g>
+      <path d="M53 24 L58 19" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".9"/></svg>` },
+    warning: { form: "warning", face: "worried", shiver: true, svg: `<svg viewBox="0 0 120 120"><defs>${LG("§y", "#fff5d6", "#f8d983")}</defs>
+      <path d="M60 16 L105 96 H15Z" fill="url(#§y)" stroke="#eec35c" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="55.5" y="44" width="9" height="30" rx="4.5" fill="#b98a2e"/><circle cx="60" cy="85" r="5.5" fill="#b98a2e"/></svg>` },
+    autolayout: { form: "autolayout", face: "proud", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§k", "#e3eefa", "#bcd4ef")}</defs>
+      <rect x="8" y="28" width="104" height="66" rx="12" fill="#faf8ff" stroke="#c6b6f4" stroke-width="2.2"/>
+      <rect x="18" y="39" width="22" height="44" rx="7" fill="url(#§k)" stroke="#a9c6e8" stroke-width="2"/>
+      <rect x="49" y="39" width="22" height="44" rx="7" fill="url(#§k)" stroke="#a9c6e8" stroke-width="2"/>
+      <rect x="80" y="39" width="22" height="44" rx="7" fill="url(#§k)" stroke="#a9c6e8" stroke-width="2"/>
+      <rect x="41.5" y="53" width="6" height="16" rx="3" fill="#f7b8a0"/><rect x="72.5" y="53" width="6" height="16" rx="3" fill="#f7b8a0"/>
+      <rect x="8" y="16" width="34" height="7" rx="3.5" fill="#e2d9fb"/></svg>` },
   };
+  let uid = 0;
+  function objEl(kind, size, cls) {
+    const el = document.createElement("div");
+    el.className = cls;
+    el.innerHTML = OBJECTS[kind].svg.replace(/§/g, "mo" + uid++);
+    const sv = el.querySelector("svg");
+    sv.setAttribute("width", size); sv.setAttribute("height", size);
+    return el;
+  }
   const ORDER = ["puzzle", "chart", "info", "warning", "tree", "component", "autolayout"];
   let nextKind = 0;
 
@@ -174,12 +213,7 @@
   let side = 0;
   function spawn() {
     const kind = ORDER[nextKind++ % ORDER.length];
-    const el = document.createElement("div");
-    el.className = "mc-float";
-    el.innerHTML = OBJECTS[kind].svg;
-    const sv = el.querySelector("svg"), vb = sv.viewBox.baseVal, big = S.W * 1.3;
-    sv.setAttribute("width", (big * vb.width / Math.max(vb.width, vb.height)).toFixed(1));
-    sv.setAttribute("height", (big * vb.height / Math.max(vb.width, vb.height)).toFixed(1));
+    const el = objEl(kind, Math.round(S.W * 1.3), "mc-float");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
     const s = ["right", "top", "left", "top"][side++ % 4];
@@ -255,9 +289,7 @@
     const kind = S.eaten.pop();
     if (!kind) return;
     const m = mouthPoint();
-    const el = document.createElement("div");
-    el.className = "mc-spilled";
-    el.innerHTML = OBJECTS[kind].svg;
+    const el = objEl(kind, S.wide ? 50 : 42, "mc-spilled");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
     spilled.push({ el, w: r.width, h: r.height, x: m.x - r.width / 2, y: m.y - r.height / 2, vx: rand(-200, 200) + S.vx * .2, vy: rand(60, 200), r: 0, vr: rand(-420, 420), settled: false });

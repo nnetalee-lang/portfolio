@@ -679,8 +679,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 /* Objects: literal shapes, no cards */
 .mc-float, .mc-spilled { position: absolute; left: 0; top: 100%; pointer-events: none; will-change: transform; line-height: 0; }
 .mc-float { opacity: 0; }
-.mc-float svg [stroke] { vector-effect: non-scaling-stroke; stroke-width: 2.4px; }
-.mc-float svg, .mc-spilled svg { display: block; overflow: visible; filter: drop-shadow(0 6px 8px rgba(15, 23, 43, .14)); }
+.mc-float svg, .mc-spilled svg { display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(40, 52, 80, .10)); }
 
 /* Variants: a component-set frame with three versions of Mochi */
 .mc-ghosts { position: absolute; inset: 0; pointer-events: none; }
