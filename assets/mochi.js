@@ -21,10 +21,10 @@
   const INK = 'fill="url(#mc-ink)"';
   const RIM = 'fill="url(#mc-ink)" stroke="url(#mc-ink)" stroke-linejoin="round"';
   const FORMS = {
-    mochi: { a: [70, 96], svg: `<ellipse cx="54" cy="130" rx="9" ry="3.6" fill="#0a0a0b"/><ellipse cx="86" cy="130" rx="9" ry="3.6" fill="#0a0a0b"/>
-      <path d="M68 59 C66 51 70 45 77 46 C72 48 71 53 73 58" fill="#111"/>
+    mochi: { a: [70, 96], svg: `<ellipse cx="54" cy="130" rx="9" ry="3.6" fill="#1b1c20"/><ellipse cx="86" cy="130" rx="9" ry="3.6" fill="#1b1c20"/>
+      <path d="M68 59 C66 51 70 45 77 46 C72 48 71 53 73 58" fill="#1b1c20"/>
       <path d="M70 58 C98 58 114 76 114 100 C114 116 102 128 70 128 C38 128 26 116 26 100 C26 76 42 58 70 58Z" ${INK}/>
-      <path d="M38 82 C44 72 54 66 62 65" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="4.5" stroke-linecap="round"/>` },
+` },
     games: { a: [70, 90], svg: `<path d="M40 66 H100 C118 66 130 80 130 100 C130 118 122 128 110 128 C100 128 96 120 88 114 H52 C44 120 40 128 30 128 C18 128 10 118 10 100 C10 80 22 66 40 66Z" ${INK}/>
       <path d="M28 93 V107 M21 100 H35" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
       <g fill="#fff" fill-opacity=".3"><circle cx="110" cy="92" r="3.2"/><circle cx="118" cy="100" r="3.2"/><circle cx="102" cy="100" r="3.2"/><circle cx="110" cy="108" r="3.2"/></g>` },
@@ -139,7 +139,7 @@
     <button type="button" class="mc-creature" aria-label="Mochi, an ink creature that turns into my hobbies. Drag to pick it up and shake it.">
       <svg class="mc-svg" viewBox="0 0 140 140" aria-hidden="true">
         <defs>
-          <radialGradient id="mc-ink" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#3c3d42"/><stop offset=".45" stop-color="#18191c"/><stop offset="1" stop-color="#060607"/></radialGradient>
+          <radialGradient id="mc-ink" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#222327"/><stop offset="1" stop-color="#1b1c20"/></radialGradient>
           <filter id="mc-rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
           <radialGradient id="mc-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f172b" stop-opacity=".22"/><stop offset="1" stop-color="#0f172b" stop-opacity="0"/></radialGradient>
         </defs>
