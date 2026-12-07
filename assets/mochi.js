@@ -239,7 +239,7 @@
   /* ---------- Powers: Mochi becomes what it ate ---------- */
   function startPower(kind) {
     const o = OBJECTS[kind];
-    S.power = kind; S.powerT = 3.4;
+    S.power = kind; S.powerT = 2.4;
     S.lastFace = o.face; setForm(o.form);
     if (window.nlaHobbyCap) window.nlaHobbyCap(o.cap);
     puff();
@@ -402,7 +402,7 @@
     const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep";
     if (S.born && !S.obj && !S.power && !busy && !spilled.length) {
       S.nextSpawn -= dt;
-      if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(2.2, 3.4); }
+      if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(.6, 1.1); }
     }
 
     const o = S.obj;
@@ -421,7 +421,7 @@
         if (o.p >= 1) { o.el.remove(); S.eaten.push(o.kind); S.obj = null; stage.classList.remove("sucking"); setMode("full"); setFace("full"); }
       } else {
         // Drift in from the left on its own arc, then float gently in place
-        const a = Math.min(1, o.t / 1.8), e = 1 - Math.pow(1 - a, 3);
+        const a = Math.min(1, o.t / 1.3), e = 1 - Math.pow(1 - a, 3);
         o.x = o.fx + (o.rx - o.fx) * e; o.y = o.fy + (o.ry - o.fy) * e + Math.sin(Math.PI * e) * o.arc;
         const bob = Math.sin(o.t * 2.4) * 3 * a;
         o.el.style.opacity = Math.min(1, o.t * 2).toFixed(2);
@@ -456,7 +456,7 @@
         setFace(S.power ? powerFace : "idle");
         if (d <= 2) {
           S.hopPh = 0;
-          if (!S.power && S.t > 20 && Math.random() < .15) { setMode("sleep"); S.sleepFor = rand(5, 8); setFace("sleep"); }
+          if (!S.power && nextKind >= ORDER.length && Math.random() < .15) { setMode("sleep"); S.sleepFor = rand(5, 8); setFace("sleep"); }
           else { setMode("idle"); S.idleFor = rand(2, 4); }
         }
         break;
@@ -485,7 +485,7 @@
       case "full": {
         const k = Math.min(1, S.modeT / .7);
         sx = 1.18 - k * .1 + Math.sin(S.modeT * 22) * .03 * (1 - k); sy = .9 + k * .06;
-        if (S.modeT > .75) { setMode("idle"); S.idleFor = 3.4; startPower(S.eaten[S.eaten.length - 1]); }
+        if (S.modeT > .75) { setMode("idle"); S.idleFor = 2.4; startPower(S.eaten[S.eaten.length - 1]); }
         break;
       }
       case "held": {
