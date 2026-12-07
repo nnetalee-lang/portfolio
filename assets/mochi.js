@@ -93,19 +93,29 @@
       <path d="M8 100 L46 46 Q60 36 74 46 L112 100Z" fill="url(#§j)" stroke="#9fbfe6" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M46 46 Q60 36 74 46 L69 55 L63 50 L57 57 L51 51Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
       <rect x="4" y="100" width="112" height="3.4" rx="1.7" fill="#c4d3e6"/></svg>` },
-    skiing: { form: "ski", face: "happy", slide: true, cap: "I go skiing", svg: `<svg viewBox="0 0 120 120">
-      <path d="M22 104 L92 22 Q97 16 102 21" fill="none" stroke="#f4a682" stroke-width="7" stroke-linecap="round"/>
-      <path d="M98 104 L28 22 Q23 16 18 21" fill="none" stroke="#9cc0e6" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#d5e2f1"><circle cx="14" cy="40" r="2.6"/><circle cx="106" cy="54" r="2.2"/><circle cx="60" cy="10" r="2"/></g></svg>` },
+    skiing: { form: "ski", face: "happy", slide: true, cap: "I go skiing", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§w", "#f4f8fd", "#d6e5f5")}</defs>
+      <path d="M2 112 C24 96 62 84 118 52 V114 H2Z" fill="url(#§w)" stroke="#c4d6ec" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M40 22 L26 86 M58 18 L46 82" stroke="#9aa6b8" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="37.5" y="14" width="6" height="11" rx="3" fill="#8e76e0" transform="rotate(12 40 19)"/><rect x="55.5" y="10" width="6" height="11" rx="3" fill="#8e76e0" transform="rotate(12 58 15)"/>
+      <circle cx="27.5" cy="80" r="4.2" fill="none" stroke="#9aa6b8" stroke-width="2"/><circle cx="47.5" cy="76" r="4.2" fill="none" stroke="#9aa6b8" stroke-width="2"/>
+      <path d="M12 100 L90 58 Q99 53 101 61" fill="none" stroke="#f4a682" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 108 L100 66 Q109 61 111 69" fill="none" stroke="#ef8f66" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="47" y="70" width="12" height="9" rx="2.5" fill="#c9b8f6" stroke="#b39ef0" stroke-width="1.6" transform="rotate(-28 53 75)"/>
+      <rect x="57" y="78" width="12" height="9" rx="2.5" fill="#c9b8f6" stroke="#b39ef0" stroke-width="1.6" transform="rotate(-28 63 83)"/>
+      <g fill="#c9d9ee"><circle cx="86" cy="22" r="2.6"/><circle cx="104" cy="34" r="2"/><circle cx="74" cy="10" r="1.8"/></g></svg>` },
     boardgames: { form: "die", face: "happy", cap: "I love board games", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§d", "#ffffff", "#e3ecf7")}${LG("§n", "#e4f6ee", "#bfe6d3")}</defs>
       <g transform="rotate(-10 46 62)"><rect x="16" y="32" width="60" height="60" rx="13" fill="url(#§d)" stroke="#b6cbe6" stroke-width="2.5"/>
       <g fill="#f5a582"><circle cx="31" cy="47" r="5"/><circle cx="61" cy="47" r="5"/><circle cx="46" cy="62" r="5"/><circle cx="31" cy="77" r="5"/><circle cx="61" cy="77" r="5"/></g></g>
       <g fill="url(#§n)" stroke="#8acbae" stroke-width="2.5" stroke-linejoin="round"><path d="M84 100 C84 84 88 72 96 66 C104 72 108 84 108 100Z"/><circle cx="96" cy="56" r="9"/><rect x="80" y="98" width="32" height="7" rx="3.5"/></g></svg>` },
-    ink: { form: "brush", face: "think", cap: "I paint with Chinese ink", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§b", "#fdf3d9", "#f2d58a")}</defs>
-      <path d="M12 104 C32 94 56 110 82 100 C92 96 100 98 108 102" fill="none" stroke="#2b2d34" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
-      <g transform="rotate(32 60 52)"><rect x="53" y="2" width="14" height="60" rx="7" fill="url(#§b)" stroke="#e6c46a" stroke-width="2.5"/>
-      <rect x="51" y="60" width="18" height="10" rx="3" fill="#dfe6ef" stroke="#b6c4d8" stroke-width="2"/>
-      <path d="M52 70 H68 C70 82 64 94 60 100 C56 94 50 82 52 70Z" fill="#2b2d34"/></g></svg>` },
+    ink: { form: "brush", face: "think", paint: true, cap: "I paint with Chinese ink", svg: `<svg viewBox="0 0 120 120">
+      <g transform="rotate(-6 60 60)"><rect x="22" y="12" width="70" height="94" rx="4" fill="#fbf7ee" stroke="#e5d9c2" stroke-width="2"/>
+      <g stroke="#2b2d34" stroke-linecap="round" fill="none"><path d="M50 98 L50 76 M50.5 72 L51 52 M51.5 48 L52.5 26" stroke-width="5"/>
+      <path d="M48 79 h5 M48.5 55 h5 M49.5 31 h5" stroke-width="2.4"/></g>
+      <g fill="#2b2d34"><path d="M52 52 C60 46 70 42 80 42 C72 49 62 53 52 55Z"/><path d="M52 50 C58 40 66 34 76 30 C70 38 62 45 52 52Z" opacity=".85"/>
+      <path d="M50 76 C42 70 34 68 28 70 C35 74 42 77 50 78Z" opacity=".9"/><path d="M52.5 28 C60 22 68 20 76 21 C69 26 61 29 52.5 31Z" opacity=".8"/></g>
+      <rect x="74" y="88" width="10" height="10" rx="1.5" fill="#e0745f"/></g>
+      <g transform="rotate(38 98 70)"><rect x="95" y="34" width="7" height="50" rx="3.5" fill="#ead9ad" stroke="#d2b57a" stroke-width="1.6"/>
+      <rect x="94" y="82" width="9" height="6" rx="2" fill="#3a2e26"/><path d="M94.5 88 H102.5 C103 96 100 102 98.5 106 C97 102 94 96 94.5 88Z" fill="#1d1d20"/></g></svg>` },
   };
   let uid = 0;
   function objEl(kind, size, cls) {
@@ -260,9 +270,30 @@
     powers++;
     puff();
     if (o.variants) setTimeout(variants, 450);
+    if (o.paint) setTimeout(() => { if (S.power === kind) paintBamboo(); }, 250);
+  }
+  // While Mochi is the brush, a bamboo stalk is painted on the floor beside it, stroke by stroke
+  let painting = null;
+  function paintBamboo() {
+    painting = document.createElement("div");
+    painting.className = "mc-paint";
+    const h = S.W * 1.05;
+    painting.innerHTML = `<svg viewBox="0 0 60 100" width="${(h * .6).toFixed(0)}" height="${h.toFixed(0)}"><g filter="url(#mc-rough)" fill="none" stroke="#16171b" stroke-linecap="round">
+      <path class="st" style="--d:0ms" d="M30 98 L30 72" stroke-width="5.5"/><path class="st" style="--d:260ms" d="M30.4 68 L31 44" stroke-width="5"/><path class="st" style="--d:520ms" d="M31.3 40 L32.2 16" stroke-width="4.4"/></g>
+      <g fill="#16171b" filter="url(#mc-rough)"><path class="lf" style="--d:760ms" d="M31 44 C40 37 50 33 59 33 C51 40 42 44 31 46Z"/><path class="lf" style="--d:880ms;transform-origin:100% 50%" d="M30 72 C21 66 12 64 4 66 C12 71 21 74 30 74Z"/><path class="lf" style="--d:1000ms" d="M32 18 C39 11 47 8 55 8 C49 14 41 18 32 20Z"/></g></svg>`;
+    painting.style.left = Math.max(0, S.x - h * .62) + "px";
+    painting.style.bottom = S.y + 2 + "px";
+    stage.appendChild(painting);
+    requestAnimationFrame(() => painting && painting.classList.add("in"));
+  }
+  function clearPainting() {
+    if (!painting) return;
+    const p = painting; painting = null;
+    p.classList.add("out"); setTimeout(() => p.remove(), 500);
   }
   function endPower() {
     if (!S.power) return;
+    clearPainting();
     S.power = null; S.lastFace = "idle"; setForm("mochi"); puff();
     maybeHint();
   }
@@ -548,6 +579,7 @@
       S.lookT.x = 0; S.lookT.y = .7;
     }
     if (S.mode !== "held" && S.dizzy > 0) { S.dizzy -= dt; rot += Math.sin(S.t * 9) * 4; }
+    if (S.power && OBJECTS[S.power].paint && S.mode !== "held") rot += -10 + Math.sin(S.t * 5) * 4;
     if (S.power && OBJECTS[S.power].slide && S.mode !== "held") { rot += -7; S.x = clamp(S.x + Math.cos(S.t * 2.2) * 26 * dt, 0, S.w - S.W); S.hopY = Math.abs(Math.sin(S.t * 2.2)) * 3; }
     if (S.power && OBJECTS[S.power].shiver && S.mode !== "held") { rot += Math.sin(S.t * 55) * 2; S.x += Math.sin(S.t * 70) * .5; }
 

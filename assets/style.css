@@ -704,3 +704,12 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .mc-hint { position: absolute; bottom: 4px; display: flex; align-items: flex-end; gap: 2px; color: var(--muted); font: italic 400 15px/1.25 var(--font-cap); text-align: right; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .mc-hint.in { opacity: 1; transform: none; }
 .mc-hint svg { flex: none; margin-bottom: 10px; overflow: visible; }
+
+/* Bamboo that Mochi paints while it is the brush */
+.mc-paint { position: absolute; pointer-events: none; line-height: 0; transition: opacity .45s ease; }
+.mc-paint svg { overflow: visible; }
+.mc-paint .st { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .26s ease-out var(--d); }
+.mc-paint .lf { opacity: 0; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(.2); transition: opacity .2s ease var(--d), transform .3s ease-out var(--d); }
+.mc-paint.in .st { stroke-dashoffset: 0; }
+.mc-paint.in .lf { opacity: .92; transform: none; }
+.mc-paint.out { opacity: 0; }
