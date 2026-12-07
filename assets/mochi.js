@@ -310,18 +310,25 @@
   /* ---------- Spilled items: out of the mouth, onto the floor, into a tidy row ---------- */
   const spilled = [];
   function slotX(i, w) {
-    const gap = S.wide ? 72 : 58, n = spilled.length;
+    const n = spilled.length, gap = Math.min(S.wide ? 72 : 58, n > 1 ? (S.w - w - 8) / (n - 1) : 72);
     const start = clamp(S.homeX + S.W / 2 - ((n - 1) * gap) / 2 - w / 2, 4, Math.max(4, S.w - (n - 1) * gap - w - 4));
     return start + i * gap;
   }
+  // Everything comes out, eaten or not yet: the hobbies just eaten first, then the rest
+  function spillQueue() {
+    const onFloor = new Set(spilled.map(it => it.kind)), q = [];
+    [...S.eaten].reverse().concat(ORDER).forEach(k => { if (!onFloor.has(k) && !q.includes(k)) q.push(k); });
+    return q;
+  }
   function spill() {
-    const kind = S.eaten.pop();
+    const kind = spillQueue()[0];
     if (!kind) return;
+    S.eaten = S.eaten.filter(k => k !== kind);
     const m = mouthPoint();
-    const el = objEl(kind, S.wide ? 50 : 42, "mc-spilled");
+    const el = objEl(kind, S.wide ? 50 : 38, "mc-spilled");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
-    spilled.push({ el, w: r.width, h: r.height, x: m.x - r.width / 2, y: m.y - r.height / 2, vx: rand(-200, 200) + S.vx * .2, vy: rand(60, 200), r: 0, vr: rand(-420, 420), settled: false });
+    spilled.push({ el, kind, w: r.width, h: r.height, x: m.x - r.width / 2, y: m.y - r.height / 2, vx: rand(-200, 200) + S.vx * .2, vy: rand(60, 200), r: 0, vr: rand(-420, 420), settled: false });
     S.sx = .84; S.sy = 1.2;
   }
   let floorT = 0;
@@ -380,7 +387,7 @@
     h.lx = px; h.lt = now;
     S.x = clamp(px - h.ox, -S.W * .4, S.w - S.W * .6);
     S.y = clamp(py - h.oy, 0, S.h + S.W * .4);
-    if (S.shake >= 3) {
+    if (S.shake >= 2) {
       S.shake = 1;
       if (S.power) endPower();
       spill();
@@ -517,6 +524,7 @@
       }
       case "fall": {
         const floor = clamp(S.y, yMin(), yMax());
+        S.x += (clamp(S.x, 0, S.w - S.W) - S.x) * Math.min(1, dt * 10);   // back inside the area if dropped at an edge
         if (S.y > floor + .5) { S.vy -= 1400 * dt; S.y = Math.max(floor, S.y + S.vy * dt); sx = .92; sy = 1.1; }
         else {
           S.y = floor; S.sx = 1.25; S.sy = .78;
