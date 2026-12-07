@@ -68,45 +68,47 @@
   /* Soft, tinted palette: peach (the site accent, softened), sky, mint, lavender, butter.
      § is replaced with a unique id per instance so gradients never clash. */
   const LG = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  /* Objects in ink: flat washes of diluted ink, brush outlines with soft uneven edges (the same
+     #mc-rough filter as Mochi), and red only where sumi-e would use it (a sun, a seal). */
+  const K = "#1d1e22", W1 = "#e2e3e6", W2 = "#b9bbc1", W3 = "#7f828b", W4 = "#4a4c53", RED = "#d33a2c";
+  const OUT = `stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const OBJECTS = {
-    games: { form: "games", face: "happy", cap: "I play video games", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§g", "#f1ecfe", "#c9b8f6")}</defs>
-      <path d="M34 38 H86 C102 38 112 50 112 68 C112 86 104 96 94 96 C86 96 82 88 76 84 H44 C38 88 34 96 26 96 C16 96 8 86 8 68 C8 50 18 38 34 38Z" fill="url(#§g)" stroke="#b39ef0" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M30 57 V73 M22 65 H38" stroke="#8e76e0" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="88" cy="56" r="4.6" fill="#f5ab88"/><circle cx="97" cy="65" r="4.6" fill="#9cc0e6"/><circle cx="79" cy="65" r="4.6" fill="#92d0b4"/><circle cx="88" cy="74" r="4.6" fill="#f3cf6a"/>
-      <rect x="50" y="52" width="8" height="4" rx="2" fill="#fff" fill-opacity=".85"/><rect x="62" y="52" width="8" height="4" rx="2" fill="#fff" fill-opacity=".85"/></svg>` },
-    lego: { form: "lego", face: "proud", cap: "I build with LEGO", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§r", "#ffe6d8", "#f6ac88")}</defs>
-      <g fill="url(#§r)" stroke="#ec9670" stroke-width="2.5" stroke-linejoin="round"><rect x="20" y="32" width="14" height="16" rx="3.5"/><rect x="42" y="32" width="14" height="16" rx="3.5"/><rect x="64" y="32" width="14" height="16" rx="3.5"/><rect x="86" y="32" width="14" height="16" rx="3.5"/>
-      <rect x="12" y="44" width="96" height="48" rx="8"/></g>
-      <g fill="#fff" fill-opacity=".75"><rect x="23" y="35" width="8" height="2.6" rx="1.3"/><rect x="45" y="35" width="8" height="2.6" rx="1.3"/><rect x="67" y="35" width="8" height="2.6" rx="1.3"/><rect x="89" y="35" width="8" height="2.6" rx="1.3"/></g>
-      <path d="M20 52 V60" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg>` },
-    cooking: { form: "pot", face: "proud", cap: "I cook and host friends", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§c", "#ffe6d8", "#f5ad8b")}</defs>
-      <path d="M46 30 c-6 -7 6 -10 0 -18 M60 26 c-6 -7 6 -10 0 -18 M74 30 c-6 -7 6 -10 0 -18" fill="none" stroke="#c9d4e2" stroke-width="3" stroke-linecap="round"/>
-      <g fill="url(#§c)" stroke="#ec9670" stroke-width="2.5" stroke-linejoin="round"><rect x="8" y="64" width="16" height="9" rx="4.5"/><rect x="96" y="64" width="16" height="9" rx="4.5"/>
+    games: { form: "games", face: "happy", cap: "I play video games", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <path d="M34 38 H86 C102 38 112 50 112 68 C112 86 104 96 94 96 C86 96 82 88 76 84 H44 C38 88 34 96 26 96 C16 96 8 86 8 68 C8 50 18 38 34 38Z" fill="${W1}" ${OUT}/>
+      <path d="M30 56 V74 M21 65 H39" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="88" cy="56" r="5" fill="${RED}"/><circle cx="98" cy="66" r="5" fill="${K}"/><circle cx="78" cy="66" r="5" fill="${K}"/><circle cx="88" cy="76" r="5" fill="${W3}"/>
+      <path d="M50 54 h8 M62 54 h8" stroke="${W3}" stroke-width="4" stroke-linecap="round"/></g></svg>` },
+    lego: { form: "lego", face: "proud", cap: "I build with LEGO", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)" fill="${W2}" ${OUT}>
+      <rect x="20" y="31" width="15" height="16" rx="3.5"/><rect x="42" y="31" width="15" height="16" rx="3.5"/><rect x="64" y="31" width="15" height="16" rx="3.5"/><rect x="86" y="31" width="15" height="16" rx="3.5"/>
+      <rect x="12" y="44" width="97" height="48" rx="7"/></g>
+      <path d="M22 56 V80" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>` },
+    cooking: { form: "pot", face: "proud", cap: "I cook and host friends", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <path d="M46 30 c-6 -7 6 -10 0 -18 M60 26 c-6 -7 6 -10 0 -18 M74 30 c-6 -7 6 -10 0 -18" fill="none" stroke="${W2}" stroke-width="3.4" stroke-linecap="round"/>
+      <g fill="${W4}" ${OUT}><rect x="7" y="64" width="17" height="9" rx="4.5"/><rect x="96" y="64" width="17" height="9" rx="4.5"/>
       <rect x="20" y="58" width="80" height="42" rx="12"/><path d="M22 58 Q60 34 98 58Z"/><circle cx="60" cy="42" r="5"/></g>
-      <rect x="20" y="70" width="80" height="5" fill="#fff" fill-opacity=".5"/></svg>` },
-    travel: { form: "plane", face: "happy", cap: "I travel the world", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§v", "#f0f6fd", "#b9d3ef")}</defs>
-      <path d="M10 104 C26 100 30 90 42 88" fill="none" stroke="#f4b393" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
-      <path d="M14 62 L112 22 L78 100 L62 74Z" fill="url(#§v)" stroke="#9fbfe6" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M62 74 L112 22 M62 74 L64 92 L72 84" fill="none" stroke="#9fbfe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
-    japan: { form: "fuji", face: "proud", cap: "Japan, especially", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§j", "#e9f1fb", "#b6cfee")}</defs>
-      <circle cx="88" cy="34" r="13" fill="#f8b9a4"/>
-      <path d="M8 100 L46 46 Q60 36 74 46 L112 100Z" fill="url(#§j)" stroke="#9fbfe6" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 72 H90" stroke="${W3}" stroke-width="5" stroke-linecap="round"/></g></svg>` },
+    travel: { form: "plane", face: "happy", cap: "I travel the world", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <path d="M10 104 C26 100 30 90 42 88" fill="none" stroke="${W3}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M14 62 L112 22 L78 100 L62 74Z" fill="#fbfaf7" ${OUT}/>
+      <path d="M62 74 L64 92 L72 84Z" fill="${W2}" ${OUT}/>
+      <path d="M62 74 L112 22" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/></g></svg>` },
+    japan: { form: "fuji", face: "proud", cap: "Japan, especially", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <circle cx="88" cy="34" r="13" fill="${RED}"/>
+      <path d="M8 100 L46 46 Q60 36 74 46 L112 100Z" fill="${W3}" ${OUT}/>
       <path d="M46 46 Q60 36 74 46 L69 55 L63 50 L57 57 L51 51Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="4" y="100" width="112" height="3.4" rx="1.7" fill="#c4d3e6"/></svg>` },
-    skiing: { form: "ski", face: "happy", slide: true, cap: "I go skiing", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§w", "#f4f8fd", "#d6e5f5")}</defs>
-      <path d="M2 112 C24 96 62 84 118 52 V114 H2Z" fill="url(#§w)" stroke="#c4d6ec" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M40 22 L26 86 M58 18 L46 82" stroke="#9aa6b8" stroke-width="2.6" stroke-linecap="round"/>
-      <rect x="37.5" y="14" width="6" height="11" rx="3" fill="#8e76e0" transform="rotate(12 40 19)"/><rect x="55.5" y="10" width="6" height="11" rx="3" fill="#8e76e0" transform="rotate(12 58 15)"/>
-      <circle cx="27.5" cy="80" r="4.2" fill="none" stroke="#9aa6b8" stroke-width="2"/><circle cx="47.5" cy="76" r="4.2" fill="none" stroke="#9aa6b8" stroke-width="2"/>
-      <path d="M12 100 L90 58 Q99 53 101 61" fill="none" stroke="#f4a682" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22 108 L100 66 Q109 61 111 69" fill="none" stroke="#ef8f66" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="47" y="70" width="12" height="9" rx="2.5" fill="#c9b8f6" stroke="#b39ef0" stroke-width="1.6" transform="rotate(-28 53 75)"/>
-      <rect x="57" y="78" width="12" height="9" rx="2.5" fill="#c9b8f6" stroke="#b39ef0" stroke-width="1.6" transform="rotate(-28 63 83)"/>
-      <g fill="#c9d9ee"><circle cx="86" cy="22" r="2.6"/><circle cx="104" cy="34" r="2"/><circle cx="74" cy="10" r="1.8"/></g></svg>` },
-    boardgames: { form: "die", face: "happy", cap: "I love board games", svg: `<svg viewBox="0 0 120 120"><defs>${LG("§d", "#ffffff", "#e3ecf7")}${LG("§n", "#e4f6ee", "#bfe6d3")}</defs>
-      <g transform="rotate(-10 46 62)"><rect x="16" y="32" width="60" height="60" rx="13" fill="url(#§d)" stroke="#b6cbe6" stroke-width="2.5"/>
-      <g fill="#f5a582"><circle cx="31" cy="47" r="5"/><circle cx="61" cy="47" r="5"/><circle cx="46" cy="62" r="5"/><circle cx="31" cy="77" r="5"/><circle cx="61" cy="77" r="5"/></g></g>
-      <g fill="url(#§n)" stroke="#8acbae" stroke-width="2.5" stroke-linejoin="round"><path d="M84 100 C84 84 88 72 96 66 C104 72 108 84 108 100Z"/><circle cx="96" cy="56" r="9"/><rect x="80" y="98" width="32" height="7" rx="3.5"/></g></svg>` },
+      <path d="M4 101.5 H116" stroke="${K}" stroke-width="3" stroke-linecap="round"/></g></svg>` },
+    skiing: { form: "ski", face: "happy", slide: true, cap: "I go skiing", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <path d="M2 112 C24 96 62 84 116 54 C119 82 113 104 98 112Z" fill="${W1}"/>
+      <path d="M2 112 C24 96 62 84 118 52" fill="none" stroke="${W2}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 22 L26 86 M58 18 L46 82" stroke="${W4}" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="27.5" cy="80" r="4.2" fill="none" stroke="${W4}" stroke-width="2.2"/><circle cx="47.5" cy="76" r="4.2" fill="none" stroke="${W4}" stroke-width="2.2"/>
+      <path d="M12 100 L90 58 Q99 53 101 61 M22 108 L100 66 Q109 61 111 69" fill="none" stroke="${K}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="47" y="70" width="12" height="9" rx="2.5" fill="${W3}" stroke="${K}" stroke-width="2" transform="rotate(-28 53 75)"/>
+      <rect x="57" y="78" width="12" height="9" rx="2.5" fill="${W3}" stroke="${K}" stroke-width="2" transform="rotate(-28 63 83)"/></g></svg>` },
+    boardgames: { form: "die", face: "happy", cap: "I love board games", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+      <g transform="rotate(-10 46 62)"><rect x="16" y="32" width="60" height="60" rx="12" fill="#fbfaf7" ${OUT}/>
+      <g fill="${K}"><circle cx="31" cy="47" r="5"/><circle cx="61" cy="47" r="5"/><circle cx="46" cy="62" r="5" fill="${RED}"/><circle cx="31" cy="77" r="5"/><circle cx="61" cy="77" r="5"/></g></g>
+      <g fill="${W4}" ${OUT}><path d="M84 100 C84 84 88 72 96 66 C104 72 108 84 108 100Z"/><circle cx="96" cy="56" r="9"/><rect x="80" y="98" width="32" height="7" rx="3.5"/></g></g></svg>` },
     ink: { form: "brush", face: "think", paint: true, cap: "I paint with Chinese ink", svg: `<svg viewBox="0 0 120 120">
       <g transform="rotate(-6 60 60)"><rect x="22" y="12" width="70" height="94" rx="4" fill="#fbf7ee" stroke="#e5d9c2" stroke-width="2"/>
       <g stroke="#2b2d34" stroke-linecap="round" fill="none"><path d="M50 98 L50 76 M50.5 72 L51 52 M51.5 48 L52.5 26" stroke-width="5"/>
@@ -114,7 +116,7 @@
       <g fill="#2b2d34"><path d="M52 52 C60 46 70 42 80 42 C72 49 62 53 52 55Z"/><path d="M52 50 C58 40 66 34 76 30 C70 38 62 45 52 52Z" opacity=".85"/>
       <path d="M50 76 C42 70 34 68 28 70 C35 74 42 77 50 78Z" opacity=".9"/><path d="M52.5 28 C60 22 68 20 76 21 C69 26 61 29 52.5 31Z" opacity=".8"/></g>
       <rect x="74" y="88" width="10" height="10" rx="1.5" fill="#e0745f"/></g>
-      <g transform="rotate(38 98 70)"><rect x="95" y="34" width="7" height="50" rx="3.5" fill="#ead9ad" stroke="#d2b57a" stroke-width="1.6"/>
+      <g transform="rotate(38 98 70)"><rect x="95" y="34" width="7" height="50" rx="3.5" fill="#d9d4c6" stroke="#1d1e22" stroke-width="1.6"/>
       <rect x="94" y="82" width="9" height="6" rx="2" fill="#3a2e26"/><path d="M94.5 88 H102.5 C103 96 100 102 98.5 106 C97 102 94 96 94.5 88Z" fill="#1d1d20"/></g></svg>` },
   };
   let uid = 0;
