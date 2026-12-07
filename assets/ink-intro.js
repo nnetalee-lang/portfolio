@@ -32,11 +32,22 @@
       <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
       <feGaussianBlur in="d" stdDeviation=".7"/></filter></svg>
-    <div class="ink-brush"><svg viewBox="0 0 30 112" width="30" height="112">
-      <defs><linearGradient id="nla-bamboo" x1="0" x2="1"><stop offset="0" stop-color="#f6e3ad"/><stop offset="1" stop-color="#e2be62"/></linearGradient></defs>
-      <rect x="9" y="0" width="12" height="64" rx="6" fill="url(#nla-bamboo)" stroke="#d3ad52" stroke-width="1.4"/>
-      <rect x="7" y="62" width="16" height="10" rx="3" fill="#dfe6ef" stroke="#b6c4d8" stroke-width="1.2"/>
-      <path d="M7.5 72 H22.5 C24 86 19 100 15 110 C11 100 6 86 7.5 72Z" fill="#121316"/></svg></div>`;
+    <div class="ink-brush"><svg viewBox="0 0 30 150" width="30" height="150">
+      <defs>
+        <linearGradient id="nla-bamboo" x1="0" x2="1"><stop offset="0" stop-color="#ead9ad"/><stop offset=".55" stop-color="#d2b57a"/><stop offset="1" stop-color="#b08d55"/></linearGradient>
+        <linearGradient id="nla-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dfc8"/><stop offset=".28" stop-color="#bfae8d"/><stop offset=".5" stop-color="#2a2622"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+        <filter id="nla-hairf" x="-30%" y="-5%" width="160%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9 .08" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+      </defs>
+      <path d="M15 8 C10 8 10 1 15 1 C20 1 20 8 15 8" fill="none" stroke="#7d5f36" stroke-width="1.2"/>
+      <rect x="10.6" y="7" width="8.8" height="6" rx="2" fill="#2b2420"/>
+      <rect x="11.2" y="12" width="7.6" height="88" rx="3" fill="url(#nla-bamboo)"/>
+      <g fill="#a98450"><rect x="10.8" y="40" width="8.4" height="2.2" rx="1.1"/><rect x="10.8" y="72" width="8.4" height="2.2" rx="1.1"/></g>
+      <path d="M13 16 V38 M13 45 V70 M13 77 V96" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>
+      <rect x="9.6" y="98" width="10.8" height="11" rx="2.2" fill="#3a2e26"/><rect x="11" y="100" width="1.6" height="7" rx=".8" fill="#fff" fill-opacity=".25"/>
+      <g filter="url(#nla-hairf)"><path d="M9 108.5 C8.3 122 10.8 136 15 148.5 C19.2 136 21.7 122 21 108.5Z" fill="url(#nla-hair)"/>
+      <path d="M12 110 C12 122 13.4 132 14.6 140 M15.5 110 C15.6 122 15.4 132 15.2 142 M18.5 110 C18.3 121 17.2 131 16 139" stroke="#000" stroke-opacity=".14" stroke-width=".7" fill="none"/></g>
+    </svg></div>
+    <svg width="0" height="0" style="position:absolute"><filter id="nla-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
   hero.appendChild(layer);
   const disp = layer.querySelector("feDisplacementMap");
   const blur = layer.querySelector("feGaussianBlur");
@@ -49,13 +60,13 @@
     const r = document.createRange(); r.selectNodeContents(h1);
     const tr = r.getBoundingClientRect();
     const fs = parseFloat(getComputedStyle(h1).fontSize);
-    const k = (fs * 1.45) / 112;                         // brush height ≈ 1.45 × the title size
-    bsvg.setAttribute("width", 30 * k); bsvg.setAttribute("height", 112 * k);
+    const k = (fs * 2) / 150;                            // brush length ≈ 2 × the title size
+    bsvg.setAttribute("width", 30 * k); bsvg.setAttribute("height", 150 * k);
     G = { bw: br.width, bh: br.height, hx: hr.left, hy: hr.top, left: tr.left - hr.left, right: tr.right - hr.left, top: tr.top - hr.top, h: tr.height, offL: br.left - hr.left, k };
   }
   // Brush tip (in hero coordinates) and tilt
   function placeBrush(x, y, rot, op) {
-    const tipX = 15 * G.k, tipY = 110 * G.k;
+    const tipX = 15 * G.k, tipY = 148 * G.k;
     brush.style.transformOrigin = `${tipX}px ${tipY}px`;
     brush.style.transform = `translate3d(${(x - tipX).toFixed(1)}px, ${(y - tipY).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
     brush.style.opacity = op;
@@ -104,7 +115,7 @@
     svg.setAttribute("viewBox", `${-R * 1.6} ${-R * 1.6} ${R * 3.2} ${R * 3.2}`);
     svg.setAttribute("width", R * 3.2); svg.setAttribute("height", R * 3.2);
     svg.setAttribute("class", "ink-splat");
-    svg.innerHTML = `<path d="${d} Z" fill="#121316"/>`;
+    svg.innerHTML = `<path d="${d} Z" fill="#121316" filter="url(#nla-rough)"/>`;
     svg.style.marginLeft = svg.style.marginTop = -R * 1.6 + "px";
     layer.appendChild(svg);
     for (let i = 0; i < 9; i++) {
@@ -138,7 +149,7 @@
     if (t > T.write + 260 && h1.style.filter) {
       h1.style.filter = ""; setMask("");
       h1.style.webkitMaskSize = h1.style.maskSize = h1.style.webkitMaskRepeat = h1.style.maskRepeat = "";
-      layer.querySelector("svg").remove();
+      layer.querySelector("#nla-bleed").remove();
     }
 
     // 2. Lift: brush rises above the end of the line, a drop gathers and flicks off

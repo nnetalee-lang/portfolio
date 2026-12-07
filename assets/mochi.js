@@ -128,14 +128,17 @@
       <svg class="mc-svg" viewBox="0 0 140 140" aria-hidden="true">
         <defs>
           <radialGradient id="mc-ink" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#3c3d42"/><stop offset=".45" stop-color="#18191c"/><stop offset="1" stop-color="#060607"/></radialGradient>
+          <filter id="mc-rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
           <radialGradient id="mc-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f172b" stop-opacity=".22"/><stop offset="1" stop-color="#0f172b" stop-opacity="0"/></radialGradient>
         </defs>
         <ellipse class="mc-shadow" cx="70" cy="134" rx="44" ry="4.6" fill="url(#mc-sh)"/>
-        <g class="mc-body"><g class="mc-form"></g><g class="mc-face"></g></g>
+        <g class="mc-body"><g class="mc-form" filter="url(#mc-rough)"></g><g class="mc-face"></g></g>
       </svg>
       <span class="mc-z" aria-hidden="true">z</span>
     </button>
-    <div class="mc-wind" aria-hidden="true"><i></i><i></i><i></i></div>`;
+    <div class="mc-wind" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="mc-hint" aria-hidden="true"><span>psst… pick me up<br>and give me a shake</span>
+      <svg viewBox="0 0 56 40" width="56" height="40"><path d="M4 33 C20 37 38 30 49 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M41 12 L50 7 L52 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   host.appendChild(stage);
 
   const creature = stage.querySelector(".mc-creature");
@@ -146,6 +149,18 @@
   const shadow = svg.querySelector(".mc-shadow");
   const wind = stage.querySelector(".mc-wind");
   const ghosts = stage.querySelector(".mc-ghosts");
+  const hint = stage.querySelector(".mc-hint");
+  let powers = 0, hintShown = false, touched = false;
+  // The note shows once per visit, after Mochi has eaten two hobbies, until it is picked up (or 14s pass)
+  function maybeHint() {
+    if (hintShown || touched || powers < 2 || reduce) return;
+    hintShown = true;
+    hint.style.right = Math.max(0, S.w - S.homeX + 2) + "px";
+    hint.classList.add("in");
+    setTimeout(() => hint.classList.remove("in"), 14000);
+  }
+  creature.addEventListener("pointerenter", () => { S.hover = true; });
+  creature.addEventListener("pointerleave", () => { S.hover = false; });
 
   const S = {
     w: 0, h: 0, W: 110, k: 110 / 140, wide: true,
@@ -242,12 +257,14 @@
     S.power = kind; S.powerT = 2.4;
     S.lastFace = o.face; setForm(o.form);
     if (window.nlaHobbyCap) window.nlaHobbyCap(o.cap);
+    powers++;
     puff();
     if (o.variants) setTimeout(variants, 450);
   }
   function endPower() {
     if (!S.power) return;
     S.power = null; S.lastFace = "idle"; setForm("mochi"); puff();
+    maybeHint();
   }
   function puff() {
     const c = { x: S.x + S.W / 2, y: S.y + S.W * .35 };
@@ -342,6 +359,7 @@
   creature.addEventListener("pointerdown", e => {
     if (reduce || e.button > 0) return;
     e.preventDefault();
+    touched = true; hint.classList.remove("in");
     creature.setPointerCapture(e.pointerId);
     const [px, py] = local(e);
     S.held = { id: e.pointerId, ox: px - S.x, oy: py - S.y, lx: px, lt: performance.now(), dirX: 0 };
@@ -515,6 +533,11 @@
         if (S.modeT > S.sleepFor) { setMode("idle"); S.idleFor = 1; S.blinking = .15; }
         break;
       }
+    }
+    if (S.hover && (S.mode === "idle" || S.mode === "wander")) {
+      S.hopY = Math.max(S.hopY, 5 + Math.sin(S.t * 6) * 1.5); sy *= 1.06; sx *= .97;
+      if (!S.power && S.dizzy <= 0) setFace("curious");
+      S.lookT.x = 0; S.lookT.y = .7;
     }
     if (S.mode !== "held" && S.dizzy > 0) { S.dizzy -= dt; rot += Math.sin(S.t * 9) * 4; }
     if (S.power && OBJECTS[S.power].slide && S.mode !== "held") { rot += -7; S.x = clamp(S.x + Math.cos(S.t * 2.2) * 26 * dt, 0, S.w - S.W); S.hopY = Math.abs(Math.sin(S.t * 2.2)) * 3; }
