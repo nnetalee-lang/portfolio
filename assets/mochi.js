@@ -400,7 +400,7 @@
     if (S.power && S.mode !== "held") { S.powerT -= dt; if (S.powerT <= 0) endPower(); }
 
     const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep";
-    if (!S.obj && !S.power && !busy && !spilled.length) {
+    if (S.born && !S.obj && !S.power && !busy && !spilled.length) {
       S.nextSpawn -= dt;
       if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(2.2, 3.4); }
     }
@@ -462,7 +462,7 @@
         break;
       }
       case "idle": {
-        setFace(S.dizzy > 0 ? "dizzy" : S.power ? powerFace : "idle");
+        if (S.born && S.modeT > .5 || S.dizzy > 0 || S.power) setFace(S.dizzy > 0 ? "dizzy" : S.power ? powerFace : "idle");
         if (!o && S.modeT > .4 && Math.random() < dt * .7) { S.lookT.x = rand(-1, 1); S.lookT.y = rand(-.4, .8); }
         if (S.modeT > S.idleFor && !S.power) { newTarget(); setMode("wander"); }
         break;
@@ -549,7 +549,20 @@
     setInterval(() => { S.blinking = .15; draw(); setTimeout(() => { S.blinking = 0; draw(); }, 150); }, 4500);
     return;
   }
-  newTarget(); setMode("wander");
+  // Ink intro: Mochi waits, unseen, at its spot until the ink drop lands there (assets/ink-intro.js)
+  if (window.nlaInkIntro) {
+    S.born = false; stage.classList.add("is-unborn");
+    setMode("idle"); S.idleFor = 99;
+    const born = () => {
+      if (S.born) return;
+      S.born = true; stage.classList.remove("is-unborn");
+      S.sx = 1.45; S.sy = .5; S.pop = .2; S.blinking = .14;
+      setFace("curious"); S.lastFace = "idle";
+      S.idleFor = 1.1; S.modeT = 0; S.nextSpawn = .5;
+    };
+    addEventListener("nla:mochi-born", born);
+    setTimeout(born, 6500);
+  } else { S.born = true; newTarget(); setMode("wander"); }
   new IntersectionObserver(es => { visible = es[0].isIntersecting; run(); }, { threshold: 0 }).observe(stage);
   document.addEventListener("visibilitychange", run);
 })();

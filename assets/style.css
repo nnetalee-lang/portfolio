@@ -688,3 +688,16 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 .mc-variant-tag { position: absolute; left: -1px; top: -18px; font-size: 10px; font-weight: 500; color: #9747ff; white-space: nowrap; }
 .mc-ghost { position: absolute; bottom: 8px; opacity: 0; transform: scale(.7); transform-origin: 50% 100%; transition: opacity .3s ease var(--d, 0ms), transform .45s cubic-bezier(.3,1.5,.5,1) var(--d, 0ms); }
 .mc-variant-frame.in .mc-ghost { opacity: 1; transform: none; }
+
+/* ---------- Ink intro (assets/ink-intro.js): the title is written with a brush, the last drop becomes Mochi ---------- */
+html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; }
+@keyframes ink-fallback { to { opacity: 1; } }
+.mc-stage.is-unborn .mc-creature { opacity: 0; pointer-events: none; }
+.mc-creature { transition: opacity .12s ease; }
+.ink-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible; }
+.ink-layer > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.ink-brush { transform-origin: 0 0; }
+.ink-brush svg { display: block; overflow: visible; }
+.ink-drop { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #121316; }
+.ink-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #121316; }
+.ink-splat { overflow: visible; }
