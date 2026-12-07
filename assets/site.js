@@ -243,7 +243,18 @@
     document.addEventListener("visibilitychange", sync);
   }
   const slot = document.querySelector("[data-hobbies]");
-  if (slot) {
+  if (slot && document.querySelector("[data-mochi]")) {
+    // Mochi acts out the hobbies on the right; here only the caption stays, naming the hobby it became
+    slot.innerHTML = `<div class="hobbies is-text" role="img" aria-label="My hobbies: video games, LEGO, cooking and hosting, travel, Japan, skiing, board games and Chinese ink painting."><div class="txt"><p class="lead">When I’m not designing</p><p class="cap" aria-hidden="true"></p></div></div>`;
+    const cap = slot.querySelector(".cap");
+    let capT = 0;
+    window.nlaHobbyCap = text => {
+      clearTimeout(capT);
+      cap.style.opacity = 0;
+      capT = setTimeout(() => { cap.textContent = text; cap.style.opacity = 1; }, reduce.matches ? 0 : 250);
+    };
+    if (reduce.matches) cap.textContent = "I ski, cook, travel and build LEGO";
+  } else if (slot) {
     const hob = Hobbies(slot, "hob");
     hob.start();
     reduce.addEventListener?.("change", () => { grainRun(); hob.stop(); hob.start(); });
