@@ -68,14 +68,30 @@
     <p class="eyebrow">Research and insights</p>
     <h2>Competitive analysis</h2>
     <p class="lead">Out of five competitors I analyzed in depth, I’m highlighting three here, with their main features, strengths and limitations. It’s a snapshot of the full research that guided my design decisions.</p>
-    <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)"><ul class="cards" style="--cols: 3"><li class="card"><h3>Competitor 1</h3><dl><div><dt>Key features</dt><dd>Cycle time metrics, Automation bot, Slack integration</dd></div><div><dt>Strength</dt><dd>Intuitive, easy-to-use interface</dd></div><div><dt>Limitation</dt><dd>No cost or ROI insights</dd></div></dl><p class="foot">Lacks financial reporting</p></li><li class="card"><h3>Competitor 2</h3><dl><div><dt>Key features</dt><dd>Code-level reporting, PR and commit analytics, Benchmarking</dd></div><div><dt>Strength</dt><dd>Detailed insights into code</dd></div><div><dt>Limitation</dt><dd>Limited team performance breakdowns</dd></div></dl><p class="foot">Less focused on team leaders</p></li><li class="card"><h3>Competitor 3</h3><dl><div><dt>Key features</dt><dd>Engineering dashboards, Correlates DevOps data, Review workflow metrics</dd></div><div><dt>Strength</dt><dd>Comprehensive set of reports</dd></div><div><dt>Limitation</dt><dd>No deep dive into GenAI impact</dd></div></dl><p class="foot">Focuses on DevOps practices</p></li></ul></div>
+    <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)">
+      <div class="cmp-wrap"><table class="cmp">
+        <caption class="sr-only">Three competitors compared</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Criteria</span></th><th scope="col">Competitor&nbsp;1</th><th scope="col">Competitor&nbsp;2</th><th scope="col">Competitor&nbsp;3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Shows cost in money</th><td><span class="pill no">No</span></td><td><span class="pill part">Just started</span></td><td><span class="pill yes">Yes</span> <span class="note">after salaries are entered by hand</span></td></tr>
+          <tr><th scope="row">Drill-down</th><td>Teams and time only, not by repo</td><td>Team table with drill-down</td><td>Per developer summary</td></tr>
+          <tr><th scope="row">Deployment</th><td>SaaS, or on-premises with a local agent</td><td>SaaS</td><td>SaaS</td></tr>
+          <tr><th scope="row">Security</th><td>SOC 2, ISO 27001</td><td>SOC 2</td><td>SOC 2, SOC 3</td></tr>
+          <tr><th scope="row">Data sources</th><td>8, from Git hosts to Jira and Slack</td><td>8, from Git hosts to Jira and Slack</td><td>13, including calendars and email</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="cards" style="--cols: 3">
+        <li class="card"><h3>Competitor&nbsp;1</h3><dl><div><dt>Stands out</dt><dd>Easy to learn, and teams build their own dashboards with the metrics they care about</dd></div><div><dt>Falls short</dt><dd>Filters only by team or time, so you can’t follow a problem down to a repo. Nothing is translated into money</dd></div></dl><p class="foot"><span class="up">Up close</span>Cycle time split into four stages: coding, waiting for review, review and deploy, benchmarked against 2,000 companies</p></li>
+        <li class="card"><h3>Competitor&nbsp;2</h3><dl><div><dt>Stands out</dt><dd>Adapts to each customer’s workflow, and had just started showing costs in dollars</dd></div><div><dt>Falls short</dt><dd>Leans on Jira and Linear data and had only recently started reading Git, so the picture of the code is thin</dd></div></dl><p class="foot"><span class="up">Up close</span>Sorts development time into five categories, from new features to maintenance, with a drill-down per team</p></li>
+        <li class="card"><h3>Competitor&nbsp;3</h3><dl><div><dt>Stands out</dt><dd>A project cost report that ties every issue and epic to what it cost</dd></div><div><dt>Falls short</dt><dd>Costs only work after someone enters every salary. The developer summary is detailed but has no quick overview</dd></div></dl><p class="foot"><span class="up">Up close</span>Cost per issue is salary per day times the days the issue was open, with a default salary when none is set</p></li>
+      </ul></div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <p class="eyebrow">Insight 01</p>
     <h2>Most tools don’t talk money</h2>
-    <p class="lead">Most of the competitors didn’t show cost or ROI. And in our own product, designed by the engineers before I joined, spend was a table of amounts where nothing said whether a number was good or bad.</p>
+    <p class="lead">Only one of the three showed cost, and only after someone entered every salary by hand. And in our own product, designed by the engineers before I joined, spend was a table of amounts where nothing said whether a number was good or bad.</p>
     <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)"><div><p class="listlabel">Added financial indicators to every chart</p><ul class="dots"><li>Quarterly savings comparisons</li><li>Tooltips translating % to $</li><li>Direct links to Jira cost items</li></ul></div><figure class="solo"><p class="pair-label">Before</p><div class="shot"><img src="/img/stealth/before-spend.jpg?v=2" alt="The existing Spend screen: a spend breakdown table with green and red amount boxes, and two monthly charts with no labels or context" width="2400" height="1834" loading="lazy" decoding="async"></div><figcaption>Spend was a table of amounts and two monthly charts. Every number looked equally important, and nothing said whether it was good or bad.</figcaption></figure><figure class="solo"><p class="pair-label">After</p><div class="shot"><img src="/img/stealth/jira-spend.jpg?v=3" alt="The redesigned Jira Spend screen with spend cards, a trend by issue type and top repositories by spend" width="2400" height="1500" loading="lazy" decoding="async"></div><figcaption>Total, tracked, untracked and over-estimated spend against last quarter, spend by issue type over time, and the repositories that cost the most.</figcaption></figure></div>
   </div>
 </section>
