@@ -31,7 +31,21 @@
   <div class="hero-grid"><div><p class="company">Skyline Robotics</p><h1>Building Onboarding</h1><p class="subtitle">Redesigning how new buildings get into the system</p><div class="lede"><p>Before a robot can clean a single window, every building has to be mapped with millimeter-level precision: facades by orientation, vertical drops, and the dimensions of every window.</p><p>I redesigned a two-person, three-tool workflow into a single operator interface. The operator who measures the building now enters the data directly, without a developer in between.</p></div><ul class="chips" aria-label="Topics"><li>B2B SaaS</li><li>Admin UX</li><li>Workflow redesign</li><li>Process automation</li></ul><dl class="overview" style="--cols: 4"><div><dt>Role</dt><dd>Lead Product Designer</dd></div><div><dt>Timeline</dt><dd>2025</dd></div><div><dt>Users</dt><dd>Field operators</dd></div><div><dt>Platform</dt><dd>SaaS Platform</dd></div></dl></div></div>
   
 </div>
-<div class="wrap proto"><div class="proto-video"><video src="/img/building-onboarding/prototype.mp4" poster="/img/building-onboarding/prototype-poster.jpg" width="1440" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the Add New Building screen: a soft check catches a 12 m window width, the window sequence is edited live on the facade, and the facade is duplicated to a shorter side"></video></div><script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}})()</script></div><section class="section">
+<div class="wrap proto"><div class="proto-video"><video src="/img/building-onboarding/prototype.mp4" poster="/img/building-onboarding/prototype-poster.jpg" width="2880" height="1800" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the Add New Building screen: a soft check catches a 12 m window width, the window sequence is edited live on the facade, then the facade is copied to a shorter side"></video></div><script>(function(){var v=document.currentScript.previousElementSibling.querySelector("video");if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}})()</script><div class="try-row"><p>Recorded walkthrough of the prototype</p><button class="try-btn" type="button" aria-haspopup="dialog" data-tour-open>Try it yourself</button></div></div>
+<dialog class="tour" aria-labelledby="tourTitle">
+  <div class="tour-win">
+    <div class="tour-stage"><iframe title="Interactive prototype of the Add New Building screen" data-src="/prototypes/building-onboarding"></iframe></div>
+    <aside class="tour-panel">
+      <div class="tour-top"><p class="eyebrow">Interactive prototype</p><button class="tour-x" type="button" aria-label="Close the prototype" data-tour-close><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <h2 id="tourTitle">Add New Building</h2>
+      <p class="tour-intro">Follow the steps, or click around on your own. The orange ring shows where to click.</p>
+      <ol class="tour-steps"></ol>
+      <div class="tour-done" hidden><h3>That’s the flow</h3><p>One drop checked, fixed and saved, then copied to a shorter side of the building.</p><button class="try-btn" type="button" data-tour-close>Back to the case study</button></div>
+      <div class="tour-foot"><button type="button" class="linkish" data-tour-restart>Start over</button><span class="tour-count" aria-live="polite"></span></div>
+    </aside>
+  </div>
+</dialog>
+<section class="section">
   <div class="wrap">
     <p class="eyebrow">Context</p>
     <h2>The existing workflow</h2>
@@ -115,5 +129,6 @@
 </section>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Neta-lee Artzi</span><span class="flinks"><a href="/privacy">Privacy</a><button type="button" class="cookie-settings">Cookie settings</button></span></div></footer>
 <script src="/assets/global.js" defer></script>
+<script src="/assets/tour.js" defer></script>
 </body>
 </html>

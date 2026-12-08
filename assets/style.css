@@ -611,11 +611,10 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 
 /* Skyline hero: 0 -> 1 as the headline */
 .case-hero h1.h1-zero { display: grid; gap: 2px; }
-.h1-zero .zero { font-size: clamp(52px, 4.8vw, 68px); font-weight: 600; letter-spacing: -.045em; line-height: .95; color: var(--ink); }
+.h1-zero .zero { font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; color: var(--ink); }
 .h1-zero .h1-name { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; letter-spacing: -.025em; }
 .h1-zero .zero { display: flex; align-items: baseline; }
-.h1-zero .zero-to { font-size: .34em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin: 0 .55em; }
-@media (min-width: 881px) { .h1-zero .zero-to { font-size: 26px; } }
+.h1-zero .zero-to { font-size: .6em; font-weight: 500; letter-spacing: 0; color: var(--muted); margin: 0 .35em; }
 
 /* Skyline solution: the dashboard with floating widgets, no laptop frame */
 .float-stage { position: relative; container-type: inline-size; padding: 9% 3% 13% 6%; }
@@ -645,3 +644,41 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
   .solution-lead .sl-text { margin-top: 0; }
   .solution-split .media { margin-top: -22px; }
 }
+
+/* Building Onboarding: "Try it yourself" opens the live prototype with a guided tour (desktop only) */
+.try-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.try-row p { font-size: 14px; color: var(--faint); }
+.try-btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 500 15px/1.2 var(--font); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.try-btn:hover { background: var(--ink); color: #fff; }
+@media (max-width: 899px), (pointer: coarse) { .try-row { display: none; } }
+
+dialog.tour { padding: 0; border: 0; background: transparent; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; overflow: hidden; }
+dialog.tour::backdrop { background: rgba(15, 23, 43, .55); }
+.tour-win { position: absolute; inset: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 80px rgba(15, 23, 43, .35); transform-origin: 0 0; }
+.tour-stage { position: relative; background: #f9f9f9; min-width: 0; overflow: hidden; }
+.tour-stage iframe { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+.tour-panel { display: flex; flex-direction: column; gap: 16px; padding: 24px 24px 20px; border-left: 1px solid var(--line); overflow-y: auto; }
+.tour-top { display: flex; align-items: center; justify-content: space-between; }
+.tour-x { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.tour-x:hover { background: var(--line); }
+.tour-panel h2 { font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.tour-intro { font-size: 14px; color: var(--muted); }
+.tour-steps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.tour-steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 12px; border-radius: 12px; color: var(--faint); transition: background .25s ease, color .25s ease; }
+.tour-steps .n { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line-strong); font-size: 12px; font-weight: 600; line-height: 1; transition: background .25s ease, border-color .25s ease, color .25s ease; }
+.tour-steps b { display: block; font-weight: 500; font-size: 15px; line-height: 1.35; padding-top: 2px; }
+.tour-steps p { display: none; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.tour-steps li.now { background: var(--panel); color: var(--ink); }
+.tour-steps li.now .n { border-color: var(--accent); background: var(--accent); color: #fff; }
+.tour-steps li.now p { display: block; }
+.tour-steps li.ok .n { border-color: var(--ink); background: var(--ink); color: #fff; font-size: 0; }
+.tour-steps li.ok .n::before { content: ""; width: 10px; height: 6px; border: solid #fff; border-width: 0 0 2px 2px; transform: translate(0, -1px) rotate(-45deg); }
+.tour-done { padding: 16px; border-radius: 12px; background: var(--panel); display: grid; gap: 8px; justify-items: start; }
+.tour-done[hidden] { display: none; }
+.tour-done h3 { font-weight: 500; font-size: 17px; }
+.tour-done p { font-size: 14px; color: var(--ink-2); }
+.tour-done .try-btn { margin-top: 6px; }
+.tour-foot { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+.linkish { border: 0; background: none; padding: 6px 0; font: 500 14px/1.2 var(--font); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.linkish:hover { color: var(--ink); text-decoration-color: currentColor; }
+html.tour-open { overflow: hidden; }
