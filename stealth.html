@@ -59,20 +59,18 @@
   <div class="wrap">
     <p class="eyebrow">Information architecture</p>
     <h2>Defining system flows</h2>
-    <p class="lead">Before designing screens, I mapped the whole product: what every screen shows, how it’s filtered and where each click leads. Seven areas, from the spend overview down to a single developer.</p>
+    <p class="lead">Before designing screens, I mapped the whole product: what every screen shows, how it’s filtered and where each click leads, from the spend overview down to a single developer.</p>
     <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)">
-      <ul class="ia-legend" aria-label="Legend"><li><i class="k-screen"></i>Screen</li><li><i class="k-part"></i>What it shows</li><li><i class="k-act"></i>Action</li><li><i class="k-input"></i>Setting</li></ul>
-      <ol class="ia">
-        <li><h3>Overview</h3><p class="ia-sub">Summary of spend · by product and time</p><ul><li class="p">Total, wasted and effective spend</li><li class="p">Most expensive repo</li><li class="p">Spend over time</li><li class="a">Click a card to open its detail</li></ul></li>
-        <li><h3>Spend</h3><p class="ia-sub">Spend breakdown · by time</p><ul><li class="s">Repos · Teams · Groups · Products</li><li class="p">Wasted and effective spend per row</li><li class="p">Monthly spend by repo</li><li class="a">Click a repo to filter the graphs</li><li class="a">Click a team or group to open its profile</li></ul></li>
-        <li><h3>Inspect</h3><p class="ia-sub">Spend by repo · by product and time</p><ul><li class="p">Spend graph with a repo list</li><li class="s">Developers · Teams · Groups</li><li class="s">A profile for each one</li><li class="p">Benchmark, code contribution, time distribution</li><li class="a">Compare two teams, groups or developers</li></ul></li>
-        <li><h3>Repositories</h3><p class="ia-sub">Activity, people and wasted spend · by repo and time</p><ul><li class="s">Activity · People · Wasted spend</li><li class="p">Top developers and ownership</li><li class="p">Code contribution by developer</li><li class="p">Spend over time</li></ul></li>
-        <li><h3>Jira</h3><p class="ia-sub">Issues and spend by issue type · by time</p><ul><li class="s">Overview · Spend</li><li class="p">Issues by epic, story, bug and other</li><li class="p">Tracked and untracked spend</li><li class="p">Spend table by issue</li></ul></li>
-        <li><h3>KPIs</h3><p class="ia-sub">KPIs following the GenAI pilot</p><ul><li class="s">Products · Groups · Teams · Repos</li><li class="p">Defects, lines of code and story completion, before and after</li><li class="p">Cycle time and PR review time over time</li><li class="a">Click one to filter the graphs</li></ul></li>
-        <li><h3>Settings</h3><p class="ia-sub">How the data is counted</p><ul><li class="s">Developers · Repos · Groups · Teams · Products · Integrations</li><li class="i">Include inactive developers</li><li class="i">Inactive after 3 months, by default</li><li class="a">Add, edit and delete, with confirmation and error states</li><li class="a">Set up, disconnect or update an integration</li></ul></li>
-      </ol>
-      <div class="ia-path"><p class="listlabel">One path through the map</p><ol><li>Spend</li><li>Teams breakdown</li><li class="a">Click a team</li><li>Team profile</li><li class="a">Compare with another team</li></ol></div>
-      <p class="ia-more"><button type="button" class="try-btn" data-flowmap-open>Explore the full flow map</button><span>The working map from Figma, with every screen, component and action</span></p>
+      <figure class="fm-preview"><button type="button" class="fm-open" data-flowmap-open aria-label="Explore the full flow map"><img src="/img/stealth/flow/flow-preview.jpg" alt="Part of the flow map: Overview, Spend and Inspect, with their components, click actions and the drill-down to team and developer profiles" width="2400" height="710" loading="lazy" decoding="async"><span class="fm-cta">Explore the full flow map</span></button><figcaption>Part of the working map in Figma. Open it to move around the analytics screens and Settings.</figcaption></figure>
+      <dl class="areas">
+        <div><dt>Overview</dt><dd>Total, wasted and effective spend, by product and time</dd></div>
+        <div><dt>Spend</dt><dd>Breakdowns by repo, team, group and product</dd></div>
+        <div><dt>Inspect</dt><dd>Spend by repo, down to a profile for each team, group and developer, and a side-by-side compare</dd></div>
+        <div><dt>Repositories</dt><dd>Activity, people and wasted spend for each repo</dd></div>
+        <div><dt>Jira</dt><dd>Issues and spend by issue type</dd></div>
+        <div><dt>KPIs</dt><dd>Before and after the GenAI pilot, by product, group, team and repo</dd></div>
+        <div><dt>Settings</dt><dd>How spend is counted, plus groups, teams, products and integrations</dd></div>
+      </dl>
     </div>
   </div>
 </section>
