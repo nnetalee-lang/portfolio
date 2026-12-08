@@ -73,21 +73,21 @@
   const K = "#1d1e22", W1 = "#e2e3e6", W2 = "#b9bbc1", W3 = "#7f828b", W4 = "#4a4c53", RED = "#d33a2c";
   const OUT = `stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const OBJECTS = {
-    games: { form: "games", face: "happy", cap: "I play video games", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+    games: { form: "games", face: "happy", cap: "I love video games", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
       <path d="M34 38 H86 C102 38 112 50 112 68 C112 86 104 96 94 96 C86 96 82 88 76 84 H44 C38 88 34 96 26 96 C16 96 8 86 8 68 C8 50 18 38 34 38Z" fill="${W1}" ${OUT}/>
       <path d="M30 56 V74 M21 65 H39" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
       <circle cx="88" cy="56" r="5" fill="${RED}"/><circle cx="98" cy="66" r="5" fill="${K}"/><circle cx="78" cy="66" r="5" fill="${K}"/><circle cx="88" cy="76" r="5" fill="${W3}"/>
       <path d="M50 54 h8 M62 54 h8" stroke="${W3}" stroke-width="4" stroke-linecap="round"/></g></svg>` },
-    lego: { form: "lego", face: "proud", cap: "I build with LEGO", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)" fill="${W2}" ${OUT}>
+    lego: { form: "lego", face: "proud", cap: "I love building LEGO", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)" fill="${W2}" ${OUT}>
       <rect x="20" y="31" width="15" height="16" rx="3.5"/><rect x="42" y="31" width="15" height="16" rx="3.5"/><rect x="64" y="31" width="15" height="16" rx="3.5"/><rect x="86" y="31" width="15" height="16" rx="3.5"/>
       <rect x="12" y="44" width="97" height="48" rx="7"/></g>
       <path d="M22 56 V80" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/></svg>` },
-    cooking: { form: "pot", face: "proud", cap: "I cook and host friends", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+    cooking: { form: "pot", face: "proud", cap: "I love cooking for my friends & family", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
       <path d="M46 30 c-6 -7 6 -10 0 -18 M60 26 c-6 -7 6 -10 0 -18 M74 30 c-6 -7 6 -10 0 -18" fill="none" stroke="${W2}" stroke-width="3.4" stroke-linecap="round"/>
       <g fill="${W4}" ${OUT}><rect x="7" y="64" width="17" height="9" rx="4.5"/><rect x="96" y="64" width="17" height="9" rx="4.5"/>
       <rect x="20" y="58" width="80" height="42" rx="12"/><path d="M22 58 Q60 34 98 58Z"/><circle cx="60" cy="42" r="5"/></g>
       <path d="M30 72 H90" stroke="${W3}" stroke-width="5" stroke-linecap="round"/></g></svg>` },
-    travel: { form: "plane", face: "happy", cap: "I travel the world", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+    travel: { form: "plane", face: "happy", cap: "I love traveling the world", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
       <path d="M10 104 C26 100 30 90 42 88" fill="none" stroke="${W3}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
       <path d="M14 62 L112 22 L78 100 L62 74Z" fill="#fbfaf7" ${OUT}/>
       <path d="M62 74 L64 92 L72 84Z" fill="${W2}" ${OUT}/>
@@ -97,7 +97,7 @@
       <path d="M8 100 L46 46 Q60 36 74 46 L112 100Z" fill="${W3}" ${OUT}/>
       <path d="M46 46 Q60 36 74 46 L69 55 L63 50 L57 57 L51 51Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
       <path d="M4 101.5 H116" stroke="${K}" stroke-width="3" stroke-linecap="round"/></g></svg>` },
-    skiing: { form: "ski", face: "happy", slide: true, cap: "I go skiing", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+    skiing: { form: "ski", face: "happy", slide: true, cap: "I love skiing", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
       <path d="M2 112 C24 96 62 84 116 54 C119 82 113 104 98 112Z" fill="${W1}"/>
       <path d="M2 112 C24 96 62 84 118 52" fill="none" stroke="${W2}" stroke-width="3" stroke-linecap="round"/>
       <path d="M40 22 L26 86 M58 18 L46 82" stroke="${W4}" stroke-width="3" stroke-linecap="round"/>
@@ -109,7 +109,7 @@
       <g transform="rotate(-10 46 62)"><rect x="16" y="32" width="60" height="60" rx="12" fill="#fbfaf7" ${OUT}/>
       <g fill="${K}"><circle cx="31" cy="47" r="5"/><circle cx="61" cy="47" r="5"/><circle cx="46" cy="62" r="5" fill="${RED}"/><circle cx="31" cy="77" r="5"/><circle cx="61" cy="77" r="5"/></g></g>
       <g fill="${W4}" ${OUT}><path d="M84 100 C84 84 88 72 96 66 C104 72 108 84 108 100Z"/><circle cx="96" cy="56" r="9"/><rect x="80" y="98" width="32" height="7" rx="3.5"/></g></g></svg>` },
-    ink: { form: "brush", face: "think", paint: true, cap: "I paint with Chinese ink", svg: `<svg viewBox="0 0 120 120">
+    ink: { form: "brush", face: "think", paint: true, cap: "I love painting with Chinese ink", svg: `<svg viewBox="0 0 120 120">
       <g transform="rotate(-6 60 60)"><rect x="22" y="12" width="70" height="94" rx="4" fill="#fbf7ee" stroke="#e5d9c2" stroke-width="2"/>
       <g stroke="#2b2d34" stroke-linecap="round" fill="none"><path d="M50 98 L50 76 M50.5 72 L51 52 M51.5 48 L52.5 26" stroke-width="5"/>
       <path d="M48 79 h5 M48.5 55 h5 M49.5 31 h5" stroke-width="2.4"/></g>
