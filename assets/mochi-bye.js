@@ -39,9 +39,12 @@
         <filter id="mb-rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
         <radialGradient id="mb-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f172b" stop-opacity=".2"/><stop offset="1" stop-color="#0f172b" stop-opacity="0"/></radialGradient>
       </defs>
+      <filter id="mb-smoke" filterUnits="userSpaceOnUse" x="-60" y="-60" width="260" height="220"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6"/></filter>
+      <g class="mb-smoke" filter="url(#mb-smoke)"></g>
       <ellipse class="mb-shadow" cx="70" cy="134" rx="46" ry="4.6" fill="url(#mb-sh)"/>
       <g class="mb-body"><g class="mb-form" filter="url(#mb-rough)"></g><g class="mb-face"></g></g>
     </svg>`;
+  const smokeG = host.querySelector(".mb-smoke");
   const body = host.querySelector(".mb-body"), formG = host.querySelector(".mb-form"), faceG = host.querySelector(".mb-face"), shadow = host.querySelector(".mb-shadow");
 
   const S = { t: 0, form: "", face: "", blink: rand(2, 4), blinking: 0, look: [-.6, 0], lookT: [-.6, 0], hover: false, pop: 1, bowT: -1, said: false, lift: 0, cycle: 0 };
@@ -53,7 +56,32 @@
     const f = S.face; S.face = ""; setFace(f || "idle");
     if (!first && !reduce) { S.pop = 0; puff(); }
   }
+  /* Smoke: a few grey wisps rise slowly from behind Mochi and fade; more when it changes shape */
+  const wisps = [];
+  function wisp(burst) {
+    const NS = "http://www.w3.org/2000/svg", e = document.createElementNS(NS, "ellipse");
+    // thin wisps that start around the top of the body and curl upward, past the head
+    const side = Math.random() < .5 ? -1 : 1;
+    const w = { e, x: 70 + side * rand(18, 40), y: rand(70, 100), r: rand(4, 7) * (burst ? 1.3 : 1), vx: side * rand(2, 7), vy: -rand(9, 16) * (burst ? 1.6 : 1), t: 0, life: rand(3.5, 5.5) * (burst ? .7 : 1), a: rand(.1, .18) };
+    e.setAttribute("fill", "#3a3c44");
+    smokeG.appendChild(e); wisps.push(w);
+  }
+  function stepSmoke(dt) {
+    S.smokeT = (S.smokeT || 0) - dt;
+    if (S.smokeT <= 0) { wisp(false); S.smokeT = rand(.5, .9); }
+    for (let i = wisps.length - 1; i >= 0; i--) {
+      const w = wisps[i]; w.t += dt;
+      const k = w.t / w.life;
+      if (k >= 1) { w.e.remove(); wisps.splice(i, 1); continue; }
+      w.x += w.vx * dt; w.y += w.vy * dt;
+      w.e.setAttribute("cx", w.x.toFixed(1)); w.e.setAttribute("cy", w.y.toFixed(1));
+      const r = w.r * (1 + k * 1.4);
+      w.e.setAttribute("rx", r.toFixed(1)); w.e.setAttribute("ry", (r * 2.2).toFixed(1));
+      w.e.setAttribute("opacity", (w.a * Math.sin(Math.PI * k)).toFixed(3));
+    }
+  }
   function puff() {
+    for (let i = 0; i < 3; i++) wisp(true);
     for (let i = 0; i < 6; i++) {
       const d = document.createElement("i");
       d.className = "mb-puff";
@@ -122,6 +150,7 @@
       const seq = [null, ...links], i = Math.floor(S.cycle / 2.4) % seq.length;
       if ((seq[i] ? seq[i].dataset.mb : "mochi") !== S.form) point(seq[i]);
     }
+    stepSmoke(dt);
     const b = S.bowT;
     setFace(b >= .5 && b < 1.6 ? "bow" : (b >= 1.6 || S.hover) ? "happy" : S.form !== "mochi" ? "proud" : "idle");
     draw();
