@@ -57,12 +57,35 @@
 </section>
 <section class="section">
   <div class="wrap">
-    <p class="eyebrow">Information architecture</p>
-    <h2>Defining system flows</h2>
-    <p class="lead">I mapped the user journey to find the key pain points and opportunities across the experience.</p>
-    <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)"><ol class="levels"><li><p class="lnum"><span>1</span>Entry point</p><p class="lname">Overview Dashboard</p><p class="lmeta">Aggregate KPIs • High-level business metrics</p></li><li><p class="lnum"><span>2</span>Entity selection</p><p class="lname">Repository, product or team</p><p class="lmeta">Filter by entity • Contextual navigation</p></li><li><p class="lnum"><span>3</span>Detail view</p><p class="lname">Entity-specific analytics</p><p class="lmeta">Operational metrics • Granular data</p></li><li><p class="lnum"><span>4</span>Integration</p><p class="lname">Issue tracking</p><p class="lmeta">Development correlation • Project sync</p></li></ol><div class="diagram"><img src="/img/stealth/flow.png" alt="System flow: from the overview dashboard and its spend metrics, the user picks a repository, product or team, and reaches a detail screen with repository overview, developer information, benchmarks, code contribution, time distribution and team metrics" width="2202" height="2388" loading="lazy" decoding="async"></div></div>
+    <p class="eyebrow">Information architecture</p>
+    <h2>Defining system flows</h2>
+    <p class="lead">Before designing screens, I mapped the whole product: what every screen shows, how it’s filtered and where each click leads. Seven areas, from the spend overview down to a single developer.</p>
+    <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)">
+      <ul class="ia-legend" aria-label="Legend"><li><i class="k-screen"></i>Screen</li><li><i class="k-part"></i>What it shows</li><li><i class="k-act"></i>Action</li><li><i class="k-input"></i>Setting</li></ul>
+      <ol class="ia">
+        <li><h3>Overview</h3><p class="ia-sub">Summary of spend · by product and time</p><ul><li class="p">Total, wasted and effective spend</li><li class="p">Most expensive repo</li><li class="p">Spend over time</li><li class="a">Click a card to open its detail</li></ul></li>
+        <li><h3>Spend</h3><p class="ia-sub">Spend breakdown · by time</p><ul><li class="s">Repos · Teams · Groups · Products</li><li class="p">Wasted and effective spend per row</li><li class="p">Monthly spend by repo</li><li class="a">Click a repo to filter the graphs</li><li class="a">Click a team or group to open its profile</li></ul></li>
+        <li><h3>Inspect</h3><p class="ia-sub">Spend by repo · by product and time</p><ul><li class="p">Spend graph with a repo list</li><li class="s">Developers · Teams · Groups</li><li class="s">A profile for each one</li><li class="p">Benchmark, code contribution, time distribution</li><li class="a">Compare two teams, groups or developers</li></ul></li>
+        <li><h3>Repositories</h3><p class="ia-sub">Activity, people and wasted spend · by repo and time</p><ul><li class="s">Activity · People · Wasted spend</li><li class="p">Top developers and ownership</li><li class="p">Code contribution by developer</li><li class="p">Spend over time</li></ul></li>
+        <li><h3>Jira</h3><p class="ia-sub">Issues and spend by issue type · by time</p><ul><li class="s">Overview · Spend</li><li class="p">Issues by epic, story, bug and other</li><li class="p">Tracked and untracked spend</li><li class="p">Spend table by issue</li></ul></li>
+        <li><h3>KPIs</h3><p class="ia-sub">KPIs following the GenAI pilot</p><ul><li class="s">Products · Groups · Teams · Repos</li><li class="p">Defects, lines of code and story completion, before and after</li><li class="p">Cycle time and PR review time over time</li><li class="a">Click one to filter the graphs</li></ul></li>
+        <li><h3>Settings</h3><p class="ia-sub">How the data is counted</p><ul><li class="s">Developers · Repos · Groups · Teams · Products · Integrations</li><li class="i">Include inactive developers</li><li class="i">Inactive after 3 months, by default</li><li class="a">Add, edit and delete, with confirmation and error states</li><li class="a">Set up, disconnect or update an integration</li></ul></li>
+      </ol>
+      <div class="ia-path"><p class="listlabel">One path through the map</p><ol><li>Spend</li><li>Teams breakdown</li><li class="a">Click a team</li><li>Team profile</li><li class="a">Compare with another team</li></ol></div>
+      <p class="ia-more"><button type="button" class="try-btn" data-flowmap-open>Explore the full flow map</button><span>The working map from Figma, with every screen, component and action</span></p>
+    </div>
   </div>
 </section>
+<dialog class="flowmap" aria-labelledby="flowmapTitle">
+  <div class="fm-bar">
+    <h2 id="flowmapTitle">Flow map</h2>
+    <div class="fm-tabs" role="tablist"><button role="tab" aria-selected="true" data-map="analytics">Analytics screens</button><button role="tab" aria-selected="false" data-map="settings">Settings</button></div>
+    <div class="fm-zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0">Fit</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>
+    <button type="button" class="fm-x" aria-label="Close the flow map" data-flowmap-close><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div class="fm-stage"><img alt="" draggable="false"></div>
+  <p class="fm-hint">Drag or scroll to move · pinch or + − to zoom</p>
+</dialog>
 <section class="section">
   <div class="wrap">
     <p class="eyebrow">Research and insights</p>
@@ -147,5 +170,6 @@
 <footer class="site-footer"><div class="wrap"><span>© 2026 Neta-lee Artzi</span><span class="flinks"><a href="/privacy">Privacy</a><button type="button" class="cookie-settings">Cookie settings</button></span></div></footer>
 <script src="/assets/global.js" defer></script>
 <script src="/assets/mochi-bye.js" defer></script>
+<script src="/assets/flowmap.js" defer></script>
 </body>
 </html>
