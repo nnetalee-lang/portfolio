@@ -5,7 +5,7 @@
 (function () {
   var dlg = document.querySelector('dialog.tour');
   var openBtn = document.querySelector('[data-tour-open]');
-  if (!dlg || !openBtn || typeof dlg.showModal !== 'function') { if (openBtn) openBtn.closest('.try-row').hidden = true; return; }
+  if (!dlg || !openBtn || typeof dlg.showModal !== 'function') { if (openBtn) openBtn.hidden = true; return; }
   var win = dlg.querySelector('.tour-win'), frame = dlg.querySelector('iframe');
   var list = dlg.querySelector('.tour-steps'), count = dlg.querySelector('.tour-count'), doneBox = dlg.querySelector('.tour-done');
   var video = document.querySelector('.proto-video video');
