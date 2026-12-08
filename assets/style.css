@@ -777,3 +777,19 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .contact ul a.is-pointed { border-color: var(--ink); }
 .mb-puff { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #16171b; opacity: .7; pointer-events: none; animation: mc-puff .55s ease-out forwards; }
 @media (max-width: 880px) { .contact:has(.mochi-bye) { grid-template-columns: 1fr; } .mochi-bye { grid-column: 1; grid-row: 1; width: 92px; height: 92px; margin: 0 0 -10px -8px; transform: none; } .contact .ct-text { grid-column: 1; grid-row: 2; } }
+
+/* Stealth: competitor comparison */
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.cmp { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: fixed; font-size: 14.5px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp thead th { font-size: 14px; font-weight: 600; color: var(--ink); background: var(--panel); }
+.cmp tbody th { width: 22%; font-weight: 500; color: var(--ink); }
+.cmp td { color: var(--ink-2); }
+.cmp .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 500; }
+.cmp .pill.no { background: #fdecec; color: #b42318; }
+.cmp .pill.part { background: #fef4e6; color: #9a5b00; }
+.cmp .pill.yes { background: #e7f6f3; color: #0f766e; }
+.cmp .note { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.cmp-wrap + .cards { margin-top: 16px; }
+.card .foot .up { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
