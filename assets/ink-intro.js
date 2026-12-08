@@ -91,7 +91,7 @@
   let t0 = 0, drop = null, splat = null, dots = [], target = null, fallFrom = null, born = false;
 
   function mochiPoint() {
-    const c = document.querySelector(".mc-creature");
+    const c = document.querySelector(".tk-peek, .mc-creature");
     if (!c) return null;
     const r = c.getBoundingClientRect(), hr = hero.getBoundingClientRect();
     return { x: r.left + r.width / 2 - hr.left, y: r.bottom - r.height * (12 / 140) - hr.top, w: r.width };
@@ -190,7 +190,8 @@
         if (ink && ink.ok) {
           // the drop lands in the water and blooms; Mochi gathers out of the middle of it
           const hr = hero.getBoundingClientRect();
-          ink.drop(target.x + hr.left, target.y + hr.top - target.w * .45, target.w * 2);
+          const w = Math.min(target.w, 120);
+          ink.drop(target.x + hr.left, target.y + hr.top - w * .6, w * 2);
           setTimeout(() => dispatchEvent(new Event("nla:mochi-born")), 520);
           born = true; dots = []; splat = null;
         } else splat = makeSplat(target.w);
