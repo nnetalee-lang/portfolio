@@ -7,7 +7,7 @@
    (shakes and hobbies). Without WebGL2 + float render targets, or with reduced motion, it does
    nothing and ok stays false. */
 (() => {
-  const api = { ok: false, drop() {}, puff() {}, stir() {} };
+  const api = { ok: false, drop() {}, puff() {}, stir() {}, blot() {}, hold() {}, rise() {} };
   window.nlaInk = api;
   const hero = document.querySelector(".hero");
   if (!hero || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -169,12 +169,36 @@
     const sp = Math.hypot(dx, dy), trace = trail ? Math.min(.022, Math.max(0, sp - 10) * .0012) : 0;
     splatRaw(u, v, dx * (k || 1) * 9, -dy * (k || 1) * 9, trace, R(46));
   }
-  Object.assign(api, { ok: true, drop, puff, stir });
+  // A still pool of ink (what the hobbies rise out of when Mochi is shaken)
+  function blot(x, y, size) {
+    const [u, v] = toUv(x, y);
+    splatRaw(u, v, 0, 0, 1.7, R(size * .3), 60);
+    for (let i = 0; i < 5; i++) {
+      const a = Math.random() * 6.28, d = rnd(.12, .26) * size;
+      const [pu, pv] = toUv(x + Math.cos(a) * d, y + Math.sin(a) * d * .55);
+      splatRaw(pu, pv, Math.cos(a) * 70, -Math.sin(a) * 40, .7, R(size * rnd(.1, .16)));
+    }
+  }
+  // While held, ink barely fades; on release it clears quickly, then fading returns to normal
+  let holdT = 0;
+  function hold(on) {
+    clearTimeout(holdT);
+    C.DENSITY_DISS = on ? .012 : 1.4;
+    C.VEL_DISS = on ? 1.8 : .6;                            // a still pool: motion dies down quickly while it is held
+    if (!on) holdT = setTimeout(() => { C.DENSITY_DISS = .13; }, 2600);
+    wake();
+  }
+  // Something lifting out of the ink: a little upward pull and a thread of ink after it
+  function rise(x, y, size) {
+    const [u, v] = toUv(x, y);
+    splatRaw(u, v, rnd(-30, 30), 170, .12, R(size * .1));
+  }
+  Object.assign(api, { ok: true, drop, puff, stir, blot, hold, rise });
 
   // The cursor stirs the water (only moves ink that is already there)
   let last = null;
   hero.addEventListener("pointermove", e => {
-    if (last && e.pointerType === "mouse") stir(e.clientX, e.clientY, e.clientX - last[0], e.clientY - last[1], 1, true);
+    if (last && e.pointerType === "mouse" && !e.buttons) stir(e.clientX, e.clientY, e.clientX - last[0], e.clientY - last[1], 1, true);
     last = [e.clientX, e.clientY];
   });
   hero.addEventListener("pointerleave", () => { last = null; });

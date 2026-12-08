@@ -374,15 +374,35 @@
     [...S.eaten].reverse().concat(ORDER).forEach(k => { if (!onFloor.has(k) && !q.includes(k)) q.push(k); });
     return q;
   }
+  // With ink in the water, a shake first pools a blot of ink under Mochi's spot; each hobby then
+  // rises out of it, black with ink at first, the ink running off as it climbs, and lands in the row.
+  // The blot stays until everything has landed, then clears.
+  const inkOk = () => window.nlaInk && window.nlaInk.ok;
+  let blot = null;
+  function ensureBlot() {
+    if (blot || !inkOk()) return;
+    const sr = stage.getBoundingClientRect(), bx = S.homeX + S.W / 2;
+    window.nlaInk.blot(sr.left + bx, sr.bottom - S.homeY * .45, S.W * 1.8);
+    window.nlaInk.hold(true);
+    blot = { x: bx };
+  }
   function spill() {
     const kind = spillQueue()[0];
     if (!kind) return;
     S.eaten = S.eaten.filter(k => k !== kind);
-    const m = mouthPoint();
     const el = objEl(kind, S.wide ? 50 : 38, "mc-spilled");
     stage.appendChild(el);
     const r = el.getBoundingClientRect();
-    spilled.push({ el, kind, w: r.width, h: r.height, x: m.x - r.width / 2, y: m.y - r.height / 2, vx: rand(-200, 200) + S.vx * .2, vy: rand(60, 200), r: 0, vr: rand(-420, 420), settled: false });
+    if (inkOk()) {
+      ensureBlot();
+      const x = blot.x + rand(-S.W * .5, S.W * .5) - r.width / 2;
+      spilled.push({ el, kind, w: r.width, h: r.height, x, y: 0, vx: rand(-150, 150), vy: rand(430, 560), r: rand(-20, 20), vr: rand(-260, 260), settled: false, ink: 1 });
+      const sr = stage.getBoundingClientRect();
+      window.nlaInk.rise(sr.left + x + r.width / 2, sr.bottom - 14, S.W * .6);
+    } else {
+      const m = mouthPoint();
+      spilled.push({ el, kind, w: r.width, h: r.height, x: m.x - r.width / 2, y: m.y - r.height / 2, vx: rand(-200, 200) + S.vx * .2, vy: rand(60, 200), r: 0, vr: rand(-420, 420), settled: false });
+    }
     S.sx = .84; S.sy = 1.2;
   }
   let floorT = 0;
@@ -390,7 +410,8 @@
     // Once everything has landed and Mochi is back down, the row waits a moment, then clears away
     if (spilled.length && S.mode !== "held" && spilled.every(it => it.settled && !it.out)) {
       floorT += dt;
-      if (floorT > 3) spilled.forEach((it, i) => { it.out = -i * .09; });
+      if (blot && floorT > .3) { window.nlaInk.hold(false); blot = null; }
+      if (floorT > 3.4) spilled.forEach((it, i) => { it.out = -i * .09; });
     } else if (!spilled.length || S.mode === "held") floorT = 0;
     for (let i = spilled.length - 1; i >= 0; i--) {
       const it = spilled[i];
@@ -402,6 +423,11 @@
       if (k >= 1) { it.el.remove(); spilled.splice(i, 1); }
     }
     spilled.forEach((it, i) => {
+      if (it.ink > 0 && it.out === undefined) {
+        it.ink = Math.max(0, it.ink - dt / .65);
+        it.el.style.filter = it.ink > 0 ? `brightness(${(1 - it.ink).toFixed(2)})` : "";
+        it.sc = 1 - .45 * it.ink;
+      }
       if (!it.settled) {
         it.vy -= 900 * dt; it.x += it.vx * dt; it.y += it.vy * dt; it.r += it.vr * dt;
         if (it.x < 0) { it.x = 0; it.vx *= -.5; } if (it.x > S.w - it.w) { it.x = S.w - it.w; it.vx *= -.5; }
@@ -437,8 +463,7 @@
     const vx = (px - h.lx) / dt;
     S.vx = S.vx * .6 + vx * .4;
     const d = Math.sign(vx);
-    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; inkAt(S.W * .9); }
-    if (window.nlaInk && window.nlaInk.ok) window.nlaInk.stir(e.clientX, e.clientY, (px - h.lx) * 1.6, 0, 1.4);
+    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; ensureBlot(); }
     h.lx = px; h.lt = now;
     S.x = clamp(px - h.ox, -S.W * .4, S.w - S.W * .6);
     S.y = clamp(py - h.oy, 0, S.h + S.W * .4);
