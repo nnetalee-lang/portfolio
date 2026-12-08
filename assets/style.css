@@ -763,13 +763,13 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 /* Ink in water behind the right side of the hero (assets/ink-fluid.js) */
 .ink-water { position: absolute; z-index: 0; pointer-events: none; display: block; }
 
-/* Mochi on the right of "Let's talk" (assets/mochi-bye.js), in place of the ink boat: the text keeps
-   the page's left edge, as in the hero Mochi lives in the empty space on the right */
-.contact:has(.mochi-bye) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 40px; align-items: center; }
-.contact .ct-text { grid-column: 1; }
-.mochi-bye { position: relative; grid-column: 2; grid-row: 1; width: 150px; height: 150px; margin-right: clamp(0px, 8vw, 120px); }
+/* Mochi on the left of "Let's talk" (assets/mochi-bye.js), in place of the ink boat: close to the text,
+   which keeps one left edge */
+.contact:has(.mochi-bye) { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.mochi-bye { position: relative; grid-column: 1; grid-row: 1; width: 140px; height: 140px; margin-left: -12px; }
+.contact .ct-text { grid-column: 2; }
 .mb-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .mb-eye { transform-box: fill-box; transform-origin: center; transition: transform .06s linear; }
 .contact ul a.is-pointed { border-color: var(--ink); }
 .mb-puff { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #16171b; opacity: .7; pointer-events: none; animation: mc-puff .55s ease-out forwards; }
-@media (max-width: 880px) { .contact:has(.mochi-bye) { grid-template-columns: 1fr; } .mochi-bye { grid-column: 1; grid-row: auto; width: 96px; height: 96px; margin: 0; justify-self: end; } }
+@media (max-width: 880px) { .contact:has(.mochi-bye) { grid-template-columns: 1fr; } .mochi-bye { grid-column: 1; grid-row: 1; width: 92px; height: 92px; margin: 0 0 -10px -8px; } .contact .ct-text { grid-column: 1; grid-row: 2; } }
