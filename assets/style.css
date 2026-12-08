@@ -586,7 +586,7 @@ figure.solo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.6; co
 /* Skyline challenge: full-width live engineering log */
 .challenge-live { padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(24px, 3vw, 40px); }
 .logband { position: relative; overflow: hidden; background: #111214; color: #fff; min-height: clamp(460px, 74vh, 680px); display: flex; align-items: flex-end; }
-.logstream { position: absolute; inset: 0; padding: 24px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); display: flex; gap: 32px; font: 12.5px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: rgba(214, 214, 214, .5); white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); }
+.logstream { position: absolute; inset: 0; overflow-anchor: none; /* new log lines must not pull the page while scrolling */ padding: 24px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); display: flex; gap: 32px; font: 12.5px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: rgba(214, 214, 214, .5); white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%, #000 100%); }
 .logcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
 .ll { flex: none; overflow: hidden; }
 .ll-warn { color: rgba(251, 191, 36, .8); }
