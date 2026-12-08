@@ -228,7 +228,10 @@
     creature.style.width = creature.style.height = S.W + "px";
     // room to the right of the area (page margin), so a caption can stay centred under Mochi
     S.room = Math.max(0, Math.min(90, innerWidth - host.getBoundingClientRect().right - 12));
-    const CAP_HALF = S.wide ? 120 : 105;                // half of the widest (two-line) caption
+    // half of the widest caption, measured, so every caption fits on one line centred under Mochi
+    const was = cap.textContent;
+    const CAP_HALF = Math.max(...ORDER.map(k => { cap.textContent = OBJECTS[k].cap; return cap.offsetWidth; })) / 2;
+    cap.textContent = was;
     S.homeX = Math.min(S.w - S.W - 6, S.w + S.room - CAP_HALF - S.W / 2);
     S.homeY = yMin() + Math.min(12, (yMax() - yMin()) * .3);
     S.x = clamp(S.x || S.homeX, 0, S.w - S.W);
