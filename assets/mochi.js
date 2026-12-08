@@ -21,17 +21,15 @@
   const INK = 'fill="url(#mc-ink)"';
   const RIM = 'fill="url(#mc-ink)" stroke="url(#mc-ink)" stroke-linejoin="round"';
   const FORMS = {
-    mochi: { a: [70, 30], tokyo: true, svg: `<g fill="#1b1c20">
-      <path d="M92 76 Q102 66 104 56" stroke="#1b1c20" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="105" cy="52" r="7.5"/>
-      <rect x="40" y="92" width="10" height="32" rx="5"/><rect x="90" y="92" width="10" height="32" rx="5"/>
-      <rect x="51" y="90" width="12" height="34" rx="6"/><rect x="77" y="90" width="12" height="34" rx="6"/>
-      <ellipse cx="45" cy="125" rx="8" ry="4.5"/><ellipse cx="95" cy="125" rx="8" ry="4.5"/><ellipse cx="57" cy="126" rx="9" ry="5"/><ellipse cx="83" cy="126" rx="9" ry="5"/>
-      <circle cx="57" cy="108" r="7.5"/><circle cx="83" cy="108" r="7.5"/><circle cx="45" cy="110" r="6.5"/><circle cx="95" cy="110" r="6.5"/>
-      <ellipse cx="70" cy="84" rx="26" ry="19"/>
-      <circle cx="49" cy="78" r="9"/><circle cx="91" cy="78" r="9"/><circle cx="50" cy="91" r="8.5"/><circle cx="90" cy="91" r="8.5"/><circle cx="62" cy="70" r="9"/><circle cx="78" cy="70" r="9"/>
-      <rect x="59" y="44" width="22" height="32" rx="10"/><circle cx="60" cy="58" r="7"/><circle cx="80" cy="58" r="7"/>
-      <circle cx="70" cy="30" r="15.5"/><ellipse cx="70" cy="46" rx="10" ry="13"/></g>
-      <path d="M52 76a5 5 0 0 1 6-4M84 74a5 5 0 0 1 6 3M54 106a4 4 0 0 1 5-3M80 106a4 4 0 0 1 5-3M62 56a4 4 0 0 1 5-2M101 50a4 4 0 0 1 5 1" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>` },
+    mochi: { a: [70, 40], tokyo: true, svg: `<g fill="#1b1c20">
+      <rect x="44" y="94" width="11" height="31" rx="5.5"/><rect x="85" y="94" width="11" height="31" rx="5.5"/>
+      <ellipse cx="49.5" cy="125" rx="8" ry="4.5"/><ellipse cx="90.5" cy="125" rx="8" ry="4.5"/>
+      <ellipse cx="70" cy="88" rx="27" ry="17"/>
+      <rect x="55" y="90" width="13" height="35" rx="6.5"/><rect x="72" y="90" width="13" height="35" rx="6.5"/>
+      <ellipse cx="61" cy="125.5" rx="9.5" ry="5.5"/><ellipse cx="79" cy="125.5" rx="9.5" ry="5.5"/>
+      <rect x="53" y="52" width="34" height="38" rx="16"/>
+      <ellipse cx="70" cy="44" rx="24" ry="22"/></g>
+      <path d="M50 84a5 5 0 0 1 6-4M82 82a5 5 0 0 1 6 3M58 104a4 4 0 0 1 5-3M75 108a4 4 0 0 1 5-3M60 70a4 4 0 0 1 5-2M77 68a4 4 0 0 1 5 1M66 60a4 4 0 0 1 5 0M46 106a4 4 0 0 1 5-2M87 110a4 4 0 0 1 5-2" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>` },
     games: { a: [70, 90], svg: `<path d="M40 66 H100 C118 66 130 80 130 100 C130 118 122 128 110 128 C100 128 96 120 88 114 H52 C44 120 40 128 30 128 C18 128 10 118 10 100 C10 80 22 66 40 66Z" ${INK}/>
       <path d="M28 93 V107 M21 100 H35" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
       <g fill="#fff" fill-opacity=".3"><circle cx="110" cy="92" r="3.2"/><circle cx="118" cy="100" r="3.2"/><circle cx="102" cy="100" r="3.2"/><circle cx="110" cy="108" r="3.2"/></g>` },
@@ -56,33 +54,33 @@
   // Tokyo's ears and topknot go on whatever she turns into, around the face anchor
   function acc([x, y]) {
     const c = (dx, dy, r) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}"/>`;
-    const ear = sx => [[-17, -2], [-20, 9], [-19, 20], [-22, 31], [-17, 40], [-23, 42]].map(([dx, dy]) => c(dx * sx, dy, 6.5)).join("");
-    const knot = [[-11, -16], [-3, -22], [6, -22], [13, -16], [-6, -12], [4, -13], [10, -10], [-12, -9], [0, -27]].map(([dx, dy]) => c(dx, dy, 7)).join("");
-    const curl = `<path d="M${x - 14} ${y - 18}a4 4 0 0 1 6-3M${x - 2} ${y - 29}a4 4 0 0 1 6 0M${x + 9} ${y - 18}a4 4 0 0 1 5 3M${x - 22} ${y + 7}a4 4 0 0 1 5-3M${x + 22} ${y + 7}a4 4 0 0 0-5-3M${x - 24} ${y + 29}a4 4 0 0 1 5-3M${x + 24} ${y + 29}a4 4 0 0 0-5-3" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>`;
-    return `<g class="tk-acc" fill="#1b1c20">${ear(1)}${ear(-1)}${knot}</g>${curl}`;
+    const dome = [[-19, -7, 9], [-12, -15, 9.5], [-3, -19, 10], [7, -18, 10], [15, -13, 9.5], [20, -5, 8.5], [-8, -7, 8], [5, -7, 8], [0, -12, 9]].map(a => c(...a)).join("");
+    const ear = sx => `<ellipse cx="${x + 22 * sx}" cy="${y + 15}" rx="9.5" ry="18"/>` + [[-25, 2, 6.5], [-28, 12, 6.5], [-27, 23, 6.5], [-24, 32, 6.5], [-18, 33, 6]].map(([dx, dy, r]) => c(Math.abs(dx) * sx, dy, r)).join("");
+    const curl = `<path d="M${x - 16} ${y - 13}a4 4 0 0 1 6-3M${x - 3} ${y - 22}a4 4 0 0 1 6 0M${x + 11} ${y - 15}a4 4 0 0 1 5 3M${x - 9} ${y - 7}a4 4 0 0 1 5-1M${x + 4} ${y - 8}a4 4 0 0 1 5 1M${x - 27} ${y + 9}a4 4 0 0 1 5-3M${x + 27} ${y + 9}a4 4 0 0 0-5-3M${x - 26} ${y + 25}a4 4 0 0 1 5-3M${x + 26} ${y + 25}a4 4 0 0 0-5-3" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>`;
+    return `<g class="tk-acc" fill="#1b1c20">${ear(-1)}${ear(1)}${dome}</g>${curl}`;
   }
 
   /* ---------- Faces, drawn around the anchor (0,0): Tokyo's eyes at ±10, muzzle below ---------- */
   const W = 'fill="none" stroke="#a6a6b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
   const M = 'fill="none" stroke="#08080b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-  const eye = x => `<g class="mc-eye"><ellipse cx="${x}" cy="0" rx="4.2" ry="4.6" fill="#08080b"/><circle class="mc-pupil" cx="${x + 1.5}" cy="-1.6" r="1.6" fill="#fff"/></g>`;
-  const OPEN = eye(-8) + eye(8);
-  const MUZ = `<ellipse cx="0" cy="17" rx="8.5" ry="12.5" fill="#2e2e38"/><ellipse cx="0" cy="25" rx="4.3" ry="3.2" fill="#08080b"/><ellipse cx="-1.4" cy="24" rx="1.4" ry=".8" fill="#60606f"/>`;
-  const SMILE = `<path d="M0 28v1.6 M-4.5 30 q4.5 3.5 9 0" ${M}/>`;
-  const TONGUE = `<path d="M-5 28.6 Q0 35.5 5 28.6Z" fill="#08080b"/><ellipse cx="0" cy="32.4" rx="2.4" ry="1.7" fill="#e07c86"/>`;
-  const CLOSED = `<path d="M-12 1 Q-8 -3 -4 1 M4 1 Q8 -3 12 1" ${W}/>`;
+  const eye = x => `<g class="mc-eye"><ellipse cx="${x}" cy="2" rx="3.6" ry="3.9" fill="#060608"/><circle class="mc-pupil" cx="${x + 1.3}" cy=".6" r="1.4" fill="#fff"/></g>`;
+  const OPEN = eye(-9) + eye(9);
+  const MUZ = `<ellipse cx="0" cy="14" rx="12.5" ry="10.5" fill="#2a2a33"/><path d="M-9 11a3.5 3.5 0 0 1 5-2M4 9a3.5 3.5 0 0 1 5 2M-7 20a3 3 0 0 1 4-1M3 19a3 3 0 0 1 4 1" fill="none" stroke="#3c3c49" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="0" cy="15.5" rx="6.2" ry="4.6" fill="#060608"/><ellipse cx="-2" cy="14.2" rx="2" ry="1.1" fill="#6b6b7a"/>`;
+  const SMILE = `<path d="M0 20v1.4 M-4.5 22 q4.5 3.4 9 0" ${M}/>`;
+  const TONGUE = `<path d="M-5 21 Q0 28 5 21Z" fill="#060608"/><ellipse cx="0" cy="24.8" rx="2.4" ry="1.7" fill="#e07c86"/>`;
+  const CLOSED = `<path d="M-12 3 Q-9 -.5 -6 3 M6 3 Q9 -.5 12 3" ${W}/>`;
   const FACES = {
     idle: OPEN + MUZ + SMILE,
-    curious: OPEN + MUZ + `<ellipse cx="0" cy="31" rx="2" ry="2.4" fill="#08080b"/>`,
-    inhale: `<path d="M-13 -3 L-6 0 L-13 3 M13 -3 L6 0 L13 3" ${W}/>` + MUZ + `<ellipse cx="0" cy="31.5" rx="4.6" ry="5" fill="#08080b"/><ellipse cx="0" cy="34.4" rx="2.8" ry="1.6" fill="#e07c86"/>`,
-    full: CLOSED + MUZ + `<path d="M-3.5 30.5 H3.5" ${M}/>`,
-    happy: `<path d="M-12 1 Q-8 -4 -4 1 M4 1 Q8 -4 12 1" ${W}/>` + MUZ + TONGUE,
-    proud: `<path d="M-12 0 H-4 M4 0 H12" ${W}/>` + MUZ + SMILE,
-    think: OPEN + `<path d="M-13 -8 Q-8 -11 -3 -8" ${W}/>` + MUZ + `<path d="M-3 30.5 H3" ${M}/>`,
-    worried: OPEN + `<path d="M-13 -7 Q-8 -10 -3 -6 M3 -6 Q8 -10 13 -7" ${W}/>` + MUZ + `<path d="M-4.5 31 Q-2 28.5 0 30.5 Q2 32.5 4.5 30" ${M}/><path class="mc-sweat" d="M19 -14 q4 6 0 9 q-4 -3 0 -9z" fill="#9ec9e8"/>`,
-    held: OPEN + MUZ + `<ellipse cx="0" cy="31" rx="2.2" ry="2.6" fill="#08080b"/>`,
-    dizzy: `<path d="M-12 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4 M4 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4" ${W} stroke-width="1.8"/>` + MUZ + `<path d="M-4.5 31 Q-2 28.5 0 30.5 Q2 32.5 4.5 30" ${M}/>`,
-    sleep: CLOSED + MUZ + `<path d="M-2 30.5 H2" ${M}/>`,
+    curious: OPEN + MUZ + `<ellipse cx="0" cy="23" rx="2" ry="2.4" fill="#060608"/>`,
+    inhale: `<path d="M-13 0 L-6 2.5 L-13 5 M13 0 L6 2.5 L13 5" ${W}/>` + MUZ + `<ellipse cx="0" cy="24" rx="4.6" ry="4.8" fill="#060608"/><ellipse cx="0" cy="26.6" rx="2.8" ry="1.5" fill="#e07c86"/>`,
+    full: CLOSED + MUZ + `<path d="M-3.5 23 H3.5" ${M}/>`,
+    happy: `<path d="M-12 3 Q-9 -1.5 -6 3 M6 3 Q9 -1.5 12 3" ${W}/>` + MUZ + TONGUE,
+    proud: `<path d="M-12 2 H-6 M6 2 H12" ${W}/>` + MUZ + SMILE,
+    think: OPEN + MUZ + `<path d="M-3 23 H3" ${M}/>`,
+    worried: OPEN + MUZ + `<path d="M-4.5 23.5 Q-2 21 0 23 Q2 25 4.5 22.5" ${M}/><path class="mc-sweat" d="M19 -10 q4 6 0 9 q-4 -3 0 -9z" fill="#9ec9e8"/>`,
+    held: OPEN + MUZ + `<ellipse cx="0" cy="23" rx="2.2" ry="2.6" fill="#060608"/>`,
+    dizzy: `<path d="M-12 2 a3.5 3.5 0 1 1 3.5 3.5 a2 2 0 1 1 -2 -2 M5 2 a3.5 3.5 0 1 1 3.5 3.5 a2 2 0 1 1 -2 -2" ${W} stroke-width="1.6"/>` + MUZ + `<path d="M-4.5 23.5 Q-2 21 0 23 Q2 25 4.5 22.5" ${M}/>`,
+    sleep: CLOSED + MUZ + `<path d="M-2 23 H2" ${M}/>`,
   };
 
   /* ---------- Objects (literal, no cards) and what they turn Mochi into ---------- */
