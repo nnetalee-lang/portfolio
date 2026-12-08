@@ -39,7 +39,7 @@
         <filter id="mb-rough" x="-12%" y="-12%" width="124%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
         <radialGradient id="mb-sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f172b" stop-opacity=".2"/><stop offset="1" stop-color="#0f172b" stop-opacity="0"/></radialGradient>
       </defs>
-      <filter id="mb-smoke" filterUnits="userSpaceOnUse" x="-60" y="-60" width="260" height="220"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6"/></filter>
+      <filter id="mb-smoke" filterUnits="userSpaceOnUse" x="-60" y="-80" width="560" height="240"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6"/></filter>
       <g class="mb-smoke" filter="url(#mb-smoke)"></g>
       <ellipse class="mb-shadow" cx="70" cy="134" rx="46" ry="4.6" fill="url(#mb-sh)"/>
       <g class="mb-body"><g class="mb-form" filter="url(#mb-rough)"></g><g class="mb-face"></g></g>
@@ -61,8 +61,11 @@
   function wisp(burst) {
     const NS = "http://www.w3.org/2000/svg", e = document.createElementNS(NS, "ellipse");
     // thin wisps that start around the top of the body and curl upward, past the head
-    const side = Math.random() < .5 ? -1 : 1;
-    const w = { e, x: 70 + side * rand(18, 40), y: rand(70, 100), r: rand(4, 7) * (burst ? 1.3 : 1), vx: side * rand(2, 7), vy: -rand(9, 16) * (burst ? 1.6 : 1), t: 0, life: rand(3.5, 5.5) * (burst ? .7 : 1), a: rand(.1, .18) };
+    // most of it drifts right, toward the text, as it rises; some curls up on the left
+    const toText = Math.random() < .62, side = toText ? 1 : -1;
+    const w = toText
+      ? { e, x: 70 + rand(26, 42), y: rand(70, 100), r: rand(5, 9) * (burst ? 1.3 : 1), vx: rand(18, 32), vy: -rand(3, 7), t: 0, life: rand(5, 7) * (burst ? .7 : 1), a: rand(.15, .24) }
+      : { e, x: 70 + side * rand(18, 40), y: rand(70, 100), r: rand(4, 7) * (burst ? 1.3 : 1), vx: side * rand(2, 7), vy: -rand(9, 16) * (burst ? 1.6 : 1), t: 0, life: rand(3.5, 5.5) * (burst ? .7 : 1), a: rand(.1, .18) };
     e.setAttribute("fill", "#3a3c44");
     smokeG.appendChild(e); wisps.push(w);
   }
@@ -76,7 +79,8 @@
       w.x += w.vx * dt; w.y += w.vy * dt;
       w.e.setAttribute("cx", w.x.toFixed(1)); w.e.setAttribute("cy", w.y.toFixed(1));
       const r = w.r * (1 + k * 1.4);
-      w.e.setAttribute("rx", r.toFixed(1)); w.e.setAttribute("ry", (r * 2.2).toFixed(1));
+      const flat = w.vx > 12;     // drifting sideways: stretched along its path
+      w.e.setAttribute("rx", (flat ? r * 2.2 : r).toFixed(1)); w.e.setAttribute("ry", (flat ? r * 1.1 : r * 2.2).toFixed(1));
       w.e.setAttribute("opacity", (w.a * Math.sin(Math.PI * k)).toFixed(3));
     }
   }
