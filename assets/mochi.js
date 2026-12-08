@@ -149,6 +149,7 @@
       <span class="mc-z" aria-hidden="true">z</span>
     </button>
     <div class="mc-wind" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="mc-cap" aria-live="polite"></p>
     <div class="mc-hint" aria-hidden="true"><span>psst… pick me up<br>and give me a shake</span>
       <svg viewBox="0 0 56 40" width="56" height="40"><path d="M4 33 C20 37 38 30 49 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M41 12 L50 7 L52 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   host.appendChild(stage);
@@ -162,6 +163,19 @@
   const wind = stage.querySelector(".mc-wind");
   const ghosts = stage.querySelector(".mc-ghosts");
   const hint = stage.querySelector(".mc-hint");
+  const cap = stage.querySelector(".mc-cap");
+  // A short line under Mochi names the hobby while Mochi wears its shape
+  let capT = 0;
+  function showCap(text) {
+    clearTimeout(capT);
+    hint.classList.remove("in");
+    cap.textContent = text;
+    const half = cap.offsetWidth / 2;
+    cap.style.left = clamp(S.x + S.W / 2, half, S.w - half).toFixed(0) + "px";
+    cap.style.bottom = Math.max(4, S.y - 26).toFixed(0) + "px";      // just under Mochi
+    capT = setTimeout(() => cap.classList.add("in"), 180);
+  }
+  function hideCap() { clearTimeout(capT); cap.classList.remove("in"); }
   let powers = 0, hintShown = false, touched = false;
   // The note shows once per visit, after Mochi has eaten two hobbies, until it is picked up (or 14s pass)
   function maybeHint() {
@@ -169,6 +183,7 @@
     hintShown = true;
     hint.style.right = Math.max(0, S.w - S.homeX + 2) + "px";
     hint.classList.add("in");
+    S.nextSpawn = Math.max(S.nextSpawn, 3.5);            // give the note a quiet moment before the next hobby
     setTimeout(() => hint.classList.remove("in"), 14000);
   }
   creature.addEventListener("pointerenter", () => { S.hover = true; });
@@ -268,7 +283,7 @@
     const o = OBJECTS[kind];
     S.power = kind; S.powerT = 2.4;
     S.lastFace = o.face; setForm(o.form);
-    if (window.nlaHobbyCap) window.nlaHobbyCap(o.cap);
+    showCap(o.cap);
     powers++;
     puff();
     if (o.variants) setTimeout(variants, 450);
@@ -295,7 +310,7 @@
   }
   function endPower() {
     if (!S.power) return;
-    clearPainting();
+    clearPainting(); hideCap();
     S.power = null; S.lastFace = "idle"; setForm("mochi"); puff();
     maybeHint();
   }

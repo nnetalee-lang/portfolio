@@ -713,3 +713,7 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .mc-paint.in .st { stroke-dashoffset: 0; }
 .mc-paint.in .lf { opacity: .92; transform: none; }
 .mc-paint.out { opacity: 0; }
+
+/* The line that names each hobby, centred under Mochi on the floor line */
+.mc-cap { position: absolute; bottom: 6px; margin: 0; transform: translate(-50%, 4px); white-space: nowrap; color: var(--ink-2, #314158); font: italic 400 16px/1.2 var(--font-cap); opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.mc-cap.in { opacity: 1; transform: translate(-50%, 0); }
