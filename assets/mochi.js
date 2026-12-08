@@ -73,7 +73,7 @@
   const K = "#1d1e22", W1 = "#e2e3e6", W2 = "#b9bbc1", W3 = "#7f828b", W4 = "#4a4c53", RED = "#d33a2c";
   const OUT = `stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const OBJECTS = {
-    games: { form: "games", face: "happy", cap: "Always up for a Switch game. Team Kirby.", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
+    games: { form: "games", face: "happy", cap: "Always up for a Switch game", svg: `<svg viewBox="0 0 120 120"><g filter="url(#mc-rough)">
       <path d="M34 38 H86 C102 38 112 50 112 68 C112 86 104 96 94 96 C86 96 82 88 76 84 H44 C38 88 34 96 26 96 C16 96 8 86 8 68 C8 50 18 38 34 38Z" fill="${W1}" ${OUT}/>
       <path d="M30 56 V74 M21 65 H39" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
       <circle cx="88" cy="56" r="5" fill="${RED}"/><circle cx="98" cy="66" r="5" fill="${K}"/><circle cx="78" cy="66" r="5" fill="${K}"/><circle cx="88" cy="76" r="5" fill="${W3}"/>
@@ -170,8 +170,9 @@
     clearTimeout(capT);
     hint.classList.remove("in");
     cap.textContent = text;
-    const half = cap.offsetWidth / 2;
-    cap.style.left = clamp(S.x + S.W / 2, half, S.w - half).toFixed(0) + "px";
+    // centred under Mochi; it may reach a little past the area into the page margin, never off the page
+    const half = cap.offsetWidth / 2, room = S.room || 0;
+    cap.style.left = clamp(S.x + S.W / 2, half - room, S.w + room - half).toFixed(0) + "px";
     cap.style.bottom = Math.max(4, S.y - 26).toFixed(0) + "px";      // just under Mochi
     capT = setTimeout(() => cap.classList.add("in"), 180);
   }
@@ -225,7 +226,10 @@
     S.w = r.width; S.h = r.height;
     S.W = S.wide ? 110 : 84; S.k = S.W / 140;
     creature.style.width = creature.style.height = S.W + "px";
-    S.homeX = S.w - S.W - 6;
+    // room to the right of the area (page margin), so a caption can stay centred under Mochi
+    S.room = Math.max(0, Math.min(90, innerWidth - host.getBoundingClientRect().right - 12));
+    const CAP_HALF = S.wide ? 120 : 105;                // half of the widest (two-line) caption
+    S.homeX = Math.min(S.w - S.W - 6, S.w + S.room - CAP_HALF - S.W / 2);
     S.homeY = yMin() + Math.min(12, (yMax() - yMin()) * .3);
     S.x = clamp(S.x || S.homeX, 0, S.w - S.W);
     S.y = clamp(S.y, yMin(), yMax());
