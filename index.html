@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <script>(function(){var me=false;try{var q=location.search;if(/[?&]me(=|&|$)/.test(q)){localStorage.setItem('nla-me','1');history.replaceState(null,'',location.pathname+location.hash);addEventListener('DOMContentLoaded',function(){var t=document.createElement('div');t.textContent='Your visits on this browser are no longer counted';t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 16px;border-radius:8px;z-index:9999';document.body.appendChild(t);setTimeout(function(){t.remove()},4000)})}if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem('nla-me');me=localStorage.getItem('nla-me')==='1'}catch(e){}if(me||!/(^|[.])neta-leeartzi[.]com$/.test(location.hostname))return;var s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';document.head.appendChild(s);var w=document.createElement('script');w.defer=true;w.src='/assets/visit.js';document.head.appendChild(w);window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.nlaTrack=true})();</script>
+<script>/* Ink intro: plays once per visit (add ?ink to replay). Hides the title before first paint; assets/ink-intro.js writes it in. */
+(function(){try{var f=/[?&]ink\b/.test(location.search);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(f||!sessionStorage.getItem('nla-ink'))){document.documentElement.classList.add('ink-intro');window.nlaInkIntro=true;sessionStorage.setItem('nla-ink','1');}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +37,7 @@
     <ul class="tools" aria-label="Tools I work with"><li tabindex="0"><span class="ico" role="img" aria-label="Claude Code"><img src="/img/claude-code.svg" alt=""></span><span class="tip" aria-hidden="true">Claude Code</span></li><li tabindex="0"><span class="ico" role="img" aria-label="VS Code"><img src="/img/vscode.svg" alt=""></span><span class="tip" aria-hidden="true">VS Code</span></li><li tabindex="0"><span class="ico" role="img" aria-label="Cursor"><img src="/img/cursor.svg" alt=""></span><span class="tip" aria-hidden="true">Cursor</span></li><li tabindex="0"><span class="ico" role="img" aria-label="Figma"><img src="/img/figma.svg" alt=""></span><span class="tip" aria-hidden="true">Figma</span></li><li tabindex="0"><span class="ico" role="img" aria-label="ChatGPT"><img src="/img/gpt.svg" alt=""></span><span class="tip" aria-hidden="true">ChatGPT</span></li></ul>
     <div class="hobbies-slot" data-hobbies></div>
   </div>
+  <div class="mochi-zone" data-mochi></div>
 </section>
 <section class="wrap work" id="work" aria-labelledby="work-h">
   <h2 class="sr-only" id="work-h">Selected work</h2>
@@ -86,6 +89,9 @@
 </section>
 <footer class="site-footer"><div class="wrap"><span>© 2026 Neta-lee Artzi</span><span class="flinks"><a href="/privacy">Privacy</a><button type="button" class="cookie-settings">Cookie settings</button></span></div></footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/mochi.js" defer></script>
+<script src="/assets/ink-fluid.js" defer></script>
+<script src="/assets/ink-intro.js" defer></script>
 <script src="/assets/global.js" defer></script>
 </body>
 </html>

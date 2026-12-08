@@ -687,3 +687,78 @@ dialog.tour::backdrop { background: rgba(15, 23, 43, .55); }
 .linkish { border: 0; background: none; padding: 6px 0; font: 500 14px/1.2 var(--font); color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .linkish:hover { color: var(--ink); text-decoration-color: currentColor; }
 html.tour-open { overflow: hidden; }
+
+/* ---------- Mochi: the ink dumpling beside the intro in the home hero (assets/mochi.js) ---------- */
+.mochi-zone { position: absolute; z-index: 2; pointer-events: none; left: 0; top: 0; width: 0; height: 0; }
+.mc-stage { position: relative; width: 100%; height: 100%; }
+.mc-creature { position: absolute; left: 0; bottom: 0; padding: 0; margin: 0; border: 0; background: none; cursor: grab; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.mc-creature.is-held { cursor: grabbing; }
+.mc-creature:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 30%; }
+.mc-creature.is-split { opacity: 0; transition: opacity .12s ease; }
+.mc-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mc-eye { transform-box: fill-box; transform-origin: center; transition: transform .06s linear; }
+.mc-sweat { animation: mc-sweat 1.1s ease-in infinite; }
+@keyframes mc-sweat { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+.mc-z { position: absolute; right: 6px; top: 22%; font: italic 500 14px/1 var(--font-cap); color: var(--muted); opacity: 0; pointer-events: none; }
+[data-mode="sleep"] .mc-z { animation: mc-z 2.6s ease-in-out infinite; }
+@keyframes mc-z { 0% { opacity: 0; transform: translate(0, 4px) scale(.8); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(10px, -16px) scale(1.15); } }
+
+/* Suction lines in front of the mouth */
+.mc-wind { position: absolute; left: 0; bottom: 0; width: 64px; height: 30px; margin-top: -15px; transform-origin: 0 50%; opacity: 0; pointer-events: none; transition: opacity .15s ease; }
+.sucking .mc-wind { opacity: 1; }
+.mc-wind i { position: absolute; left: 0; height: 1.6px; width: 18px; border-radius: 1px; background: #9aa3b2; animation: mc-wind .45s linear infinite; }
+.mc-wind i:nth-child(1) { top: 4px; animation-delay: -.15s; }
+.mc-wind i:nth-child(2) { top: 14px; width: 24px; }
+.mc-wind i:nth-child(3) { top: 24px; animation-delay: -.3s; }
+@keyframes mc-wind { 0% { transform: translateX(60px); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateX(6px); opacity: 0; } }
+
+/* Ink puff when Mochi changes shape */
+.mc-puff { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: #16171b; opacity: .7; pointer-events: none; animation: mc-puff .6s ease-out forwards; }
+@keyframes mc-puff { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
+/* Objects: literal shapes, no cards */
+.mc-float, .mc-spilled { position: absolute; left: 0; top: 100%; pointer-events: none; will-change: transform; line-height: 0; }
+.mc-float { opacity: 0; }
+.mc-float svg, .mc-spilled svg { display: block; overflow: visible; filter: drop-shadow(0 8px 10px rgba(29, 30, 34, .07)); }
+
+/* Variants: a component-set frame with three versions of Mochi */
+.mc-ghosts { position: absolute; inset: 0; pointer-events: none; }
+.mc-variant-frame { position: absolute; left: 0; bottom: 0; border: 1px dashed #9747ff; border-radius: 8px; opacity: 0; transition: opacity .25s ease; }
+.mc-variant-frame.in { opacity: 1; }
+.mc-variant-tag { position: absolute; left: -1px; top: -18px; font-size: 10px; font-weight: 500; color: #9747ff; white-space: nowrap; }
+.mc-ghost { position: absolute; bottom: 8px; opacity: 0; transform: scale(.7); transform-origin: 50% 100%; transition: opacity .3s ease var(--d, 0ms), transform .45s cubic-bezier(.3,1.5,.5,1) var(--d, 0ms); }
+.mc-variant-frame.in .mc-ghost { opacity: 1; transform: none; }
+
+/* ---------- Ink intro (assets/ink-intro.js): the title is written with a brush, the last drop becomes Mochi ---------- */
+html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; }
+@keyframes ink-fallback { to { opacity: 1; } }
+.mc-stage.is-unborn .mc-creature { opacity: 0; pointer-events: none; }
+.mc-creature { transition: opacity .12s ease; }
+.ink-layer { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: visible; }
+.ink-layer > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.ink-brush { transform-origin: 0 0; }
+.ink-brush svg { display: block; overflow: visible; }
+.ink-drop { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #121316; }
+.ink-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #121316; }
+.ink-splat { overflow: visible; }
+
+/* "Pick me up" note beside Mochi, in the same italic as the hobbies caption */
+.mc-hint { position: absolute; bottom: 4px; display: flex; align-items: flex-end; gap: 2px; color: var(--muted); font: italic 400 15px/1.25 var(--font-cap); text-align: right; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+.mc-hint.in { opacity: 1; transform: none; }
+.mc-hint svg { flex: none; margin-bottom: 10px; overflow: visible; }
+
+/* Bamboo that Mochi paints while it is the brush */
+.mc-paint { position: absolute; pointer-events: none; line-height: 0; transition: opacity .45s ease; }
+.mc-paint svg { overflow: visible; }
+.mc-paint .st { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .26s ease-out var(--d); }
+.mc-paint .lf { opacity: 0; transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(.2); transition: opacity .2s ease var(--d), transform .3s ease-out var(--d); }
+.mc-paint.in .st { stroke-dashoffset: 0; }
+.mc-paint.in .lf { opacity: .92; transform: none; }
+.mc-paint.out { opacity: 0; }
+
+/* The line that names each hobby, centred under Mochi on the floor line */
+.mc-cap { position: absolute; bottom: 6px; margin: 0; transform: translate(-50%, 4px); white-space: nowrap; color: var(--ink-2, #314158); font: italic 400 16px/1.2 var(--font-cap); opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease; }
+.mc-cap.in { opacity: 1; transform: translate(-50%, 0); }
+
+/* Ink in water behind the right side of the hero (assets/ink-fluid.js) */
+.ink-water { position: absolute; z-index: 0; pointer-events: none; display: block; }

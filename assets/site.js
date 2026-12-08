@@ -243,7 +243,10 @@
     document.addEventListener("visibilitychange", sync);
   }
   const slot = document.querySelector("[data-hobbies]");
-  if (slot) {
+  if (slot && document.querySelector("[data-mochi]")) {
+    // Mochi acts out the hobbies on the right, so the hobbies drawing and its caption step aside
+    slot.remove();
+  } else if (slot) {
     const hob = Hobbies(slot, "hob");
     hob.start();
     reduce.addEventListener?.("change", () => { grainRun(); hob.stop(); hob.start(); });
