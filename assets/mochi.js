@@ -409,6 +409,170 @@
     });
   }
 
+  /* ---------- The paper: shaking Mochi sends a wave across the white surface ----------
+     The area to the right of the text behaves like a sheet of paper seen at an angle. Each shake
+     sends a small ripple out from under Mochi; letting go sends the big one, as strong as the shake.
+     At its peak the hobbies rise out of the sheet: printed flat at first, they stand up, gain a
+     shadow, fly up and land with a small bounce. One lands near the cursor and leans toward it.
+     Hover or tap one to read a line about Neta-lee. After a while they sink back into the paper. */
+  const DETAILS = Object.fromEntries(ORDER.map(k => [k, OBJECTS[k].cap]));   // placeholder: Neta-lee will write these
+  const paperEl = document.createElement("div");
+  paperEl.className = "mc-paper";
+  paperEl.setAttribute("aria-hidden", "true");
+  paperEl.innerHTML = `<canvas></canvas><div class="mc-detail"></div>`;
+  hero.appendChild(paperEl);
+  const cv = paperEl.querySelector("canvas"), ctx = cv.getContext("2d");
+  const detail = paperEl.querySelector(".mc-detail");
+  const P = { x: 0, y: 0, w: 0, h: 0, dpr: 1 };
+  const rings = [], popped = [];
+  let cursor = null, popSize = 64;
+
+  function placePaper() {
+    const zl = parseFloat(host.style.left) || 0, zt = parseFloat(host.style.top) || 0, hh = hero.getBoundingClientRect().height;
+    if (S.wide) { P.x = zl - 24; P.w = S.w + 40; P.y = Math.max(12, zt - 84); P.h = Math.min(hh - 12, zt + S.h + 70) - P.y; }
+    else { P.x = zl - 8; P.w = S.w + 16; P.y = zt - 10; P.h = S.h + 20; }
+    Object.assign(paperEl.style, { left: P.x + "px", top: P.y + "px", width: P.w + "px", height: P.h + "px" });
+    P.dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(P.w * P.dpr); cv.height = Math.round(P.h * P.dpr);
+    popSize = S.wide ? 64 : 50;
+  }
+  // Mochi's spot on the floor, in paper coordinates
+  function mochiFloor() {
+    const zl = parseFloat(host.style.left) || 0, zt = parseFloat(host.style.top) || 0;
+    return { x: zl + S.x + S.W / 2 - P.x, y: zt + S.h - clamp(S.y, yMin(), yMax()) - S.W * (12 / 140) - P.y };
+  }
+  hero.addEventListener("pointermove", e => {
+    const r = paperEl.getBoundingClientRect();
+    cursor = { x: e.clientX - r.left, y: e.clientY - r.top, inside: e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
+  });
+  hero.addEventListener("pointerleave", () => { cursor = null; });
+
+  function ripple(amp, speed) {
+    const f = mochiFloor();
+    rings.push({ t: 0, amp, speed, x: f.x, y: f.y, w: 26 + amp * 34 });
+  }
+
+  // Scatter spots for the hobbies: inside the sheet, clear of Mochi and of each other
+  function spots(n) {
+    const f = mochiFloor(), m = popSize * .55, out = [];
+    // keep clear of Mochi (its box stands above its floor point) and of each other
+    const clear = c => !(Math.abs(c.x - f.x) < (S.W + popSize) * .55 && c.y > f.y - S.W - 4 && c.y - popSize < f.y + 8)
+      && !out.some(o => Math.abs(o.x - c.x) < popSize * 1.2 && Math.abs(o.y - c.y) < popSize * 1.1);
+    if (cursor && cursor.inside) {
+      const c = { x: clamp(cursor.x + popSize * .95 * (cursor.x > P.w - popSize * 1.5 ? -1 : 1), m, P.w - m), y: clamp(cursor.y + 22, popSize + 8, P.h - 10), special: true };
+      if (clear(c)) out.push(c);
+    }
+    for (let tries = 0; out.length < n && tries < 2000; tries++) {
+      const c = { x: rand(m, P.w - m), y: rand(popSize + 8, P.h - 10) };
+      if (clear(c)) out.push(c);
+    }
+    if (!out.some(o => o.special) && out.length) out[0].special = true;
+    return out;
+  }
+
+  function bigWave(I) {
+    ripple(.55 + I * .45, 820);
+    S.sx = 1.3; S.sy = .72;
+    if (popped.length) {
+      // already out: the wave makes them hop again as it passes
+      popped.forEach(o => { if (o.phase === "rest") o.hopAt = Math.hypot(o.x - rings[rings.length - 1].x, (o.y - rings[rings.length - 1].y) / .42) / 820; o.hopH = 18 + 46 * I; });
+      return;
+    }
+    if (S.obj) { const o = S.obj; S.obj = null; stage.classList.remove("sucking"); o.el.style.transition = "opacity .25s"; o.el.style.opacity = 0; setTimeout(() => o.el.remove(), 300); if (S.mode === "notice" || S.mode === "inhale") setMode("idle"); }
+    const f = mochiFloor(), H = (S.wide ? 46 : 32) + (S.wide ? 70 : 46) * I;
+    spots(ORDER.length).forEach((sp, i) => {
+      const kind = ORDER[i];
+      const el = objEl(kind, popSize, "mc-pop");
+      const sh = document.createElement("i"); sh.className = "mc-pop-shadow";
+      sh.style.width = popSize * .9 + "px"; sh.style.height = popSize * .24 + "px";
+      paperEl.appendChild(sh); paperEl.appendChild(el);
+      const dist = Math.hypot(sp.x - f.x, (sp.y - f.y) / .42);
+      const o = { kind, el, sh, x: sp.x, y: sp.y, special: !!sp.special, z: 0, vz: 0, phase: "wait", t: 0,
+        printAt: dist / 820, riseAt: Math.max(.42, dist / 820 + .1) + i * .015, H: H * rand(.85, 1.1),
+        flat: 78, rot: 0, vr: rand(-160, 160), sq: 0, lean: 0, life: 14, hover: false, hopAt: -1, hopH: 0 };
+      el.addEventListener("pointerenter", () => showDetail(o));
+      el.addEventListener("pointerleave", () => hideDetail(o));
+      el.addEventListener("pointerdown", ev => { ev.stopPropagation(); showDetail(o); });
+      popped.push(o);
+    });
+  }
+  function showDetail(o) {
+    if (o.phase !== "rest" && o.phase !== "fly") return;
+    popped.forEach(p => { p.hover = false; });
+    o.hover = true; o.life = Math.max(o.life, 8);
+    popped.forEach(p => { p.life = Math.max(p.life, 6); });
+    detail.textContent = DETAILS[o.kind];
+    detail.style.left = clamp(o.x, 90, P.w - 90) + "px";
+    detail.style.top = o.y - popSize - 16 + "px";
+    detail.classList.add("in");
+  }
+  function hideDetail(o) { o.hover = false; detail.classList.remove("in"); }
+  paperEl.addEventListener("pointerdown", () => { popped.forEach(p => { p.hover = false; }); detail.classList.remove("in"); });
+
+  const G = 2400;
+  function stepPaper(dt) {
+    // waves
+    for (let i = rings.length - 1; i >= 0; i--) { rings[i].t += dt; if (rings[i].t * rings[i].speed > Math.hypot(P.w, P.h / .42) + 80) rings.splice(i, 1); }
+    // hobbies
+    for (let i = popped.length - 1; i >= 0; i--) {
+      const o = popped[i];
+      o.t += dt;
+      if (o.phase === "wait" && o.t >= o.printAt) o.phase = "print";
+      if ((o.phase === "wait" || o.phase === "print") && o.t >= o.riseAt) { o.phase = "fly"; o.vz = Math.sqrt(2 * G * o.H); o.t0 = o.t; }
+      if (o.phase === "fly") {
+        o.vz -= G * dt; o.z += o.vz * dt; o.rot += o.vr * dt;
+        o.flat = 78 * (1 - easeOutC(clamp((o.t - o.t0) / .28, 0, 1)));
+        if (o.z <= 0 && o.vz < 0) {
+          o.z = 0; o.sq = Math.min(.3, -o.vz / 2600);
+          if (-o.vz > 260) { o.vz = -o.vz * .32; o.vr *= .4; } else { o.vz = 0; o.phase = "rest"; }
+        }
+      } else if (o.phase === "rest") {
+        o.rot += (0 - o.rot) * Math.min(1, dt * 8);
+        if (o.hopAt >= 0) { o.hopAt -= dt; if (o.hopAt < 0) { o.phase = "fly"; o.t0 = o.t - 1; o.vz = Math.sqrt(2 * G * o.hopH); o.vr = rand(-120, 120); } }
+        if (!o.hover) o.life -= dt;
+        if (o.life <= 0) { o.phase = "sink"; o.t0 = o.t; if (o.hover) hideDetail(o); }
+      } else if (o.phase === "sink") {
+        const k = clamp((o.t - o.t0) / .55, 0, 1);
+        o.flat = 78 * easeOutC(k); o.el.style.opacity = (1 - k).toFixed(2);
+        if (k >= 1) { o.el.remove(); o.sh.remove(); popped.splice(i, 1); continue; }
+      }
+      // the one near the cursor leans toward it
+      const tl = o.special && cursor && o.phase === "rest" ? clamp((cursor.x - o.x) / 7, -16, 16) : 0;
+      o.lean += (tl - o.lean) * Math.min(1, dt * 6);
+      o.sq *= Math.exp(-dt * 12);
+      const lift = o.z + (o.hover ? 6 : 0);
+      const show = o.phase === "wait" ? 0 : o.phase === "print" ? clamp((o.t - o.printAt) / .16, 0, 1) : 1;
+      if (o.phase !== "sink") o.el.style.opacity = show.toFixed(2);
+      o.el.style.zIndex = Math.round(o.y);
+      o.el.style.transform = `translate3d(${(o.x - popSize / 2).toFixed(1)}px, ${(o.y - popSize - lift).toFixed(1)}px, 0) perspective(420px) rotateX(${o.flat.toFixed(1)}deg) rotate(${(o.rot + o.lean).toFixed(1)}deg) scale(${(1 + o.sq * .8).toFixed(3)}, ${(1 - o.sq).toFixed(3)})`;
+      const stand = 1 - o.flat / 78;
+      o.sh.style.zIndex = 0;
+      o.sh.style.transform = `translate3d(${(o.x - popSize * .45).toFixed(1)}px, ${(o.y - popSize * .12).toFixed(1)}px, 0) scale(${(1 - Math.min(.55, lift / 260)).toFixed(3)})`;
+      o.sh.style.opacity = (show * stand * (.9 - Math.min(.6, lift / 200))).toFixed(2);
+    }
+    drawPaper();
+  }
+  const easeOutC = k => 1 - Math.pow(1 - k, 3);
+  function drawPaper() {
+    ctx.setTransform(P.dpr, 0, 0, P.dpr, 0, 0);
+    ctx.clearRect(0, 0, P.w, P.h);
+    rings.forEach(r => {
+      const rad = r.t * r.speed, R = rad + r.w, maxR = Math.hypot(P.w, P.h / .42);
+      const a = r.amp * Math.pow(Math.max(0, 1 - rad / maxR), 1.3) * Math.min(1, r.t * 8);
+      if (a <= .01 || R <= 0) return;
+      const f = v => clamp(v / R, 0, 1);
+      ctx.save(); ctx.translate(r.x, r.y); ctx.scale(1, .42);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+      g.addColorStop(f(rad - r.w), "rgba(255,255,255,0)");
+      g.addColorStop(f(rad - r.w * .4), `rgba(255,255,255,${(.85 * a).toFixed(3)})`);
+      g.addColorStop(f(rad), `rgba(214,219,228,${(.25 * a).toFixed(3)})`);
+      g.addColorStop(f(rad + r.w * .45), `rgba(24,30,48,${(.16 * a).toFixed(3)})`);
+      g.addColorStop(1, "rgba(24,30,48,0)");
+      ctx.fillStyle = g; ctx.fillRect(-R, -R, R * 2, R * 2);
+      ctx.restore();
+    });
+  }
+
   /* ---------- Picking Mochi up ---------- */
   const local = e => { const sr = stage.getBoundingClientRect(); return [e.clientX - sr.left, sr.bottom - e.clientY]; };
   creature.addEventListener("pointerdown", e => {
@@ -418,7 +582,7 @@
     creature.setPointerCapture(e.pointerId);
     const [px, py] = local(e);
     S.held = { id: e.pointerId, ox: px - S.x, oy: py - S.y, lx: px, lt: performance.now(), dirX: 0 };
-    S.vx = 0; S.shake = 0; S.dizzy = 0; S.hopY = 0;
+    S.vx = 0; S.shake = 0; S.dizzy = 0; S.hopY = 0; S.shakeI = 0;
     if (S.obj && S.mode === "inhale") { S.obj.p = 0; S.obj.seen = false; stage.classList.remove("sucking"); }
     setMode("held"); setFace("held");
     creature.classList.add("is-held");
@@ -431,21 +595,22 @@
     const vx = (px - h.lx) / dt;
     S.vx = S.vx * .6 + vx * .4;
     const d = Math.sign(vx);
-    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; }
+    if (Math.abs(vx) > 420 && d && d !== h.dirX) {
+      h.dirX = d; S.shake += 1; S.dizzy += .5;
+      S.shakeI = Math.min(1, S.shakeI + Math.abs(vx) / 7000);
+      if (S.power) endPower();
+      ripple(.18 + S.shakeI * .3, 640);
+    }
     h.lx = px; h.lt = now;
     S.x = clamp(px - h.ox, -S.W * .4, S.w - S.W * .6);
     S.y = clamp(py - h.oy, 0, S.h + S.W * .4);
-    if (S.shake >= 2) {
-      S.shake = 1;
-      if (S.power) endPower();
-      spill();
-    }
   });
   const release = e => {
     if (!S.held || (e && e.pointerId !== S.held.id)) return;
     S.held = null; S.vy = 0;
     creature.classList.remove("is-held");
     setMode("fall");
+    if (S.shakeI > .12) bigWave(S.shakeI);
   };
   creature.addEventListener("pointerup", release);
   creature.addEventListener("pointercancel", release);
@@ -454,7 +619,7 @@
     if (e.key !== "Enter" && e.key !== " ") return;
     e.preventDefault();
     if (S.power) endPower();
-    spill(); S.dizzy = 1.5; setMode("idle"); S.idleFor = 1.5;
+    bigWave(.7); S.dizzy = 1.5; setMode("idle"); S.idleFor = 1.5;
   });
 
   /* ---------- Behaviour ---------- */
@@ -473,7 +638,7 @@
     if (S.power && S.mode !== "held") { S.powerT -= dt; if (S.powerT <= 0) endPower(); }
 
     const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep";
-    if (S.born && !S.obj && !S.power && !busy && !spilled.length) {
+    if (S.born && !S.obj && !S.power && !busy && !popped.length) {
       S.nextSpawn -= dt;
       if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(.6, 1.1); }
     }
@@ -603,7 +768,7 @@
     S.sx += (sx - S.sx) * Math.min(1, dt * 14);
     S.sy += (sy - S.sy) * Math.min(1, dt * 14);
     S.rot += (rot - S.rot) * Math.min(1, dt * (S.mode === "held" ? 8 : 12));
-    stepSpilled(dt);
+    stepPaper(dt);
     draw();
   }
 
@@ -620,9 +785,9 @@
   const run = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
 
   setForm("mochi");
-  place(); draw();
-  addEventListener("resize", () => { place(); draw(); });
-  if (document.fonts) document.fonts.ready.then(() => { place(); draw(); });
+  place(); placePaper(); draw();
+  addEventListener("resize", () => { place(); placePaper(); draw(); });
+  if (document.fonts) document.fonts.ready.then(() => { place(); placePaper(); draw(); });
 
   if (reduce) {
     setMode("idle");
