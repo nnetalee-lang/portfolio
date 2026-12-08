@@ -279,11 +279,17 @@
   }
 
   /* ---------- Powers: Mochi becomes what it ate ---------- */
+  const inkAt = (size, k) => {
+    const ink = window.nlaInk; if (!ink || !ink.ok) return;
+    const r = creature.getBoundingClientRect();
+    ink[k || "puff"](r.left + r.width / 2, r.top + r.height * .62, size);
+  };
   function startPower(kind) {
     const o = OBJECTS[kind];
     S.power = kind; S.powerT = 2.4;
     S.lastFace = o.face; setForm(o.form);
     showCap(o.cap);
+    inkAt(S.W * 1.1);
     powers++;
     puff();
     if (o.variants) setTimeout(variants, 450);
@@ -431,7 +437,8 @@
     const vx = (px - h.lx) / dt;
     S.vx = S.vx * .6 + vx * .4;
     const d = Math.sign(vx);
-    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; }
+    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; inkAt(S.W * .9); }
+    if (window.nlaInk && window.nlaInk.ok) window.nlaInk.stir(e.clientX, e.clientY, (px - h.lx) * 1.6, 0, 1.4);
     h.lx = px; h.lt = now;
     S.x = clamp(px - h.ox, -S.W * .4, S.w - S.W * .6);
     S.y = clamp(py - h.oy, 0, S.h + S.W * .4);

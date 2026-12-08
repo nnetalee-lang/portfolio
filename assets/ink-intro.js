@@ -184,7 +184,18 @@
     // 4. Splash, then the puddle gathers into Mochi
     const ts = tf - T.fall;
     if (ts > 0) {
-      if (drop) { drop.remove(); drop = null; brush.remove(); splat = makeSplat(target.w); }
+      if (drop) {
+        drop.remove(); drop = null; brush.remove();
+        const ink = window.nlaInk;
+        if (ink && ink.ok) {
+          // the drop lands in the water and blooms; Mochi gathers out of the middle of it
+          const hr = hero.getBoundingClientRect();
+          ink.drop(target.x + hr.left, target.y + hr.top - target.w * .45, target.w * 2);
+          setTimeout(() => dispatchEvent(new Event("nla:mochi-born")), 520);
+          born = true; dots = []; splat = null;
+        } else splat = makeSplat(target.w);
+      }
+      if (!splat) { if (ts > 1.2 * (T.splash + T.gather)) { layer.remove(); return; } requestAnimationFrame(frame); return; }
       const k1 = clamp01(ts / T.splash);
       const sx = .25 + .75 * easeOut(Math.min(1, k1 * 1.6));
       const k2 = clamp01((ts - T.splash * .55) / T.gather);
