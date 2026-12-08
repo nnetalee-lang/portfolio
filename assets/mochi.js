@@ -21,10 +21,14 @@
   const INK = 'fill="url(#mc-ink)"';
   const RIM = 'fill="url(#mc-ink)" stroke="url(#mc-ink)" stroke-linejoin="round"';
   const FORMS = {
-    mochi: { a: [70, 96], svg: `<ellipse cx="54" cy="130" rx="9" ry="3.6" fill="#1b1c20"/><ellipse cx="86" cy="130" rx="9" ry="3.6" fill="#1b1c20"/>
-      <path d="M68 59 C66 51 70 45 77 46 C72 48 71 53 73 58" fill="#1b1c20"/>
-      <path d="M70 58 C98 58 114 76 114 100 C114 116 102 128 70 128 C38 128 26 116 26 100 C26 76 42 58 70 58Z" ${INK}/>
-` },
+    mochi: { a: [70, 62], tokyo: true, svg: `<g fill="#1b1c20">
+      <circle cx="108" cy="94" r="8.5"/><path d="M98 100 Q104 96 106 92" stroke="#1b1c20" stroke-width="5" fill="none"/>
+      <ellipse cx="70" cy="104" rx="31" ry="21"/>
+      <circle cx="44" cy="99" r="10"/><circle cx="58" cy="91" r="10"/><circle cx="82" cy="91" r="10"/><circle cx="96" cy="99" r="10"/><circle cx="48" cy="112" r="10"/><circle cx="92" cy="112" r="10"/>
+      <rect x="44" y="108" width="13" height="16" rx="6"/><rect x="83" y="108" width="13" height="16" rx="6"/>
+      <circle cx="50" cy="123" r="8"/><circle cx="90" cy="123" r="8"/>
+      <circle cx="70" cy="64" r="27"/></g>
+      <path d="M50 96a6 6 0 0 1 7-4M86 94a6 6 0 0 1 7 3M44 120a5 5 0 0 1 6-3M86 120a5 5 0 0 1 6-3M104 90a5 5 0 0 1 6 1" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>` },
     games: { a: [70, 90], svg: `<path d="M40 66 H100 C118 66 130 80 130 100 C130 118 122 128 110 128 C100 128 96 120 88 114 H52 C44 120 40 128 30 128 C18 128 10 118 10 100 C10 80 22 66 40 66Z" ${INK}/>
       <path d="M28 93 V107 M21 100 H35" stroke="#fff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
       <g fill="#fff" fill-opacity=".3"><circle cx="110" cy="92" r="3.2"/><circle cx="118" cy="100" r="3.2"/><circle cx="102" cy="100" r="3.2"/><circle cx="110" cy="108" r="3.2"/></g>` },
@@ -46,22 +50,36 @@
       <path d="M50 74 H90 C96 92 86 114 70 128 C54 114 44 92 50 74Z" ${INK}/><ellipse cx="106" cy="127" rx="10" ry="2.6" fill="#16171b" opacity=".45"/>` },
   };
 
-  /* ---------- Faces, drawn around the anchor (0,0): eyes at ±12, mouth at +12 ---------- */
-  const W = 'fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
-  const OPEN = `<g class="mc-eye"><ellipse cx="-12" cy="0" rx="4.2" ry="5.4" fill="#fff"/><circle class="mc-pupil" cx="-11.2" cy="1" r="2.4" fill="#0b0b0c"/></g><g class="mc-eye"><ellipse cx="12" cy="0" rx="4.2" ry="5.4" fill="#fff"/><circle class="mc-pupil" cx="12.8" cy="1" r="2.4" fill="#0b0b0c"/></g>`;
-  const BLUSH = `<ellipse cx="-22" cy="9" rx="3.8" ry="2.1" fill="#e8705a" opacity=".5"/><ellipse cx="22" cy="9" rx="3.8" ry="2.1" fill="#e8705a" opacity=".5"/>`;
+  // Tokyo's ears and topknot go on whatever she turns into, around the face anchor
+  function acc([x, y]) {
+    const c = (dx, dy, r) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}"/>`;
+    const ear = sx => [[-27, -4], [-30, 8], [-28, 19], [-32, 29], [-24, 28]].map(([dx, dy]) => c(dx * sx, dy, 7.5)).join("");
+    const knot = [[-15, -26], [-5, -32], [7, -32], [16, -26], [-9, -22], [3, -24], [12, -21]].map(([dx, dy]) => c(dx, dy, 8)).join("");
+    const curl = `<path d="M${x - 19} ${y - 28}a5 5 0 0 1 7-3M${x - 2} ${y - 35}a5 5 0 0 1 7 0M${x + 12} ${y - 30}a5 5 0 0 1 6 4M${x - 31} ${y + 6}a5 5 0 0 1 6-4M${x + 31} ${y + 6}a5 5 0 0 0-6-4M${x - 33} ${y + 26}a5 5 0 0 1 6-3M${x + 33} ${y + 26}a5 5 0 0 0-6-3" fill="none" stroke="#3a3a48" stroke-width="2" stroke-linecap="round"/>`;
+    return `<g class="tk-acc" fill="#1b1c20">${ear(1)}${ear(-1)}${knot}</g>${curl}`;
+  }
+
+  /* ---------- Faces, drawn around the anchor (0,0): Tokyo's eyes at ±10, muzzle below ---------- */
+  const W = 'fill="none" stroke="#a6a6b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  const M = 'fill="none" stroke="#08080b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  const eye = x => `<g class="mc-eye"><ellipse cx="${x}" cy="0" rx="4.8" ry="5.2" fill="#08080b"/><circle class="mc-pupil" cx="${x + 1.7}" cy="-1.9" r="1.8" fill="#fff"/></g>`;
+  const OPEN = eye(-10) + eye(10);
+  const MUZ = `<ellipse cx="0" cy="15" rx="13" ry="10" fill="#2e2e38"/><ellipse cx="0" cy="9.6" rx="5" ry="3.6" fill="#08080b"/><ellipse cx="-1.6" cy="8.5" rx="1.6" ry=".9" fill="#60606f"/>`;
+  const SMILE = `<path d="M0 13v3 M-5 17 q5 4 10 0" ${M}/>`;
+  const TONGUE = `<path d="M-6 15 Q0 23 6 15Z" fill="#08080b"/><ellipse cx="0" cy="19.4" rx="2.7" ry="1.9" fill="#e07c86"/>`;
+  const CLOSED = `<path d="M-14 1 Q-10 -3 -6 1 M6 1 Q10 -3 14 1" ${W}/>`;
   const FACES = {
-    idle: OPEN + BLUSH + `<path d="M-3 12 Q0 15 3 12" ${W}/>`,
-    curious: OPEN + `<ellipse cx="0" cy="13" rx="2.4" ry="2.8" fill="#2a0c0a" stroke="#fff" stroke-width="1.4"/>`,
-    inhale: `<path d="M-16 -3 L-9 0 L-16 3 M16 -3 L9 0 L16 3" ${W}/><ellipse cx="0" cy="16" rx="8" ry="9" fill="#2a0c0a" stroke="#fff" stroke-width="1.6"/><ellipse cx="0" cy="21" rx="4" ry="2.2" fill="#d33a2c"/>`,
-    full: `<path d="M-16 1 Q-12 -3 -8 1 M8 1 Q12 -3 16 1" ${W}/>` + BLUSH + `<path d="M-4 13 L4 13" ${W}/>`,
-    happy: `<path d="M-16 1 Q-12 -4 -8 1 M8 1 Q12 -4 16 1" ${W}/>` + BLUSH + `<path d="M-5 11 Q0 19 5 11Z" fill="#2a0c0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`,
-    proud: `<path d="M-16 0 L-8 0 M8 0 L16 0" ${W}/>` + BLUSH + `<path d="M-4 11 Q1 15 5 10" ${W}/>`,
-    think: OPEN + `<path d="M-19 -10 Q-13 -13 -7 -10" ${W}/><path d="M-4 13 Q0 11.5 4 14" ${W}/>`,
-    worried: OPEN + `<path d="M-19 -9 Q-14 -12 -8 -8 M8 -8 Q14 -12 19 -9" ${W}/><path d="M-6 15 Q-3 11 0 14 Q3 17 6 13" ${W}/><path class="mc-sweat" d="M24 -18 q4 6 0 9 q-4 -3 0 -9z" fill="#9ec9e8"/>`,
-    held: OPEN + `<ellipse cx="0" cy="14" rx="3.4" ry="4" fill="#2a0c0a" stroke="#fff" stroke-width="1.4"/>`,
-    dizzy: `<path d="M-16 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4 M8 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4" ${W} stroke-width="1.8"/><path d="M-7 14 Q-3.5 10 0 14 Q3.5 18 7 14" ${W}/>`,
-    sleep: `<path d="M-16 0 Q-12 4 -8 0 M8 0 Q12 4 16 0" ${W}/>` + BLUSH + `<ellipse cx="0" cy="12" rx="2" ry="1.6" fill="#fff"/>`,
+    idle: OPEN + MUZ + SMILE,
+    curious: OPEN + MUZ + `<ellipse cx="0" cy="18" rx="2.2" ry="2.6" fill="#08080b"/>`,
+    inhale: `<path d="M-15 -3 L-8 0 L-15 3 M15 -3 L8 0 L15 3" ${W}/>` + MUZ + `<ellipse cx="0" cy="19" rx="5" ry="5.6" fill="#08080b"/><ellipse cx="0" cy="22" rx="3" ry="1.8" fill="#e07c86"/>`,
+    full: CLOSED + MUZ + `<path d="M-4 17 H4" ${M}/>`,
+    happy: `<path d="M-14 1 Q-10 -4 -6 1 M6 1 Q10 -4 14 1" ${W}/>` + MUZ + TONGUE,
+    proud: `<path d="M-14 0 H-6 M6 0 H14" ${W}/>` + MUZ + SMILE,
+    think: OPEN + `<path d="M-15 -9 Q-10 -12 -5 -9" ${W}/>` + MUZ + `<path d="M-3 17 H3" ${M}/>`,
+    worried: OPEN + `<path d="M-15 -8 Q-10 -11 -5 -7 M5 -7 Q10 -11 15 -8" ${W}/>` + MUZ + `<path d="M-5 18 Q-2.5 15 0 17.5 Q2.5 20 5 17" ${M}/><path class="mc-sweat" d="M22 -16 q4 6 0 9 q-4 -3 0 -9z" fill="#9ec9e8"/>`,
+    held: OPEN + MUZ + `<ellipse cx="0" cy="18" rx="2.4" ry="2.8" fill="#08080b"/>`,
+    dizzy: `<path d="M-14 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4 M6 0 a4 4 0 1 1 4 4 a2.4 2.4 0 1 1 -2.4 -2.4" ${W} stroke-width="1.8"/>` + MUZ + `<path d="M-5 18 Q-2.5 15 0 17.5 Q2.5 20 5 17" ${M}/>`,
+    sleep: CLOSED + MUZ + `<path d="M-2 17.5 H2" ${M}/>`,
   };
 
   /* ---------- Objects (literal, no cards) and what they turn Mochi into ---------- */
@@ -136,7 +154,7 @@
   stage.className = "mc-stage";
   stage.innerHTML = `
     <div class="mc-ghosts" aria-hidden="true"></div>
-    <button type="button" class="mc-creature" aria-label="Mochi, an ink creature that turns into my hobbies. Drag to pick it up and shake it.">
+    <button type="button" class="mc-creature" aria-label="Tokyo, my poodle, who turns into my hobbies. Pet her and she shakes them all out.">
       <svg class="mc-svg" viewBox="0 0 140 140" aria-hidden="true">
         <defs>
           <radialGradient id="mc-ink" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#222327"/><stop offset="1" stop-color="#1b1c20"/></radialGradient>
@@ -150,7 +168,7 @@
     </button>
     <div class="mc-wind" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="mc-cap" aria-live="polite"></p>
-    <div class="mc-hint" aria-hidden="true"><span>psst… pick me up<br>and give me a shake</span>
+    <div class="mc-hint" aria-hidden="true"><span>psst… pet me</span>
       <svg viewBox="0 0 56 40" width="56" height="40"><path d="M4 33 C20 37 38 30 49 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M41 12 L50 7 L52 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
   host.appendChild(stage);
 
@@ -198,7 +216,7 @@
     blinkT: rand(2, 5), blinking: 0,
     form: "mochi", faceName: "", lastFace: "idle", power: null, powerT: 0,
     obj: null, eaten: [], nextSpawn: rand(2, 3.5),
-    held: null, shake: 0, dizzy: 0,
+    held: null, shake: 0, dizzy: 0, rub: 0, petT: 0,
   };
 
   /* ---------- Layout: beside the intro, from the subtitle line down to the tools line ---------- */
@@ -240,7 +258,7 @@
   }
   function setForm(name) {
     S.form = name;
-    formG.innerHTML = FORMS[name].svg;
+    formG.innerHTML = FORMS[name].svg + acc(FORMS[name].a);
     const f = S.lastFace; S.faceName = ""; setFace(f);
     S.pop = 0;
   }
@@ -441,53 +459,47 @@
     });
   }
 
-  /* ---------- Picking Mochi up ---------- */
-  const local = e => { const sr = stage.getBoundingClientRect(); return [e.clientX - sr.left, sr.bottom - e.clientY]; };
-  creature.addEventListener("pointerdown", e => {
-    if (reduce || e.button > 0) return;
-    e.preventDefault();
-    touched = true; hint.classList.remove("in");
-    creature.setPointerCapture(e.pointerId);
-    const [px, py] = local(e);
-    S.held = { id: e.pointerId, ox: px - S.x, oy: py - S.y, lx: px, lt: performance.now(), dirX: 0 };
-    S.vx = 0; S.shake = 0; S.dizzy = 0; S.hopY = 0;
-    if (S.obj && S.mode === "inhale") { S.obj.p = 0; S.obj.seen = false; stage.classList.remove("sucking"); }
-    setMode("held"); setFace("held");
-    creature.classList.add("is-held");
-  });
+  /* ---------- Petting: stroke Tokyo and she shakes herself off, like a wet dog ---------- */
+  // Rubbing her (mouse moving over her, or a finger dragging on her) builds up; enough of it, or a
+  // click, and she shakes: ink flies off her curls and every hobby comes out of the ink.
+  let lastP = null;
   creature.addEventListener("pointermove", e => {
-    const h = S.held;
-    if (!h || e.pointerId !== h.id) return;
-    const [px, py] = local(e);
-    const now = performance.now(), dt = Math.max(8, now - h.lt) / 1000;
-    const vx = (px - h.lx) / dt;
-    S.vx = S.vx * .6 + vx * .4;
-    const d = Math.sign(vx);
-    if (Math.abs(vx) > 420 && d && d !== h.dirX) { h.dirX = d; S.shake += 1; S.dizzy += .5; ensureBlot(); }
-    h.lx = px; h.lt = now;
-    S.x = clamp(px - h.ox, -S.W * .4, S.w - S.W * .6);
-    S.y = clamp(py - h.oy, 0, S.h + S.W * .4);
-    if (S.shake >= 2) {
-      S.shake = 1;
-      if (S.power) endPower();
-      spill();
-    }
+    if (reduce || S.mode === "shake") return;
+    if (lastP) S.rub += Math.hypot(e.clientX - lastP[0], e.clientY - lastP[1]);
+    lastP = [e.clientX, e.clientY];
+    S.petT = .45;
+    if (!touched) { touched = true; hint.classList.remove("in"); }
+    if (S.rub > 900) doShake();
   });
-  const release = e => {
-    if (!S.held || (e && e.pointerId !== S.held.id)) return;
-    S.held = null; S.vy = 0;
-    creature.classList.remove("is-held");
-    setMode("fall");
-  };
-  creature.addEventListener("pointerup", release);
-  creature.addEventListener("pointercancel", release);
+  creature.addEventListener("pointerleave", () => { lastP = null; });
+  creature.addEventListener("click", () => { if (!reduce) doShake(); });
   creature.addEventListener("keydown", e => {
-    // Keyboard: Enter or Space gives Mochi a shake
     if (e.key !== "Enter" && e.key !== " ") return;
-    e.preventDefault();
-    if (S.power) endPower();
-    spill(); S.dizzy = 1.5; setMode("idle"); S.idleFor = 1.5;
+    e.preventDefault(); doShake();
   });
+  function splashDrop(env) {
+    const r = creature.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const a = rand(0, Math.PI * 2), d = r.width * rand(.3, .5);
+    const x = r.left + r.width / 2 + Math.cos(a) * d, y = r.top + r.height * .5 + Math.sin(a) * d * .7;
+    if (inkOk()) window.nlaInk.puff(x, y, S.W * .3 * env);
+    const dot = document.createElement("i");
+    dot.className = "tk-drop";
+    dot.style.left = x - sr.left + "px"; dot.style.top = y - sr.top + "px";
+    dot.style.setProperty("--dx", Math.cos(a) * rand(40, 90) + "px");
+    dot.style.setProperty("--dy", Math.sin(a) * rand(30, 60) + 30 + "px");
+    stage.appendChild(dot);
+    setTimeout(() => dot.remove(), 700);
+  }
+  function doShake() {
+    if (!S.born || S.mode === "shake") return;
+    touched = true; hint.classList.remove("in");
+    S.rub = 0; S.petT = 0;
+    if (S.power) endPower();
+    if (S.obj && S.mode === "inhale") { S.obj.p = 0; S.obj.seen = false; stage.classList.remove("sucking"); }
+    setMode("shake"); setFace("full");
+    ensureBlot();
+    spillQueue().forEach((k, i) => setTimeout(spill, 260 + i * 110));
+  }
 
   /* ---------- Behaviour ---------- */
   function newTarget() {
@@ -504,7 +516,7 @@
     if (S.blinking > 0) S.blinking -= dt;
     if (S.power && S.mode !== "held") { S.powerT -= dt; if (S.powerT <= 0) endPower(); }
 
-    const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep";
+    const busy = S.mode === "held" || S.mode === "fall" || S.mode === "full" || S.mode === "sleep" || S.mode === "shake";
     if (S.born && !S.obj && !S.power && !busy && !spilled.length) {
       S.nextSpawn -= dt;
       if (S.nextSpawn <= 0) { spawn(); S.nextSpawn = rand(.6, 1.1); }
@@ -593,6 +605,16 @@
         if (S.modeT > .75) { setMode("idle"); S.idleFor = 2.4; startPower(S.eaten[S.eaten.length - 1]); }
         break;
       }
+      case "shake": {
+        // the wet-dog shake: fast, decaying, side to side from the feet up
+        const t = S.modeT, env = Math.min(1, t / .1) * Math.exp(-Math.max(0, t - .3) * 2.4), w = Math.PI * 2 * 7.5;
+        rot = 16 * env * Math.sin(w * t);
+        S.hopY = 5 * env * Math.abs(Math.sin(w * t * 2));
+        sx = 1 + .05 * env * Math.sin(w * t * 2); sy = 1 - .04 * env * Math.sin(w * t * 2);
+        if (env > .25 && Math.random() < dt * 24) splashDrop(env);
+        if (t > 1.5) { setMode("idle"); S.idleFor = 1.4; setFace("happy"); }
+        break;
+      }
       case "held": {
         // Dangling from the hand: stretched, swinging with the movement
         sx = .9; sy = 1.14;
@@ -622,7 +644,11 @@
         break;
       }
     }
-    if (S.hover && (S.mode === "idle" || S.mode === "wander")) {
+    if (S.petT > 0) S.petT -= dt; else S.rub = Math.max(0, S.rub - dt * 120);
+    if (S.petT > 0 && (S.mode === "idle" || S.mode === "wander")) {
+      rot += Math.sin(S.t * 18) * 3; sy *= 1.03;
+      if (!S.power) setFace("happy");
+    } else if (S.hover && (S.mode === "idle" || S.mode === "wander")) {
       S.hopY = Math.max(S.hopY, 5 + Math.sin(S.t * 6) * 1.5); sy *= 1.06; sx *= .97;
       if (!S.power && S.dizzy <= 0) setFace("curious");
       S.lookT.x = 0; S.lookT.y = .7;
