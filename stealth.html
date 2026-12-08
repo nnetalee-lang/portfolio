@@ -61,16 +61,19 @@
     <h2>Defining system flows</h2>
     <p class="lead">Before designing screens, I mapped the whole product: what every screen shows, how it’s filtered and where each click leads, from the spend overview down to a single developer.</p>
     <div class="stack" style="margin-top: clamp(40px, 5vw, 64px)">
-      <figure class="fm-preview"><button type="button" class="fm-open" data-flowmap-open aria-label="Explore the full flow map"><img src="/img/stealth/flow/flow-preview.jpg" alt="Part of the flow map: Overview, Spend and Inspect, with their components, click actions and the drill-down to team and developer profiles" width="2400" height="710" loading="lazy" decoding="async"><span class="fm-cta">Explore the full flow map</span></button><figcaption>Part of the working map in Figma. Open it to move around the analytics screens and Settings.</figcaption></figure>
-      <dl class="areas">
-        <div><dt>Overview</dt><dd>Total, wasted and effective spend, by product and time</dd></div>
-        <div><dt>Spend</dt><dd>Breakdowns by repo, team, group and product</dd></div>
-        <div><dt>Inspect</dt><dd>Spend by repo, down to a profile for each team, group and developer, and a side-by-side compare</dd></div>
-        <div><dt>Repositories</dt><dd>Activity, people and wasted spend for each repo</dd></div>
-        <div><dt>Jira</dt><dd>Issues and spend by issue type</dd></div>
-        <div><dt>KPIs</dt><dd>Before and after the GenAI pilot, by product, group, team and repo</dd></div>
-        <div><dt>Settings</dt><dd>How spend is counted, plus groups, teams, products and integrations</dd></div>
-      </dl>
+      <div class="sitemap-wrap"><div class="sitemap">
+        <p class="sm-root">Main navigation</p>
+        <ol class="sm-cols">
+          <li><p class="sm-head">Overview<small>by product and time</small></p><ul><li>Total spend</li><li>Wasted and effective spend</li><li>Most expensive repo</li><li>Spend graph</li><li class="go">Click a card for its detail</li></ul></li>
+          <li><p class="sm-head">Spend<small>by time</small></p><ul><li class="sub">Repos breakdown</li><li class="sub">Teams breakdown</li><li class="sub">Groups breakdown</li><li class="sub">Products breakdown</li><li>Monthly spend by repo</li><li class="go">Click a repo to update the graphs</li><li class="go">Click a team or group to open its profile</li></ul></li>
+          <li><p class="sm-head">Inspect<small>by product and time</small></p><ul><li>Spend graph with a repo list</li><li class="sub">Developers, teams, groups</li><li class="sub">A profile for each</li><li>Benchmark and score</li><li>Code contribution</li><li>Time distribution</li><li class="go">Compare two side by side</li></ul></li>
+          <li><p class="sm-head">Repositories<small>by repo and time</small></p><ul><li class="sub">Activity by repo</li><li class="sub">People by repo</li><li class="sub">Wasted spend by repo</li><li>Top developers</li><li>Ownership distribution</li><li>Code contribution</li></ul></li>
+          <li><p class="sm-head">Jira<small>by time</small></p><ul><li class="sub">Overview</li><li>Issues by epic, story and bug</li><li>Delivery rate and lead time</li><li class="sub">Spend</li><li>Tracked and untracked spend</li><li>Spend by issue type</li></ul></li>
+          <li><p class="sm-head">KPIs<small>GenAI pilot</small></p><ul><li class="sub">Products, groups, teams, repos</li><li>Defects, before and after</li><li>Lines of code, before and after</li><li>Story completion, before and after</li><li>PR review and cycle time</li><li class="go">Pick one to filter the graphs</li></ul></li>
+          <li><p class="sm-head">Settings<small>how data is counted</small></p><ul><li class="sub">Developers</li><li>Include inactive developers</li><li class="sub">Repos</li><li>Start processing from</li><li class="sub">Groups, teams, products</li><li class="go">Add, edit, delete, with confirm and error states</li><li class="sub">Integrations</li><li class="go">Set up, disconnect, update token</li></ul></li>
+        </ol>
+      </div></div>
+      <p class="sm-more"><button type="button" class="linkish" data-flowmap-open>See the original flow map from Figma</button></p>
     </div>
   </div>
 </section>
