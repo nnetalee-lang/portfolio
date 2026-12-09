@@ -866,16 +866,24 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 }
 
 
-/* Home: Building Onboarding card under the Skyline project */
-.bo-card { grid-column: 1 / -1; order: 3; position: relative; z-index: 3; display: grid; grid-template-columns: 232px minmax(0, 1fr); align-items: center; gap: 28px; padding: 14px 28px 14px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
-.bo-card:hover { border-color: #94a3b8; }
-.bo-text { display: grid; justify-items: start; gap: 6px; }
+/* Home: Building Onboarding card under the Skyline project: cover image, one text block, arrow */
+.bo-card { grid-column: 1 / -1; order: 3; position: relative; z-index: 3; display: grid; grid-template-columns: 25% minmax(0, 1fr) auto; align-items: stretch; min-height: 96px; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.bo-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 24px rgba(15, 23, 42, .06); }
+.bo-cover { position: relative; overflow: hidden; background: #fff; }
+.bo-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 20% 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.bo-card:hover .bo-cover img { transform: scale(1.04); }
+.bo-text { align-self: center; display: grid; gap: 2px; padding: 16px 28px; }
+.bo-text small { font-size: 13px; color: var(--muted); }
 .bo-text b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
-.bo-line { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.bo-text .home-chips { margin: 4px 0 0; }
-.bo-cta { margin-top: 6px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); transition: text-decoration-color .2s ease; }
-.bo-card:hover .bo-cta, .bo-card:focus-visible .bo-cta { text-decoration-color: currentColor; }
-.bo-media { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; aspect-ratio: 16 / 10; }
-.bo-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 900px) { .bo-card { grid-template-columns: 180px minmax(0, 1fr); padding-right: 20px; } }
-@media (max-width: 720px) { .bo-card { grid-template-columns: 1fr; gap: 16px; padding: 12px 12px 20px; } .bo-text { padding: 0 6px; } }
+.bo-line { font-size: 15px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bo-go { align-self: center; margin-right: 28px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fef1ea; border: 1px solid rgba(240, 112, 56, .45); color: #c9521f; transition: transform .2s ease, background .2s ease; }
+.bo-card:hover .bo-go { background: #fde4d6; transform: translateX(3px); }
+.bo-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .bo-card { grid-template-columns: 30% minmax(0, 1fr) auto; min-height: 104px; }
+  .bo-text { padding: 14px 12px 14px 16px; }
+  .bo-text b { font-size: 16px; }
+  .bo-line { white-space: normal; font-size: 14px; }
+  .bo-go { margin-right: 14px; width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .bo-card:hover .bo-cover img, .bo-card:hover .bo-go { transform: none; } }
