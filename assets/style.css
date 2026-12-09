@@ -897,6 +897,10 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .iso-lines path.soft { opacity: .6; }
 .iso-scr { position: absolute; width: 36%; aspect-ratio: 16 / 10; transform: rotateX(55deg) rotateZ(-38deg); transform-origin: 50% 50%; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: -10px 16px 18px rgba(15, 23, 42, .18), 0 0 0 1px rgba(15, 23, 42, .12); }
 .iso-scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.iso-scr.lay { overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+.iso-scr.lay img { border-radius: 6px; background: #fff; box-shadow: -10px 16px 18px rgba(15, 23, 42, .18), 0 0 0 1px rgba(15, 23, 42, .12); }
+.iso-tag { position: absolute; left: 2px; bottom: calc(100% + 8px); white-space: nowrap; font-size: 15px; line-height: 1.3; color: var(--muted); display: grid; }
+.iso-tag b { font-weight: 600; color: var(--ink); }
 .iso-who { position: absolute; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .iso-cap { position: absolute; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .iso-cap b { font-weight: 600; color: var(--ink); }
@@ -911,5 +915,7 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
   .iso-scr { width: 78% !important; justify-self: center; margin: 6px 0 14px; }
   .iso-who { margin-top: 18px; font-weight: 500; color: var(--ink); }
   .iso-cap { font-size: 14.5px; }
-  .iso-cap.jump { padding-left: 12px; border-left: 1px dashed var(--line-strong); color: var(--muted); }
+  .iso-cap.jump { padding-left: 12px; border-left: 1px dashed var(--line-strong); color: var(--muted); order: 2; }
+  .iso-scr.lay { margin-top: 56px; width: 68% !important; justify-self: end; margin-right: 6%; }
+  .iso-tag { font-size: 13px; }
 }
