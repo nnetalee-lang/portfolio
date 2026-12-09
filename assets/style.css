@@ -817,7 +817,7 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .sm-cols ul ul li { color: var(--muted); font-weight: 400; }
 .sm-cols ul ul li.sub { color: var(--ink); font-weight: 500; margin-top: 0; }
 .sm-cols ul ul li.go { color: var(--accent-text); }
-.sm-cols ul li.more { color: var(--faint); font-style: italic; }
+.sm-cols ul li.sm-note { color: var(--faint); font-style: italic; }
 .drill { margin-top: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 28px 24px 32px; }
 .dr-title { font-size: 16px; font-weight: 600; margin-bottom: 24px; }
 .dr-tree { display: grid; justify-items: center; }
