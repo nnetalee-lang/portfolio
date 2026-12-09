@@ -877,8 +877,8 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .bo-text b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .bo-line { font-size: 15px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bo-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.bo-card .bo-cta { align-self: center; margin: 0 28px 0 0; font-size: 15px; font-weight: 500; color: var(--ink); padding-bottom: 2px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; transition: border-color .2s ease; }
-.bo-card:hover .bo-cta { border-color: var(--ink); }
+.bo-card .bo-cta { align-self: center; margin: 0 28px 0 0; font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.bo-card:hover .bo-cta { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 720px) {
   .bo-card { grid-template-columns: 34% minmax(0, 1fr); min-height: 104px; }
   .bo-card .bo-cta { grid-column: 2; justify-self: start; margin: -6px 0 14px 16px; font-size: 14px; }
