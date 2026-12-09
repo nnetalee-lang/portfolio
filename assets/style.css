@@ -867,14 +867,15 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 
 
 /* Home: Building Onboarding card under the Skyline project */
-.bo-card { grid-column: 1 / -1; order: 3; position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(20px, 3vw, 32px); background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
+.bo-card { grid-column: 1 / -1; order: 3; position: relative; z-index: 3; display: grid; grid-template-columns: 232px minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 14px 28px 14px 14px; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-decoration: none; transition: border-color .2s ease; }
 .bo-card:hover { border-color: #94a3b8; }
-.bo-text { display: grid; justify-items: start; gap: 12px; }
-.bo-text b { font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -.01em; }
-.bo-line { font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 40ch; }
-.bo-text .home-chips { margin: 0; }
-.bo-text .btn { margin-top: 6px; }
+.bo-text { display: grid; justify-items: start; gap: 6px; }
+.bo-text b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.bo-line { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.bo-text .home-chips { margin: 4px 0 0; }
+.bo-card .btn { margin: 0; }
 .bo-card:hover .btn, .bo-card:focus-visible .btn { background: var(--ink); color: #fff; }
-.bo-media { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; aspect-ratio: 16 / 10; }
+.bo-media { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #f8fafc; aspect-ratio: 16 / 10; }
 .bo-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 720px) { .bo-card { grid-template-columns: 1fr; } .bo-media { order: -1; } }
+@media (max-width: 900px) { .bo-card { grid-template-columns: 180px minmax(0, 1fr); padding-right: 20px; } .bo-card .btn { grid-column: 2; justify-self: start; } }
+@media (max-width: 720px) { .bo-card { grid-template-columns: 1fr; gap: 16px; padding: 12px 12px 20px; } .bo-card .btn { grid-column: 1; } .bo-text { padding: 0 6px; } .bo-card .btn { margin-left: 6px; } }
