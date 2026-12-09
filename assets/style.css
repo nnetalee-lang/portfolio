@@ -890,22 +890,20 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 @media (prefers-reduced-motion: reduce) { .bo-card:hover .bo-cover img { transform: none; } }
 
 /* Skyline decision 01: isometric journey */
-.iso { position: relative; width: 100%; aspect-ratio: 1200 / 480; }
-.decision.side.iso-wide { grid-template-columns: 1fr; gap: clamp(32px, 4vw, 48px); }
-.decision.side.iso-wide .dtext { max-width: 760px; }
-.iso-entry { position: absolute; text-align: right; }
-.iso-entry .iso-who, .iso-entry .iso-cap { position: static; display: block; }
-.iso-entry.left { text-align: left; }
+.iso { position: relative; width: 100%; aspect-ratio: 600 / 560; }
 .iso-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ink); }
 .iso-lines path { fill: none; stroke: currentColor; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .iso-lines path.dash { stroke-dasharray: 5 5; }
 .iso-lines path.soft { opacity: .6; }
-.iso-scr { position: absolute; width: 25%; aspect-ratio: 16 / 10; transform: rotateX(55deg) rotateZ(-38deg); transform-origin: 50% 50%; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: -10px 16px 18px rgba(15, 23, 42, .18), 0 0 0 1px rgba(15, 23, 42, .12); }
+.iso-scr { position: absolute; width: 36%; aspect-ratio: 16 / 10; transform: rotateX(55deg) rotateZ(-38deg); transform-origin: 50% 50%; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: -10px 16px 18px rgba(15, 23, 42, .18), 0 0 0 1px rgba(15, 23, 42, .12); }
 .iso-scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .iso-who { position: absolute; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .iso-cap { position: absolute; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .iso-cap b { font-weight: 600; color: var(--ink); }
 .iso-cap.right { text-align: right; }
+.iso-entry { position: absolute; }
+.iso-entry .iso-who, .iso-entry .iso-cap { position: static; display: block; }
+.iso-entry .iso-cap { margin-top: 2px; }
 @media (max-width: 720px) {
   .iso { aspect-ratio: auto; display: grid; gap: 6px; }
   .iso-lines { display: none; }
@@ -913,5 +911,5 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
   .iso-scr { width: 78% !important; justify-self: center; margin: 6px 0 14px; }
   .iso-who { margin-top: 18px; font-weight: 500; color: var(--ink); }
   .iso-cap { font-size: 14.5px; }
-  .iso-entry { text-align: left; }
+  .iso-cap.jump { padding-left: 12px; border-left: 1px dashed var(--line-strong); color: var(--muted); }
 }
