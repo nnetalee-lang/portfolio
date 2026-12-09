@@ -897,8 +897,8 @@ html.ink-intro .hero h1 { opacity: 0; animation: ink-fallback 0s 3.5s forwards; 
 .iso-lines path.soft { opacity: .6; }
 .iso-scr { position: absolute; width: 36%; aspect-ratio: 16 / 10; transform: rotateX(55deg) rotateZ(-38deg); transform-origin: 50% 50%; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: -10px 16px 18px rgba(15, 23, 42, .18), 0 0 0 1px rgba(15, 23, 42, .12); }
 .iso-scr img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
-.iso-who { position: absolute; font-size: 13px; color: var(--muted); }
-.iso-cap { position: absolute; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.iso-who { position: absolute; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.iso-cap { position: absolute; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .iso-cap b { font-weight: 600; color: var(--ink); }
 .iso-cap.right { text-align: right; }
 @media (max-width: 720px) {
